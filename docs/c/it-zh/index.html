@@ -583,6 +583,37 @@ html.modal-open,html.modal-open body{overflow:hidden}
 
 .sh-head h3::before,.res h3::before,.cc-body h3::before,.wh h3::before{display:none}
 
+/* ---------- writing by hand (iPad only, write.js) ---------- */
+.mpw{display:flex;flex-direction:column;gap:14px}
+.mpw-top{display:flex;align-items:center;gap:12px;font:700 15px var(--f-disp);color:var(--muted)}
+.mpw-bar{flex:1;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.mpw-bar i{display:block;height:100%;width:0;background:var(--c,var(--blue));border-radius:99px;transition:width .3s}
+.mpw-card{background:var(--sheet);border-radius:var(--mp-r,22px);box-shadow:var(--shadow);padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.mpw-zh{font:800 34px/1.25 var(--f-disp);color:var(--ink)}
+.mpw-card .acts{margin:0;gap:10px}
+.mpw-hint{margin:0;font:700 24px var(--f-disp);letter-spacing:.06em;color:var(--muted)}
+.mpw-area{position:relative}
+.mpw-in,.mpw-pad{display:block;width:100%;box-sizing:border-box;min-height:150px;border:2px solid var(--line);border-radius:var(--mp-r,22px);
+  background:var(--sheet) repeating-linear-gradient(to bottom,transparent 0 69px,var(--line) 69px 71px);color:var(--ink)}
+.mpw-in{font:600 44px/70px var(--f-disp);padding:6px 20px;resize:none;outline:none}
+.mpw-in:focus{border-color:var(--c,var(--blue))}
+.mpw-in.ok{border-color:var(--ok);background-color:var(--green-soft)}
+.mpw-in.no{border-color:var(--bad);background-color:var(--red-soft)}
+.mpw-in::placeholder{color:var(--muted);opacity:.6;font-size:24px}
+.mpw-pad{height:210px;touch-action:none;cursor:crosshair}
+.mpw-padw .mpw-clear{position:absolute;right:10px;top:10px;min-height:44px}
+.mpw-acts{margin:0;gap:10px}
+.mpw-fb{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.mpw-msg{margin:0;font-size:18px;line-height:1.5}
+.mpw-right{font:700 28px var(--f-disp);margin:0 6px}
+.mpw-x{text-decoration-color:var(--bad);text-decoration-thickness:3px;text-underline-offset:5px;color:var(--bad)}
+.mpw-sum{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-direction:column;gap:8px;text-align:left}
+.mpw-sum li{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mpw-sum li>span:first-child{font-weight:800;width:1.4em;color:var(--ok)}
+.mpw-sum li.no>span:first-child{color:var(--bad)}
+.mpw-sum small{color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.mpw-bar i{transition:none}}
+
 </style>
 <link rel="stylesheet" href="../../course-app.css">
 <script>document.documentElement.classList.add("mp")</script>
@@ -692,7 +723,7 @@ window.mpSplashReady=function(){setTimeout(hide,Math.max(0,min-(Date.now()-t0)))
 setTimeout(hide,Math.max(4000,min))})();
 </script>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-abc" viewBox="0 0 64 64" fill="currentColor"><rect x="6" y="8" width="52" height="40" rx="13"/><path d="M16 46 L12 58 L28 47Z"/><text x="32" y="37" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="23" fill="var(--c)">Aa</text></symbol><symbol id="i-wave" viewBox="0 0 64 64" fill="currentColor"><path d="M4 38 C12 20 20 20 28 38 S44 56 52 38" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><circle cx="46" cy="20" r="8"/><rect x="50" y="2" width="5" height="19" rx="2.5"/></symbol><symbol id="i-tag" viewBox="0 0 64 64" fill="currentColor"><rect x="6" y="14" width="52" height="40" rx="11"/><rect x="25" y="6" width="14" height="12" rx="4" fill-opacity=".55"/><circle cx="22" cy="33" r="7" fill="var(--c)"/><rect x="34" y="27" width="17" height="5" rx="2.5" fill="var(--c)"/><rect x="34" y="36" width="11" height="5" rx="2.5" fill="var(--c)"/></symbol><symbol id="i-book" viewBox="0 0 64 64" fill="currentColor"><path d="M5 14 Q19 7 31 14 V55 Q19 48 5 55Z"/><path d="M59 14 Q45 7 33 14 V55 Q45 48 59 55Z" fill-opacity=".55"/></symbol><symbol id="i-sun" viewBox="0 0 64 64" fill="currentColor"><g><rect x="29.5" y="2" width="5" height="11" rx="2.5" transform="rotate(0 32 32)"/><rect x="29.5" y="2" width="5" height="11" rx="2.5" transform="rotate(45 32 32)"/><rect x="29.5" y="2" width="5" height="11" rx="2.5" transform="rotate(90 32 32)"/><rect x="29.5" y="2" width="5" height="11" rx="2.5" transform="rotate(135 32 32)"/><rect x="29.5" y="2" width="5" height="11" rx="2.5" transform="rotate(180 32 32)"/><rect x="29.5" y="2" width="5" height="11" rx="2.5" transform="rotate(225 32 32)"/><rect x="29.5" y="2" width="5" height="11" rx="2.5" transform="rotate(270 32 32)"/><rect x="29.5" y="2" width="5" height="11" rx="2.5" transform="rotate(315 32 32)"/></g><circle cx="32" cy="32" r="14"/><circle cx="27" cy="29" r="2" fill="var(--c)"/><circle cx="37" cy="29" r="2" fill="var(--c)"/><path d="M26 35 Q32 41 38 35" stroke="var(--c)" stroke-width="3" fill="none" stroke-linecap="round"/></symbol><symbol id="i-chat" viewBox="0 0 64 64" fill="currentColor"><rect x="3" y="6" width="38" height="28" rx="11"/><path d="M11 33 L9 44 L22 34Z"/><rect x="23" y="26" width="38" height="26" rx="11" fill-opacity=".55"/><path d="M51 51 L55 60 L42 51Z" fill-opacity=".55"/></symbol><symbol id="i-q" viewBox="0 0 64 64" fill="currentColor"><circle cx="32" cy="32" r="28"/><text x="32" y="45" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="38" fill="var(--c)">?</text></symbol><symbol id="i-cup" viewBox="0 0 64 64" fill="currentColor"><path d="M8 26 H46 V37 C46 49 38 55 27 55 C16 55 8 49 8 37Z"/><circle cx="48" cy="36" r="7" fill="none" stroke="currentColor" stroke-width="4.5"/><rect x="3" y="57" width="50" height="5" rx="2.5" fill-opacity=".55"/><path d="M21 8 c-5 4 5 8 0 13 M33 6 c-5 4 5 8 0 13" stroke="currentColor" stroke-width="3.5" fill="none" stroke-linecap="round"/></symbol><symbol id="i-phone" viewBox="0 0 64 64" fill="currentColor"><rect x="15" y="3" width="34" height="58" rx="9"/><rect x="20" y="11" width="24" height="36" rx="4" fill="var(--c)"/><circle cx="32" cy="53" r="3" fill="var(--c)"/></symbol><symbol id="i-ticket" viewBox="0 0 64 64" fill="currentColor"><path d="M5 17 H59 V27 A5 5 0 0 0 59 37 V47 H5 V37 A5 5 0 0 0 5 27Z"/><polygon points="32,21 35,28.5 43,29 37,34 39,42 32,37.5 25,42 27,34 21,29 29,28.5" fill="var(--c)"/></symbol><symbol id="i-clock" viewBox="0 0 64 64" fill="currentColor"><circle cx="32" cy="32" r="28"/><rect x="29.5" y="13" width="5" height="22" rx="2.5" fill="var(--c)"/><rect x="29.5" y="29.5" width="17" height="5" rx="2.5" fill="var(--c)"/><circle cx="32" cy="32" r="4" fill="currentColor"/></symbol><symbol id="i-umbrella" viewBox="0 0 64 64" fill="currentColor"><path d="M4 32 A28 24 0 0 1 60 32Z"/><path d="M18 32 A14 24 0 0 1 46 32Z" fill-opacity=".5"/><rect x="29.5" y="28" width="5" height="30" rx="2.5"/><ellipse cx="32" cy="59" rx="22" ry="4" fill-opacity=".5"/></symbol><symbol id="i-heart" viewBox="0 0 64 64" fill="currentColor"><path d="M32 57 C10 43 4 31 8 20 C12 10 26 8 32 21 C38 8 52 10 56 20 C60 31 54 43 32 57Z"/></symbol><symbol id="i-bag" viewBox="0 0 64 64" fill="currentColor"><path d="M9 22 H55 L51 59 H13Z"/><path d="M22 26 V18 A10 10 0 0 1 42 18 V26" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="22" cy="30" r="3" fill="var(--c)"/><circle cx="42" cy="30" r="3" fill="var(--c)"/></symbol><symbol id="i-suitcase" viewBox="0 0 64 64" fill="currentColor"><rect x="5" y="18" width="54" height="40" rx="9"/><rect x="23" y="7" width="18" height="14" rx="5" fill="none" stroke="currentColor" stroke-width="4.5"/><rect x="17" y="18" width="5" height="40" fill="var(--c)"/><rect x="42" y="18" width="5" height="40" fill="var(--c)"/></symbol><symbol id="i-arch" viewBox="0 0 64 64" fill="currentColor"><path d="M3 58 V23 Q32 5 61 23 V58Z"/><path d="M8 37 v-6 a4.5 4.5 0 0 1 9 0 v6z" fill="var(--c)"/><path d="M8 54 v-8 a4.5 4.5 0 0 1 9 0 v8z" fill="var(--c)"/><path d="M20.5 37 v-6 a4.5 4.5 0 0 1 9 0 v6z" fill="var(--c)"/><path d="M20.5 54 v-8 a4.5 4.5 0 0 1 9 0 v8z" fill="var(--c)"/><path d="M33 37 v-6 a4.5 4.5 0 0 1 9 0 v6z" fill="var(--c)"/><path d="M33 54 v-8 a4.5 4.5 0 0 1 9 0 v8z" fill="var(--c)"/><path d="M45.5 37 v-6 a4.5 4.5 0 0 1 9 0 v6z" fill="var(--c)"/><path d="M45.5 54 v-8 a4.5 4.5 0 0 1 9 0 v8z" fill="var(--c)"/></symbol><symbol id="i-lemon" viewBox="0 0 64 64" fill="currentColor"><ellipse cx="29" cy="37" rx="23" ry="18" transform="rotate(-22 29 37)"/><path d="M44 15 Q56 3 61 14 Q51 23 44 15Z" fill-opacity=".55"/><circle cx="20" cy="41" r="2.5" fill="var(--c)"/><circle cx="30" cy="36" r="2.5" fill="var(--c)"/></symbol><symbol id="i-cards" viewBox="0 0 64 64" fill="currentColor"><rect x="6" y="14" width="30" height="42" rx="7" fill-opacity=".55" transform="rotate(-11 21 35)"/><rect x="25" y="8" width="30" height="42" rx="7" transform="rotate(8 40 29)"/><text x="40" y="36" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="18" fill="var(--c)" transform="rotate(8 40 29)">ciao</text></symbol><symbol id="i-verb" viewBox="0 0 64 64" fill="currentColor"><rect x="5" y="9" width="22" height="11" rx="5.5"/><rect x="5" y="26" width="34" height="11" rx="5.5"/><rect x="5" y="43" width="46" height="11" rx="5.5"/><path d="M45 8 L60 20 L45 32Z" fill-opacity=".55"/></symbol><symbol id="i-bulb" viewBox="0 0 64 64" fill="currentColor"><circle cx="32" cy="25" r="19"/><rect x="23" y="44" width="18" height="14" rx="4" fill-opacity=".55"/><path d="M25 26 l7 7 l7 -7" stroke="var(--c)" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-family" viewBox="0 0 64 64" fill="currentColor"><circle cx="20" cy="17" r="9"/><circle cx="44" cy="17" r="9"/><path d="M5 52 C5 36 13 29 20 29 C27 29 35 36 35 52Z"/><path d="M29 52 C29 36 37 29 44 29 C51 29 59 36 59 52Z" fill-opacity=".55"/><circle cx="32" cy="38" r="6" fill="var(--c)"/><circle cx="32" cy="38" r="4.5"/><path d="M24 60 C24 51 28 47 32 47 C36 47 40 51 40 60Z"/></symbol><symbol id="i-pin" viewBox="0 0 64 64" fill="currentColor"><path d="M32 60 C32 60 10 38 10 24 A22 22 0 0 1 54 24 C54 38 32 60 32 60Z"/><circle cx="32" cy="24" r="8" fill="var(--c)"/></symbol><symbol id="i-fork" viewBox="0 0 64 64" fill="currentColor"><circle cx="34" cy="34" r="22" fill-opacity=".55"/><circle cx="34" cy="34" r="14"/><rect x="3" y="6" width="4" height="18" rx="2"/><rect x="9" y="6" width="4" height="18" rx="2"/><rect x="15" y="6" width="4" height="18" rx="2"/><rect x="5" y="20" width="12" height="6" rx="3"/><rect x="8.5" y="22" width="5" height="36" rx="2.5"/></symbol><symbol id="i-ball" viewBox="0 0 64 64" fill="currentColor"><circle cx="32" cy="32" r="27"/><path d="M8 24 Q32 34 56 24 M8 40 Q32 30 56 40" stroke="var(--c)" stroke-width="3.5" fill="none"/><path d="M32 5 Q22 32 32 59" stroke="var(--c)" stroke-width="3.5" fill="none"/></symbol><symbol id="i-kite" viewBox="0 0 64 64" fill="currentColor"><polygon points="32,3 54,26 32,49 10,26"/><path d="M32 3 V49 M10 26 H54" stroke="var(--c)" stroke-width="3"/><path d="M32 49 q-6 4 0 7 q6 3 0 6" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/></symbol><symbol id="i-scroll" viewBox="0 0 64 64" fill="currentColor"><rect x="10" y="8" width="40" height="48" rx="6"/><rect x="40" y="4" width="16" height="12" rx="6" fill-opacity=".55"/><rect x="17" y="20" width="26" height="4" rx="2" fill="var(--c)"/><rect x="17" y="29" width="26" height="4" rx="2" fill="var(--c)"/><rect x="17" y="38" width="18" height="4" rx="2" fill="var(--c)"/></symbol><symbol id="i-cross" viewBox="0 0 64 64" fill="currentColor"><rect x="4" y="4" width="56" height="56" rx="16"/><path d="M26 15 H38 V26 H49 V38 H38 V49 H26 V38 H15 V26 H26Z" fill="var(--c)"/></symbol><symbol id="i-loop" viewBox="0 0 64 64" fill="currentColor"><path d="M32 8 A24 24 0 1 1 9 38" stroke="currentColor" stroke-width="8" fill="none" stroke-linecap="round"/><polygon points="32,0 44,9 32,18"/><circle cx="32" cy="32" r="8" fill-opacity=".55"/></symbol><symbol id="i-lock" viewBox="0 0 64 64" fill="currentColor"><rect x="12" y="28" width="40" height="30" rx="8"/><path d="M21 29 V20 A11 11 0 0 1 43 20 V29" fill="none" stroke="currentColor" stroke-width="6"/></symbol><symbol id="i-flame" viewBox="0 0 64 64" fill="currentColor"><path d="M32 60 C17 60 9 50 10 38 C11 27 20 22 21 10 C29 15 33 23 31 31 C35 28 37 23 37 18 C48 26 55 36 54 44 C53 54 45 60 32 60Z"/><path d="M32 56 C25 56 21 51 22 45 C23 40 28 37 29 31 C33 35 35 40 34 44 C37 42 38 40 39 37 C43 41 44 45 43 49 C41 54 37 56 32 56Z" fill-opacity=".45"/></symbol><symbol id="i-check" viewBox="0 0 64 64" fill="currentColor"><path d="M12 33 L26 47 L53 18" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-ear" viewBox="0 0 64 64" fill="currentColor"><path d="M20 26 A14 14 0 0 1 48 26 C48 36 40 38 38 46 C36 54 30 58 24 56" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><path d="M28 27 A6 6 0 0 1 40 27 C40 31 36 33 35 36" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></symbol><symbol id="i-trophy" viewBox="0 0 64 64" fill="currentColor"><path d="M16 6 H48 V24 A16 16 0 0 1 16 24Z"/><path d="M16 12 H6 V18 A10 10 0 0 0 16 28 M48 12 H58 V18 A10 10 0 0 1 48 28" fill="none" stroke="currentColor" stroke-width="4.5"/><rect x="28" y="38" width="8" height="12" fill-opacity=".55"/><rect x="18" y="50" width="28" height="9" rx="3"/></symbol><symbol id="i-moka" viewBox="0 0 64 64" fill="currentColor"><path d="M18 30 H46 L52 60 H12Z"/><path d="M20 28 L24 10 H40 L44 28Z" fill-opacity=".55"/><rect x="28" y="3" width="8" height="8" rx="3"/><path d="M46 36 C56 36 58 48 50 52" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M18 28 L8 22" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></symbol><symbol id="i-star" viewBox="0 0 64 64" fill="currentColor"><polygon points="32,3 40,22 61,23 45,37 50,58 32,47 14,58 19,37 3,23 24,22"/></symbol><symbol id="sc-ciao" viewBox="0 0 320 180"><rect x="0" y="0" width="320" height="180" rx="0" fill="#fff3e6"/><circle cx="250" cy="60" r="46" fill="var(--yellow)"/><rect x="0" y="148" width="320" height="32" rx="0" fill="var(--pink)"/><path d="M40 40 H190 A18 18 0 0 1 208 58 V108 A18 18 0 0 1 190 126 H96 L70 150 L74 126 H40 A18 18 0 0 1 22 108 V58 A18 18 0 0 1 40 40Z" fill="var(--red)" /><text x="115" y="103" font-size="52" text-anchor="middle" fill="#fff" font-family="Bricolage Grotesque,sans-serif" font-weight="800" >Ciao!</text><path d="M226 92 H284 A12 12 0 0 1 296 104 V128 A12 12 0 0 1 284 140 H270 L278 156 L254 140 H226 A12 12 0 0 1 214 128 V104 A12 12 0 0 1 226 92Z" fill="var(--blue)" /><text x="255" y="128" font-size="26" text-anchor="middle" fill="#fff" font-family="Bricolage Grotesque,sans-serif" font-weight="800" >Ciao!</text></symbol>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-abc" viewBox="0 0 64 64" fill="currentColor"><rect x="6" y="8" width="52" height="40" rx="13"/><path d="M16 46 L12 58 L28 47Z"/><text x="32" y="37" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="23" fill="var(--c)">Aa</text></symbol><symbol id="i-wave" viewBox="0 0 64 64" fill="currentColor"><path d="M4 38 C12 20 20 20 28 38 S44 56 52 38" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><circle cx="46" cy="20" r="8"/><rect x="50" y="2" width="5" height="19" rx="2.5"/></symbol><symbol id="i-tag" viewBox="0 0 64 64" fill="currentColor"><rect x="6" y="14" width="52" height="40" rx="11"/><rect x="25" y="6" width="14" height="12" rx="4" fill-opacity=".55"/><circle cx="22" cy="33" r="7" fill="var(--c)"/><rect x="34" y="27" width="17" height="5" rx="2.5" fill="var(--c)"/><rect x="34" y="36" width="11" height="5" rx="2.5" fill="var(--c)"/></symbol><symbol id="i-book" viewBox="0 0 64 64" fill="currentColor"><path d="M5 14 Q19 7 31 14 V55 Q19 48 5 55Z"/><path d="M59 14 Q45 7 33 14 V55 Q45 48 59 55Z" fill-opacity=".55"/></symbol><symbol id="i-sun" viewBox="0 0 64 64" fill="currentColor"><g><rect x="29.5" y="2" width="5" height="11" rx="2.5" transform="rotate(0 32 32)"/><rect x="29.5" y="2" width="5" height="11" rx="2.5" transform="rotate(45 32 32)"/><rect x="29.5" y="2" width="5" height="11" rx="2.5" transform="rotate(90 32 32)"/><rect x="29.5" y="2" width="5" height="11" rx="2.5" transform="rotate(135 32 32)"/><rect x="29.5" y="2" width="5" height="11" rx="2.5" transform="rotate(180 32 32)"/><rect x="29.5" y="2" width="5" height="11" rx="2.5" transform="rotate(225 32 32)"/><rect x="29.5" y="2" width="5" height="11" rx="2.5" transform="rotate(270 32 32)"/><rect x="29.5" y="2" width="5" height="11" rx="2.5" transform="rotate(315 32 32)"/></g><circle cx="32" cy="32" r="14"/><circle cx="27" cy="29" r="2" fill="var(--c)"/><circle cx="37" cy="29" r="2" fill="var(--c)"/><path d="M26 35 Q32 41 38 35" stroke="var(--c)" stroke-width="3" fill="none" stroke-linecap="round"/></symbol><symbol id="i-chat" viewBox="0 0 64 64" fill="currentColor"><rect x="3" y="6" width="38" height="28" rx="11"/><path d="M11 33 L9 44 L22 34Z"/><rect x="23" y="26" width="38" height="26" rx="11" fill-opacity=".55"/><path d="M51 51 L55 60 L42 51Z" fill-opacity=".55"/></symbol><symbol id="i-q" viewBox="0 0 64 64" fill="currentColor"><circle cx="32" cy="32" r="28"/><text x="32" y="45" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="38" fill="var(--c)">?</text></symbol><symbol id="i-cup" viewBox="0 0 64 64" fill="currentColor"><path d="M8 26 H46 V37 C46 49 38 55 27 55 C16 55 8 49 8 37Z"/><circle cx="48" cy="36" r="7" fill="none" stroke="currentColor" stroke-width="4.5"/><rect x="3" y="57" width="50" height="5" rx="2.5" fill-opacity=".55"/><path d="M21 8 c-5 4 5 8 0 13 M33 6 c-5 4 5 8 0 13" stroke="currentColor" stroke-width="3.5" fill="none" stroke-linecap="round"/></symbol><symbol id="i-phone" viewBox="0 0 64 64" fill="currentColor"><rect x="15" y="3" width="34" height="58" rx="9"/><rect x="20" y="11" width="24" height="36" rx="4" fill="var(--c)"/><circle cx="32" cy="53" r="3" fill="var(--c)"/></symbol><symbol id="i-ticket" viewBox="0 0 64 64" fill="currentColor"><path d="M5 17 H59 V27 A5 5 0 0 0 59 37 V47 H5 V37 A5 5 0 0 0 5 27Z"/><polygon points="32,21 35,28.5 43,29 37,34 39,42 32,37.5 25,42 27,34 21,29 29,28.5" fill="var(--c)"/></symbol><symbol id="i-clock" viewBox="0 0 64 64" fill="currentColor"><circle cx="32" cy="32" r="28"/><rect x="29.5" y="13" width="5" height="22" rx="2.5" fill="var(--c)"/><rect x="29.5" y="29.5" width="17" height="5" rx="2.5" fill="var(--c)"/><circle cx="32" cy="32" r="4" fill="currentColor"/></symbol><symbol id="i-umbrella" viewBox="0 0 64 64" fill="currentColor"><path d="M4 32 A28 24 0 0 1 60 32Z"/><path d="M18 32 A14 24 0 0 1 46 32Z" fill-opacity=".5"/><rect x="29.5" y="28" width="5" height="30" rx="2.5"/><ellipse cx="32" cy="59" rx="22" ry="4" fill-opacity=".5"/></symbol><symbol id="i-heart" viewBox="0 0 64 64" fill="currentColor"><path d="M32 57 C10 43 4 31 8 20 C12 10 26 8 32 21 C38 8 52 10 56 20 C60 31 54 43 32 57Z"/></symbol><symbol id="i-bag" viewBox="0 0 64 64" fill="currentColor"><path d="M9 22 H55 L51 59 H13Z"/><path d="M22 26 V18 A10 10 0 0 1 42 18 V26" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="22" cy="30" r="3" fill="var(--c)"/><circle cx="42" cy="30" r="3" fill="var(--c)"/></symbol><symbol id="i-suitcase" viewBox="0 0 64 64" fill="currentColor"><rect x="5" y="18" width="54" height="40" rx="9"/><rect x="23" y="7" width="18" height="14" rx="5" fill="none" stroke="currentColor" stroke-width="4.5"/><rect x="17" y="18" width="5" height="40" fill="var(--c)"/><rect x="42" y="18" width="5" height="40" fill="var(--c)"/></symbol><symbol id="i-arch" viewBox="0 0 64 64" fill="currentColor"><path d="M3 58 V23 Q32 5 61 23 V58Z"/><path d="M8 37 v-6 a4.5 4.5 0 0 1 9 0 v6z" fill="var(--c)"/><path d="M8 54 v-8 a4.5 4.5 0 0 1 9 0 v8z" fill="var(--c)"/><path d="M20.5 37 v-6 a4.5 4.5 0 0 1 9 0 v6z" fill="var(--c)"/><path d="M20.5 54 v-8 a4.5 4.5 0 0 1 9 0 v8z" fill="var(--c)"/><path d="M33 37 v-6 a4.5 4.5 0 0 1 9 0 v6z" fill="var(--c)"/><path d="M33 54 v-8 a4.5 4.5 0 0 1 9 0 v8z" fill="var(--c)"/><path d="M45.5 37 v-6 a4.5 4.5 0 0 1 9 0 v6z" fill="var(--c)"/><path d="M45.5 54 v-8 a4.5 4.5 0 0 1 9 0 v8z" fill="var(--c)"/></symbol><symbol id="i-lemon" viewBox="0 0 64 64" fill="currentColor"><ellipse cx="29" cy="37" rx="23" ry="18" transform="rotate(-22 29 37)"/><path d="M44 15 Q56 3 61 14 Q51 23 44 15Z" fill-opacity=".55"/><circle cx="20" cy="41" r="2.5" fill="var(--c)"/><circle cx="30" cy="36" r="2.5" fill="var(--c)"/></symbol><symbol id="i-cards" viewBox="0 0 64 64" fill="currentColor"><rect x="6" y="14" width="30" height="42" rx="7" fill-opacity=".55" transform="rotate(-11 21 35)"/><rect x="25" y="8" width="30" height="42" rx="7" transform="rotate(8 40 29)"/><text x="40" y="36" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="18" fill="var(--c)" transform="rotate(8 40 29)">ciao</text></symbol><symbol id="i-verb" viewBox="0 0 64 64" fill="currentColor"><rect x="5" y="9" width="22" height="11" rx="5.5"/><rect x="5" y="26" width="34" height="11" rx="5.5"/><rect x="5" y="43" width="46" height="11" rx="5.5"/><path d="M45 8 L60 20 L45 32Z" fill-opacity=".55"/></symbol><symbol id="i-bulb" viewBox="0 0 64 64" fill="currentColor"><circle cx="32" cy="25" r="19"/><rect x="23" y="44" width="18" height="14" rx="4" fill-opacity=".55"/><path d="M25 26 l7 7 l7 -7" stroke="var(--c)" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-family" viewBox="0 0 64 64" fill="currentColor"><circle cx="20" cy="17" r="9"/><circle cx="44" cy="17" r="9"/><path d="M5 52 C5 36 13 29 20 29 C27 29 35 36 35 52Z"/><path d="M29 52 C29 36 37 29 44 29 C51 29 59 36 59 52Z" fill-opacity=".55"/><circle cx="32" cy="38" r="6" fill="var(--c)"/><circle cx="32" cy="38" r="4.5"/><path d="M24 60 C24 51 28 47 32 47 C36 47 40 51 40 60Z"/></symbol><symbol id="i-pin" viewBox="0 0 64 64" fill="currentColor"><path d="M32 60 C32 60 10 38 10 24 A22 22 0 0 1 54 24 C54 38 32 60 32 60Z"/><circle cx="32" cy="24" r="8" fill="var(--c)"/></symbol><symbol id="i-fork" viewBox="0 0 64 64" fill="currentColor"><circle cx="34" cy="34" r="22" fill-opacity=".55"/><circle cx="34" cy="34" r="14"/><rect x="3" y="6" width="4" height="18" rx="2"/><rect x="9" y="6" width="4" height="18" rx="2"/><rect x="15" y="6" width="4" height="18" rx="2"/><rect x="5" y="20" width="12" height="6" rx="3"/><rect x="8.5" y="22" width="5" height="36" rx="2.5"/></symbol><symbol id="i-ball" viewBox="0 0 64 64" fill="currentColor"><circle cx="32" cy="32" r="27"/><path d="M8 24 Q32 34 56 24 M8 40 Q32 30 56 40" stroke="var(--c)" stroke-width="3.5" fill="none"/><path d="M32 5 Q22 32 32 59" stroke="var(--c)" stroke-width="3.5" fill="none"/></symbol><symbol id="i-kite" viewBox="0 0 64 64" fill="currentColor"><polygon points="32,3 54,26 32,49 10,26"/><path d="M32 3 V49 M10 26 H54" stroke="var(--c)" stroke-width="3"/><path d="M32 49 q-6 4 0 7 q6 3 0 6" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/></symbol><symbol id="i-scroll" viewBox="0 0 64 64" fill="currentColor"><rect x="10" y="8" width="40" height="48" rx="6"/><rect x="40" y="4" width="16" height="12" rx="6" fill-opacity=".55"/><rect x="17" y="20" width="26" height="4" rx="2" fill="var(--c)"/><rect x="17" y="29" width="26" height="4" rx="2" fill="var(--c)"/><rect x="17" y="38" width="18" height="4" rx="2" fill="var(--c)"/></symbol><symbol id="i-cross" viewBox="0 0 64 64" fill="currentColor"><rect x="4" y="4" width="56" height="56" rx="16"/><path d="M26 15 H38 V26 H49 V38 H38 V49 H26 V38 H15 V26 H26Z" fill="var(--c)"/></symbol><symbol id="i-loop" viewBox="0 0 64 64" fill="currentColor"><path d="M32 8 A24 24 0 1 1 9 38" stroke="currentColor" stroke-width="8" fill="none" stroke-linecap="round"/><polygon points="32,0 44,9 32,18"/><circle cx="32" cy="32" r="8" fill-opacity=".55"/></symbol><symbol id="i-lock" viewBox="0 0 64 64" fill="currentColor"><rect x="12" y="28" width="40" height="30" rx="8"/><path d="M21 29 V20 A11 11 0 0 1 43 20 V29" fill="none" stroke="currentColor" stroke-width="6"/></symbol><symbol id="i-flame" viewBox="0 0 64 64" fill="currentColor"><path d="M32 60 C17 60 9 50 10 38 C11 27 20 22 21 10 C29 15 33 23 31 31 C35 28 37 23 37 18 C48 26 55 36 54 44 C53 54 45 60 32 60Z"/><path d="M32 56 C25 56 21 51 22 45 C23 40 28 37 29 31 C33 35 35 40 34 44 C37 42 38 40 39 37 C43 41 44 45 43 49 C41 54 37 56 32 56Z" fill-opacity=".45"/></symbol><symbol id="i-check" viewBox="0 0 64 64" fill="currentColor"><path d="M12 33 L26 47 L53 18" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-ear" viewBox="0 0 64 64" fill="currentColor"><path d="M20 26 A14 14 0 0 1 48 26 C48 36 40 38 38 46 C36 54 30 58 24 56" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><path d="M28 27 A6 6 0 0 1 40 27 C40 31 36 33 35 36" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></symbol><symbol id="i-trophy" viewBox="0 0 64 64" fill="currentColor"><path d="M16 6 H48 V24 A16 16 0 0 1 16 24Z"/><path d="M16 12 H6 V18 A10 10 0 0 0 16 28 M48 12 H58 V18 A10 10 0 0 1 48 28" fill="none" stroke="currentColor" stroke-width="4.5"/><rect x="28" y="38" width="8" height="12" fill-opacity=".55"/><rect x="18" y="50" width="28" height="9" rx="3"/></symbol><symbol id="i-moka" viewBox="0 0 64 64" fill="currentColor"><path d="M18 30 H46 L52 60 H12Z"/><path d="M20 28 L24 10 H40 L44 28Z" fill-opacity=".55"/><rect x="28" y="3" width="8" height="8" rx="3"/><path d="M46 36 C56 36 58 48 50 52" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M18 28 L8 22" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></symbol><symbol id="i-pen" viewBox="0 0 64 64" fill="currentColor"><path d="M44 6 L58 20 L52 26 L38 12Z" fill-opacity=".55"/><path d="M35 15 L49 29 L22 56 L8 42Z"/><path d="M8 42 L22 56 L4 60Z" fill="var(--c)"/></symbol><symbol id="i-star" viewBox="0 0 64 64" fill="currentColor"><polygon points="32,3 40,22 61,23 45,37 50,58 32,47 14,58 19,37 3,23 24,22"/></symbol><symbol id="sc-ciao" viewBox="0 0 320 180"><rect x="0" y="0" width="320" height="180" rx="0" fill="#fff3e6"/><circle cx="250" cy="60" r="46" fill="var(--yellow)"/><rect x="0" y="148" width="320" height="32" rx="0" fill="var(--pink)"/><path d="M40 40 H190 A18 18 0 0 1 208 58 V108 A18 18 0 0 1 190 126 H96 L70 150 L74 126 H40 A18 18 0 0 1 22 108 V58 A18 18 0 0 1 40 40Z" fill="var(--red)" /><text x="115" y="103" font-size="52" text-anchor="middle" fill="#fff" font-family="Bricolage Grotesque,sans-serif" font-weight="800" >Ciao!</text><path d="M226 92 H284 A12 12 0 0 1 296 104 V128 A12 12 0 0 1 284 140 H270 L278 156 L254 140 H226 A12 12 0 0 1 214 128 V104 A12 12 0 0 1 226 92Z" fill="var(--blue)" /><text x="255" y="128" font-size="26" text-anchor="middle" fill="#fff" font-family="Bricolage Grotesque,sans-serif" font-weight="800" >Ciao!</text></symbol>
 <symbol id="sc-kiss" viewBox="0 0 320 180"><rect x="0" y="0" width="320" height="180" rx="0" fill="#fff3e6"/><circle cx="160" cy="84" r="70" fill="var(--yellow)"/><rect x="0" y="148" width="320" height="32" rx="0" fill="var(--green)"/><circle cx="118" cy="92" r="36" fill="#f2c9a8"/><circle cx="202" cy="92" r="36" fill="#e9b48f"/><path d="M86 76 C90 48 118 40 140 52 C128 58 116 62 100 62Z" fill="#1a1720" /><path d="M234 72 C232 46 204 40 182 52 C196 56 206 62 220 64Z" fill="#6b3a22" /><path d="M160 72 C150 58 136 66 146 78 L160 90 L174 78 C184 66 170 58 160 72Z" fill="var(--red)" /><circle cx="104" cy="94" r="3" fill="#1a1720"/><circle cx="216" cy="94" r="3" fill="#1a1720"/><rect x="84" y="128" width="68" height="30" rx="10" fill="var(--red)"/><rect x="168" y="128" width="68" height="30" rx="10" fill="var(--blue)"/></symbol>
 <symbol id="sc-abc" viewBox="0 0 320 180"><rect x="0" y="0" width="320" height="180" rx="0" fill="#fff3e6"/><rect x="0" y="148" width="320" height="32" rx="0" fill="var(--yellow)"/><rect x="30" y="40" width="70" height="80" rx="16" fill="var(--red)"/><text x="65" y="100" font-size="58" text-anchor="middle" fill="#fff" font-family="Bricolage Grotesque,sans-serif" font-weight="800" >A</text><rect x="125" y="40" width="70" height="80" rx="16" fill="var(--blue)"/><text x="160" y="100" font-size="58" text-anchor="middle" fill="#fff" font-family="Bricolage Grotesque,sans-serif" font-weight="800" >b</text><rect x="220" y="40" width="70" height="80" rx="16" fill="var(--green)"/><text x="255" y="100" font-size="58" text-anchor="middle" fill="#fff" font-family="Bricolage Grotesque,sans-serif" font-weight="800" >c</text><text x="160" y="170" font-size="20" text-anchor="middle" fill="#1a1720" font-family="Bricolage Grotesque,sans-serif" font-weight="800" opacity=".45">j · k · w · x · y</text></symbol>
 <symbol id="sc-names" viewBox="0 0 320 180"><rect x="0" y="0" width="320" height="180" rx="0" fill="#fff3e6"/><circle cx="70" cy="50" r="30" fill="var(--yellow)"/><rect x="0" y="148" width="320" height="32" rx="0" fill="var(--blue)"/><rect x="60" y="48" width="200" height="104" rx="18" fill="#fff"/><rect x="60" y="48" width="200" height="34" rx="18" fill="var(--red)"/><rect x="60" y="66" width="200" height="16" rx="0" fill="var(--red)"/><text x="160" y="74" font-size="20" text-anchor="middle" fill="#fff" font-family="Bricolage Grotesque,sans-serif" font-weight="800" >CIAO, MI CHIAMO</text><text x="160" y="128" font-size="40" text-anchor="middle" fill="#1a1720" font-family="Bricolage Grotesque,sans-serif" font-weight="800" >Rossi</text><circle cx="270" cy="40" r="10" fill="var(--pink)"/></symbol>
@@ -3085,6 +3116,111 @@ Object.assign(DICT,{
 });
 Object.assign(DICT,{"occhi": "眼睛（occhio 的复数）"});
 Object.assign(DICT,{"messicano": "墨西哥的；墨西哥人", "colombiano": "哥伦比亚的；哥伦比亚人", "ama": "爱（amare 的第三人称）", "esercizio": "练习", "buio": "黑暗", "entra": "进来（entrare 的命令式）", "nuoto": "游泳（名词）", "aspetto": "我等（aspettare）", "parcheggio": "停车场", "prenotare": "预订", "pioggia": "雨", "compiti": "作业", "torta": "蛋糕", "bici": "自行车", "brava": "好的，能干的（阴性）", "cominciato": "开始了（cominciare 的过去分词）", "acceso": "点燃了（accendere 的过去分词）", "piccante": "辣的", "sembrano": "看起来（sembrare 的复数）", "palazzo": "大楼", "gradino": "台阶", "maglione": "毛衣", "cappotto": "大衣", "elegante": "优雅的", "carina": "可爱的（阴性）", "migliorerà": "会好转（migliorare 的将来时）", "palla": "球"});
+/* parole italiane rese toccabili ovunque (tapAll): nomi delle lettere, parole delle spiegazioni, nomi propri */
+Object.assign(DICT,{"dialogo":"对话",
+"buon":"好的（buono 在阳性名词前的形式，如 buon appetito）",
+"turno":"班次；轮到某人",
+"corso":"课程；大街",
+"segreteria":"秘书处；教务处",
+"prezzo":"价格",
+"rispondere":"回答",
+"ripasso":"复习",
+"racconta":"讲述（raccontare：你讲吧／他讲）",
+"raccontare":"讲述",
+"coinquilina":"合租的室友（女）",
+"visitato":"参观了（visitare 的过去分词）",
+"visitare":"参观",
+"informazioni":"信息（复数）",
+"orari":"时间表（orario 的复数）",
+"frequentare":"上（课）；常去",
+"cordiali":"亲切的（Cordiali saluti：此致敬礼）",
+"presentati":"介绍你自己（presentarsi 的命令式）",
+"architettura":"建筑",
+"chiedi":"问（chiedere：你问／问吧）",
+"integrazione":"融入；整合",
+"ridere":"笑",
+"correre":"跑",
+"incontrare":"遇到",
+"volare":"飞",
+"bussare":"敲门",
+"cambiare":"改变；换",
+"lettere":"字母；信（lettera 的复数）",
+"accento":"重音；口音",
+"cose":"东西（cosa 的复数）",
+"espresso":"浓缩咖啡",
+"raramente":"很少",
+"gusti":"口味（gusto 的复数）",
+"progetti":"计划（progetto 的复数）",
+"salute":"健康；干杯！",
+"test":"测试",
+"yogurt":"酸奶",
+"jeans":"牛仔裤",
+"kiwi":"猕猴桃",
+"karaoke":"卡拉OK",
+"bi":"字母 b 的名称",
+"cappa":"字母 k 的名称",
+"effe":"字母 f 的名称",
+"acca":"字母 h 的名称",
+"elle":"字母 l 的名称",
+"emme":"字母 m 的名称",
+"enne":"字母 n 的名称",
+"pi":"字母 p 的名称",
+"erre":"字母 r 的名称",
+"esse":"字母 s 的名称",
+"zeta":"字母 z 的名称",
+"diamoci":"我们互相给（Diamoci del tu：我们用「你」相称吧）",
+"apericena":"丰盛的开胃酒（代替晚餐）",
+"aperitivo":"开胃酒",
+"serie":"系列；Serie A：意大利足球甲级联赛",
+"derby":"同城德比（足球）",
+"zona":"区域",
+"traffico":"交通",
+"limitato":"受限制的（zona a traffico limitato：限行区）",
+"crisantemi":"菊花（复数）",
+"lettino":"小床；沙滩躺椅",
+"regionale":"地区的；区域列车",
+"convalidare":"打票，验票",
+"superiore":"更高的；scuola superiore：高中",
+"lode":"赞扬；（大学成绩）满分加优",
+"cammin":"路（cammino 的诗歌形式，但丁：Nel mezzo del cammin）",
+"gelateria":"冰淇淋店",
+"pistacchio":"开心果",
+"sano":"健康的",
+"costruita":"建成的（costruire 的过去分词，阴性）",
+"proverbi":"谚语（复数）",
+"pasquetta":"复活节星期一",
+"pasqua":"复活节",
+"eterna":"永恒的（la Città Eterna：永恒之城，罗马）",
+"mario":"马里奥（男名）",
+"giuseppe":"朱塞佩（男名）",
+"paolo":"保罗（男名）",
+"luca":"卢卡（男名）",
+"carlo":"卡洛（男名）",
+"dante":"但丁（诗人）",
+"alighieri":"阿利吉耶里（但丁的姓）",
+"divina":"神圣的（Divina Commedia：《神曲》）",
+"commedia":"喜剧（Divina Commedia：《神曲》）",
+"ferrari":"法拉利",
+"collodi":"科洛迪（《木偶奇遇记》的作者）",
+"frecciarossa":"红箭（意大利高速列车）",
+"russo":"鲁索（常见姓氏）；俄罗斯的",
+"esposito":"埃斯波西托（常见姓氏）",
+"bianchi":"比安基（常见姓氏）；白色的（复数）",
+"san":"圣（用在男圣人名字前，如 San Marco）",
+"sarpi":"萨尔皮（米兰 Paolo Sarpi 街，唐人街）",
+"verdi":"威尔第（作曲家）；绿色的（复数）",
+"puccini":"普契尼（作曲家）",
+"turandot":"《图兰朵》（普契尼的歌剧）",
+"romolo":"罗慕路斯（传说中罗马的建城者）",
+"remo":"雷穆斯（罗慕路斯的孪生兄弟）",
+"trevi":"特雷维（Fontana di Trevi：特雷维喷泉）",
+"polo":"波罗（Marco Polo：马可·波罗）",
+"milione":"百万；Il Milione：《马可·波罗游记》",
+"lombardia":"伦巴第（大区）",
+"toscana":"托斯卡纳（大区）",
+"campania":"坎帕尼亚（大区）",
+"sardegna":"撒丁岛（大区）",
+"napoli":"那不勒斯"});
 
 var DLG={},EX={},VOC={},CULT={};
 var LESSONS=[{"id": "l1", "n": 1, "zh": "字母、发音和问候", "it": "Lettere, suoni e saluti", "kind": "lesson", "icon": "i-abc", "color": "red", "w": 1}, {"id": "l2", "n": 2, "zh": "你叫什么名字？essere", "it": "Come ti chiami?", "kind": "lesson", "icon": "i-tag", "color": "blue", "w": 1}, {"id": "l3", "n": 3, "zh": "重音、语调、你和您", "it": "Accento, intonazione, tu e Lei", "kind": "lesson", "icon": "i-wave", "color": "yellow", "w": 1}, {"id": "l4", "n": 4, "zh": "名词、冠词和 c'è", "it": "Cose e persone", "kind": "lesson", "icon": "i-book", "color": "green", "w": 1}, {"id": "l5", "n": 5, "zh": "我的家人：avere 和物主代词", "it": "La mia famiglia", "kind": "lesson", "icon": "i-family", "color": "pink", "w": 1}, {"id": "l6", "n": 6, "zh": "你好吗？stare 和身体状态", "it": "Come stai?", "kind": "lesson", "icon": "i-sun", "color": "red", "w": 1}, {"id": "l7", "n": 7, "zh": "你做什么工作？规则动词", "it": "Che lavoro fai?", "kind": "lesson", "icon": "i-chat", "color": "blue", "w": 1}, {"id": "l8", "n": 8, "zh": "在咖啡馆：vorrei 和价格", "it": "Al bar", "kind": "lesson", "icon": "i-cup", "color": "yellow", "w": 1}, {"id": "r1", "n": null, "zh": "复习一", "it": "Ripasso 1", "kind": "review", "icon": "i-loop", "color": "green", "w": 1}, {"id": "l9", "n": 9, "zh": "提问", "it": "Fare domande", "kind": "lesson", "icon": "i-q", "color": "pink", "w": 2}, {"id": "l10", "n": 10, "zh": "一天的生活：时间和反身动词", "it": "La mia giornata", "kind": "lesson", "icon": "i-clock", "color": "red", "w": 2}, {"id": "l11", "n": 11, "zh": "空闲时间：mi piace 和 andare", "it": "Il tempo libero", "kind": "lesson", "icon": "i-ball", "color": "blue", "w": 2}, {"id": "l12", "n": 12, "zh": "在城市里：介词、问路、命令式", "it": "In città", "kind": "lesson", "icon": "i-pin", "color": "yellow", "w": 2}, {"id": "l13", "n": 13, "zh": "约朋友：情态动词和打电话", "it": "Vuoi venire?", "kind": "lesson", "icon": "i-phone", "color": "green", "w": 2}, {"id": "l14", "n": 14, "zh": "在市场和餐厅：部分冠词和 ne", "it": "Al mercato e al ristorante", "kind": "lesson", "icon": "i-fork", "color": "pink", "w": 2}, {"id": "r2", "n": null, "zh": "复习二", "it": "Ripasso 2", "kind": "review", "icon": "i-loop", "color": "red", "w": 2}, {"id": "l15", "n": 15, "zh": "上个周末：近过去时（avere）", "it": "Il fine settimana", "kind": "lesson", "icon": "i-ticket", "color": "blue", "w": 3}, {"id": "l16", "n": 16, "zh": "旅行：近过去时（essere）、日期和天气", "it": "In viaggio", "kind": "lesson", "icon": "i-umbrella", "color": "yellow", "w": 3}, {"id": "l17", "n": 17, "zh": "小时候：未完成过去时", "it": "Quando ero piccola", "kind": "lesson", "icon": "i-kite", "color": "green", "w": 3}, {"id": "l18", "n": 18, "zh": "讲一个故事：两种过去时", "it": "Raccontare una storia", "kind": "lesson", "icon": "i-scroll", "color": "pink", "w": 3}, {"id": "l19", "n": 19, "zh": "喜好和比较：间接宾语代词", "it": "Gusti e confronti", "kind": "lesson", "icon": "i-heart", "color": "red", "w": 3}, {"id": "l20", "n": 20, "zh": "买衣服：直接宾语代词和「正在」", "it": "Fare spese", "kind": "lesson", "icon": "i-bag", "color": "blue", "w": 3}, {"id": "l21", "n": 21, "zh": "计划未来：将来时和 se", "it": "Progetti", "kind": "lesson", "icon": "i-suitcase", "color": "yellow", "w": 3}, {"id": "l22", "n": 22, "zh": "看病和服务：条件式", "it": "Salute e servizi", "kind": "lesson", "icon": "i-cross", "color": "green", "w": 3}, {"id": "l23", "n": 23, "zh": "李薇在罗马：讲你的故事", "it": "Li Wei a Roma", "kind": "lesson", "icon": "i-arch", "color": "pink", "w": 3}, {"id": "r3", "n": null, "zh": "复习三和 A2 模拟测试", "it": "Ripasso 3 e test A2", "kind": "review", "icon": "i-star", "color": "red", "w": 3}];
@@ -5139,6 +5275,99 @@ setupReading(document);
 var d=$("#tocd");try{if(matchMedia("(min-width:1000px)").matches)d.open=true}catch(e){}
 $$(".toc a").forEach(function(a){a.addEventListener("click",function(){try{if(!matchMedia("(min-width:1000px)").matches)d.open=false}catch(e){}})});
 
+/* ---------- writing by hand, only on iPad ----------
+   An extra (optional) step after the lesson words: the learner sees the Chinese meaning, hears the Italian word and writes
+   it, article included. With the Apple Pencil iPadOS turns handwriting in the field into text by itself (Scribble), so
+   the answer is checked; with a finger the word is drawn on a pad and the learner compares it with the answer.
+   Other devices never see this step. ?ipad=1 turns it on for the session (tests, previews). */
+var MPW_IPAD=(function(){try{if(/[?&]ipad=1/.test(location.search))sessionStorage.setItem("milepost-ipad","1");if(sessionStorage.getItem("milepost-ipad")==="1")return true}catch(e){}
+  var ua=navigator.userAgent||"";return /iPad/.test(ua)||(/Macintosh/.test(ua)&&(navigator.maxTouchPoints||0)>1)})();
+var MPW_KEY=(typeof KEY!=="undefined"?KEY:"it-zh")+"-write";
+function mpwLoad(){try{return JSON.parse(localStorage.getItem(MPW_KEY)||"{}")||{}}catch(e){return {}}}
+function mpwSave(o){try{localStorage.setItem(MPW_KEY,JSON.stringify(o))}catch(e){}}
+function mpwTarget(r){return (art(r[0],r[2])+r[0]).trim()}
+function mpwNorm(s){return String(s||"").toLowerCase().replace(/[’`´ʼ]/g,"'").replace(/\s*'\s*/g,"'").replace(/\s+/g," ").replace(/[.!?。！？]+$/,"").trim()}
+function mpwBare(s){return mpwNorm(s).normalize("NFD").replace(/[̀-ͯ]/g,"")}
+/* ok · accent (only accents differ) · article (right word, article missing or wrong) · no */
+function mpwJudge(input,r){var t=mpwTarget(r),a=mpwNorm(input);if(!a)return "empty";if(a===mpwNorm(t))return "ok";
+  if(mpwBare(a)===mpwBare(t))return "accent";
+  var w=mpwNorm(r[0]),noArt=a.replace(/^(il|lo|la|i|gli|le|un|uno|una|l')\s*/,"");if(art(r[0],r[2])&&(a===w||noArt===w))return "article";return "no"}
+/* the right spelling, with the letters the learner missed or changed underlined */
+function mpwDiff(input,t){var a=mpwNorm(input),b=t,bl=b.toLowerCase(),n=a.length,m=bl.length,L=[],i,j;
+  for(i=0;i<=n;i++){L.push(new Array(m+1).fill(0))}
+  for(i=n-1;i>=0;i--)for(j=m-1;j>=0;j--)L[i][j]=a[i]===bl[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+  var keep=new Array(m).fill(false);i=0;j=0;while(i<n&&j<m){if(a[i]===bl[j]){keep[j]=true;i++;j++}else if(L[i+1][j]>=L[i][j+1])i++;else j++}
+  return b.split("").map(function(ch,k){return keep[k]||ch===" "?esc(ch):'<u class="mpw-x">'+esc(ch)+'</u>'}).join("")}
+function mpwSay(t){return '<button class="say sm" type="button" data-say="'+esc(t)+'" aria-label="播放">'+SPK+'</button>'}
+function mpwHint(t){return t.split("").map(function(ch,k){return /[ ']/.test(ch)||k===0?ch:"_"}).join(" ")}
+
+function writePage(id){
+  var st=mpwLoad(),rows=(VOC[id]||[]).slice(),order=rows.map(function(r,k){return k});
+  /* the words written least (and least often right) first, then in lesson order; at most 8 per session */
+  order.sort(function(x,y){var a=st[mpwTarget(rows[x])]||{},b=st[mpwTarget(rows[y])]||{};return ((a.ok||0)-(b.ok||0))||((a.n||0)-(b.n||0))||(x-y)});
+  var queue=order.slice(0,8).map(function(k){return rows[k]});
+  return {gate:true,go:"完成",draw:function(box,rel){
+    var total=queue.length,done=0,right=0,retried={},log=[],pad=null,mode="text";
+    box.innerHTML='<div class="mpw"><p class="st-hint">听意大利语单词，看中文意思，把单词连同冠词写在框里。用 Apple Pencil 直接手写，iPad 会自动把字迹变成文字；也可以用手指在画板上写，再对照答案。</p>'+
+      '<div class="mpw-top"><span class="mpw-n"></span><span class="mpw-bar"><i></i></span></div>'+
+      '<div class="mpw-card"><div class="mpw-zh" lang="zh"></div><div class="acts"><button class="btn pri lsp mpw-listen" type="button">'+SPK+' 听</button><button class="btn mpw-hintb" type="button">提示</button></div><p class="mpw-hint" lang="it" hidden></p></div>'+
+      '<div class="mpw-area"><textarea class="mpw-in" lang="it" rows="1" autocapitalize="none" autocorrect="off" autocomplete="off" spellcheck="false" aria-label="意大利语单词" placeholder="在这里写"></textarea>'+
+      '<div class="mpw-padw" hidden><canvas class="mpw-pad" aria-label="手写板"></canvas><button class="btn mpw-clear" type="button">擦掉</button></div></div>'+
+      '<div class="acts mpw-acts"><button class="btn pri mpw-ck" type="button">检查</button><button class="btn mpw-mode" type="button">用手指写</button></div>'+
+      '<div class="mpw-fb" aria-live="polite"></div></div>';
+    var W$=function(s){return box.querySelector(s)},inp=W$(".mpw-in"),fb=W$(".mpw-fb"),ck=W$(".mpw-ck"),md=W$(".mpw-mode"),padw=W$(".mpw-padw"),cv=W$(".mpw-pad"),cur=null,answered=false;
+    function show(){cur=queue.shift();answered=false;var t=mpwTarget(cur);
+      var all=total+Object.keys(retried).length;W$(".mpw-n").textContent=(done+1)+" / "+all;W$(".mpw-bar i").style.width=Math.round(done/all*100)+"%";
+      W$(".mpw-zh").textContent=cur[1];var h=W$(".mpw-hint");h.hidden=true;h.textContent=mpwHint(t);
+      inp.value="";inp.disabled=false;inp.classList.remove("ok","no");fb.innerHTML="";ck.hidden=false;ck.textContent=mode==="text"?"检查":"看答案";md.hidden=false;
+      if(pad)pad.clear();speak(t)}
+    W$(".mpw-listen").onclick=function(){if(cur)speak(mpwTarget(cur))};
+    W$(".mpw-hintb").onclick=function(){W$(".mpw-hint").hidden=false};
+    function record(ok){var t=mpwTarget(cur),s=st[t]||{n:0,ok:0};s.n++;if(ok)s.ok++;s.t=Date.now();st[t]=s;mpwSave(st)}
+    function nextBtn(label){var b=document.createElement("button");b.type="button";b.className="btn pri mpw-next";b.textContent=label;fb.appendChild(b);b.onclick=advance;try{b.focus({preventScroll:true})}catch(e){}}
+    function advance(){done++;if(queue.length)show();else finish()}
+    function finish(){W$(".mpw-bar i").style.width="100%";
+      box.querySelector(".mpw").innerHTML='<div class="res pass"><div class="res-pc">'+right+' / '+total+'</div><h3>'+(right===total?"全部写对了！":"写完了")+'</h3><p>第一次就写对的单词：'+right+' 个。没写对的下次会先出现。</p>'+
+        '<ul class="mpw-sum">'+log.map(function(x){return '<li class="'+(x.ok?"ok":"no")+'"><span>'+(x.ok?"✓":"✗")+'</span>'+itLine(x.t)+'<small lang="zh">'+esc(x.zh)+'</small></li>'}).join("")+'</ul></div>';
+      rel()}
+    /* text (Pencil + Scribble, or keyboard): checked automatically */
+    function check(){if(answered)return;var t=mpwTarget(cur),r=mpwJudge(inp.value,cur);if(r==="empty"){fb.innerHTML='<p class="mpw-msg">先写一个词。</p>';return}
+      answered=true;inp.disabled=true;ck.hidden=true;md.hidden=true;var first=!retried[t],ok=r==="ok";
+      inp.classList.add(ok?"ok":"no");if(first){record(ok);log.push({t:t,zh:cur[1],ok:ok});if(ok)right++}
+      var msg=ok?'<b class="ok">正确！</b>':r==="accent"?'<b class="no">差一点：注意重音符号。</b>':r==="article"?'<b class="no">差一点：别忘了冠词。</b>':'<b class="no">不太对。</b>';
+      fb.innerHTML='<p class="mpw-msg">'+msg+' '+(ok?itLine(t):'正确写法：<span class="mpw-right" lang="it">'+mpwDiff(inp.value,t)+'</span>'+mpwSay(t))+'</p>';
+      speak(t);
+      if(!ok&&first){retried[t]=1;queue.push(cur)}   /* a word written wrong comes back once at the end */
+      nextBtn(queue.length?"下一个":"看结果")}
+    ck.onclick=function(){if(mode==="text")check();else reveal()};
+    inp.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();check()}});
+    /* finger: draw on the pad, then compare with the answer and say how it went */
+    function reveal(){if(answered)return;answered=true;var t=mpwTarget(cur);ck.hidden=true;md.hidden=true;
+      fb.innerHTML='<p class="mpw-msg">正确写法：<span class="mpw-right" lang="it">'+esc(t)+'</span>'+mpwSay(t)+'</p><p class="mpw-msg">和你写的一样吗？</p><div class="acts"><button class="btn pri mpw-yes" type="button">写对了</button><button class="btn mpw-noo" type="button">写错了</button></div>';
+      speak(t);
+      fb.querySelector(".mpw-yes").onclick=function(){selfMark(true)};fb.querySelector(".mpw-noo").onclick=function(){selfMark(false)}}
+    function selfMark(ok){var t=mpwTarget(cur),first=!retried[t];if(first){record(ok);log.push({t:t,zh:cur[1],ok:ok});if(ok)right++}
+      if(!ok&&first){retried[t]=1;queue.push(cur)}var a=fb.querySelector(".acts");if(a)a.remove();nextBtn(queue.length?"下一个":"看结果")}
+    md.onclick=function(){mode=mode==="text"?"pad":"text";var p=mode==="pad";inp.hidden=p;padw.hidden=!p;md.textContent=p?"用 Pencil 或键盘写":"用手指写";ck.textContent=p?"看答案":"检查";
+      if(p&&!pad)pad=mpwPad(cv);if(p)pad.fit()};
+    show()}}}
+
+/* a lined drawing pad: pen pressure when there is one, palm resting on the glass is ignored once a pen has been used */
+function mpwPad(cv){var ctx=cv.getContext("2d"),down=null,last=null,penSeen=false,dpr=1;
+  function fit(){var r=cv.getBoundingClientRect();dpr=window.devicePixelRatio||1;cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);ctx.lineCap="round";ctx.lineJoin="round";
+    ctx.strokeStyle=getComputedStyle(cv).color||"#222"}
+  function pt(e){var r=cv.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top,p:e.pressure||0.5}}
+  cv.addEventListener("pointerdown",function(e){if(e.pointerType==="pen")penSeen=true;else if(penSeen&&e.pointerType==="touch")return;
+    down=e.pointerId;last=pt(e);try{cv.setPointerCapture(e.pointerId)}catch(x){}e.preventDefault()});
+  cv.addEventListener("pointermove",function(e){if(e.pointerId!==down)return;var evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];
+    evs.forEach(function(ev){var p=pt(ev);ctx.lineWidth=ev.pointerType==="pen"?2+p.p*5:4.5;ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(p.x,p.y);ctx.stroke();last=p});e.preventDefault()});
+  function up(e){if(e.pointerId===down){down=null;last=null}}
+  cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
+  var api={fit:fit,clear:function(){ctx.clearRect(0,0,cv.width,cv.height)}};
+  cv.parentNode.querySelector(".mpw-clear").onclick=api.clear;
+  window.addEventListener("resize",function(){if(!cv.closest("[hidden]"))fit()});
+  return api}
+
 /* ---------- percorso a livelli ----------
    Ogni lezione è un'unità divisa in tappe brevi: ascolto, parole, regola, suono, cultura, sfida.
    Superare la sfida (≥ 70 %) apre l'unità successiva; il ripasso di fine mondo vale anche come
@@ -5161,7 +5390,7 @@ function tick(){var t=dayKey(0);P.days[t]=(P.days[t]||0)+1;var ks=Object.keys(P.
 CULT=CULT||{};Object.keys(CULT).forEach(function(id){CULT[id].forEach(function(c){(c.w||[]).forEach(function(w){var k=w[0].toLowerCase();if(!DICT[k])DICT[k]=w[1]})})});
 
 /* ---------- contenuto delle tappe, preso dalle lezioni del libro ---------- */
-var STEPN={rec:["复习旧词","复习旧词","i-loop"],dlg:["听对话","Ascolta","i-ear"],voc:["学单词","Parole","i-cards"],rule:["学规则","Regola","i-bulb"],rev:["复习要点","Ripasso","i-loop"],snd:["练发音","Il suono","i-wave"],cult:["意大利文化","Cultura","i-moka"],test:["小测验","Verifica","i-check"]};
+var STEPN={rec:["复习旧词","复习旧词","i-loop"],dlg:["听对话","Ascolta","i-ear"],voc:["学单词","Parole","i-cards"],rule:["学规则","Regola","i-bulb"],rev:["复习要点","Ripasso","i-loop"],snd:["练发音","Il suono","i-wave"],cult:["意大利文化","Cultura","i-moka"],test:["小测验","Verifica","i-check"],write:["手写单词","Scrivere a mano","i-pen"]};
 function sec(id){return document.getElementById(id)}
 function readingNodes(id){var s=sec(id),rd=$("#reading",s);if(!rd||$(".dialog",s))return [];
   return Array.prototype.filter.call(s.children,function(c){return c===rd||c.contains($("#rdplay",s))||(c.matches("ul.plain")&&c.nextElementSibling&&c.nextElementSibling.contains($("#rdplay",s)))})}
@@ -5177,6 +5406,7 @@ function stepsOf(id){var U=UNITS[uIdx(id)],s=sec(id),out=[],ch=ruleChunks(id);
   if(U.kind==="review"){ch.forEach(function(c,i){out.push({k:"rev",i:i,of:ch.length,n:c})})}
   else{if(recWords(id).length>=4)out.push({k:"rec"});if($(".dialog",s)||readingNodes(id).length)out.push({k:"dlg"});
     if((VOC[id]||[]).length)out.push({k:"voc"});
+    if(typeof MPW_IPAD!=="undefined"&&MPW_IPAD&&(VOC[id]||[]).length)out.push({k:"write",opt:true});   /* iPad only, optional */
     ch.forEach(function(c,i){out.push({k:"rule",i:i,of:ch.length,n:c})});
     if($(".suono",s))out.push({k:"snd"})}
   if((CULT[id]||[]).length)out.push({k:"cult"});
@@ -5284,6 +5514,7 @@ function openStep(id,key,opt){opt=opt||{};var U=UNITS[uIdx(id)],steps=stepsOf(id
   else if(st.k==="rule"||st.k==="rev"){
     pages.push({draw:function(box){if(st.i===0){var ld=$("p.lead",s);if(ld)box.appendChild(ld.cloneNode(true))}box.appendChild(cloneNodes(st.n))},go:st.k==="rule"&&st.i===st.of-1&&exSplit(id).p.length?"练习一下":null});
     if(st.k==="rule"&&st.i===st.of-1){var pr=exSplit(id).p;if(pr.length)pages.push(quizPage(pr,"用刚学的规则做几道题。"))}}
+  else if(st.k==="write"){pages.push(writePage(id))}
   else if(st.k==="snd"){
     pages.push({draw:function(box){box.innerHTML='<p class="st-hint">每个例子先听，再大声跟读两三遍。</p>';box.appendChild(cloneNodes([$(".suono",s)]))},go:"我练好了"})}
   else if(st.k==="cult"){
@@ -5316,7 +5547,7 @@ function openReview(){var ws=reviewWords();if(ws.length<4)return;
 /* ---------- scheda dell'unità ---------- */
 var SH=document.createElement("div");SH.className="sheet-back";SH.hidden=true;SH.innerHTML='<div class="sheet" role="dialog" aria-modal="true"></div>';document.body.appendChild(SH);
 var sheet=$(".sheet",SH);SH.addEventListener("click",function(e){if(e.target===SH)closeModal()});
-function nextStep(id){var ss=stepsOf(id),d=P.done[id]||{};for(var i=0;i<ss.length;i++)if(!d[ss[i].key])return ss[i];return ss[ss.length-1]}
+function nextStep(id){var ss=stepsOf(id).filter(function(st){return !st.opt}),d=P.done[id]||{};for(var i=0;i<ss.length;i++)if(!d[ss[i].key])return ss[i];return ss[ss.length-1]}
 function openSheet(id){var i=uIdx(id),U=UNITS[i],ss=stepsOf(id),d=P.done[id]||{},open=unlocked(i),nx=nextStep(id),s=sec(id),ld=$("p.lead",s);
   sheet.className="sheet t-"+U.color;
   var kick=U.kind==="lesson"?"第 "+U.n+" 课 · Lezione "+U.n:"复习 · "+U.it;
@@ -5378,8 +5609,8 @@ var ZH=C.speak==="zh",UI=C.speak; /* UI: the learner's language (it, zh, es, hi,
 var LL={ja:"ja",zh:"zh-CN",it:"it"}[C.learn]||C.learn;
 var S={
 it:{locale:"it-IT",tabs:["Oggi","Corso","Esame","Cultura","Strumenti"],hi:["Buongiorno","Buon pomeriggio","Buonasera"],
-  steps:{rec:"Parole di prima",dlg:"Dialogo",voc:"Parole",rule:"Grammatica",rev:"Ripasso",snd:"Suoni e scrittura",cult:"Cultura",test:"Verifica"},
-  stepSub:{rec:function(n){return n+" parole delle lezioni precedenti"},dlg:"Ascolta, leggi, recita",voc:function(n){return n+" parole nuove"},snd:"Ascolta e ripeti",cult:function(n){return n===1?"1 scheda":n+" schede"},test:function(n){return n+" domande · aggiorna la padronanza"}},
+  steps:{rec:"Parole di prima",dlg:"Dialogo",voc:"Parole",rule:"Grammatica",rev:"Ripasso",snd:"Suoni e scrittura",cult:"Cultura",test:"Verifica",write:"Scrivere a mano"},
+  stepSub:{write:"Facoltativa · scrivi a mano le parole nuove",rec:function(n){return n+" parole delle lezioni precedenti"},dlg:"Ascolta, leggi, recita",voc:function(n){return n+" parole nuove"},snd:"Ascolta e ripeti",cult:function(n){return n===1?"1 scheda":n+" schede"},test:function(n){return n+" domande · aggiorna la padronanza"}},
   lesson:function(n){return "Lezione "+n},review:"Ripasso",min:"min",left:function(m){return "circa "+m+" min rimasti"},
   forToday:"Per oggi",forTodaySub:function(m){return "Il tuo tempo: "+m+" min"},resume:"Riprendi",go:"Vai",
   next:"Prossimo passo",reviewT:"Ripasso parole",reviewS:function(n,m){return n+(n===1?" parola":" parole")+" da ripassare oggi · circa "+m+" min"},reviewNone:"Niente da ripassare oggi: ogni parola torna quando stai per dimenticarla.",
@@ -5404,8 +5635,8 @@ it:{locale:"it-IT",tabs:["Oggi","Corso","Esame","Cultura","Strumenti"],hi:["Buon
   offT:"Senza connessione",offPages:"Le lezioni sono già salvate su questo dispositivo.",offBtn:function(mb){return "Scarica l'audio del corso ("+mb+" MB)"},offBusy:function(a,b){return "Scaricamento… "+a+" di "+b}
   ,offDone:"Fatto: lezioni e audio funzionano anche senza connessione.",offErr:"Download interrotto: riprova con una connessione stabile.",offVoice:"La voce è quella del tuo dispositivo: funziona anche senza connessione.",voiceT:"Voce cinese",voiceAuto:"Automatica",voiceTip:"Su iPhone la voce più naturale è una voce cinese «Premium» o «Ottimizzata»: si scarica gratis da Impostazioni › Accessibilità › Contenuto letto › Voci › Cinese (Cina continentale). Poi sceglila qui.",theme:"Tema",themes:["Auto","Chiaro","Scuro"],redoPlan:"Rifai il piano",changeCourse:"Cambia corso o lingua",reset:"Cancella tutto e ricomincia",resetQ:"Cancellare piano e progressi salvati in questo dispositivo?",close:"Chiudi",back:"Indietro"},
 es:{locale:"es-ES",tabs:["Hoy","Curso","Examen","Cultura","Herramientas"],hi:["Buenos días","Buenas tardes","Buenas noches"],
-  steps:{rec:"Palabras de antes",dlg:"Diálogo",voc:"Palabras",rule:"Gramática",rev:"Repaso",snd:"Pronunciación",cult:"Cultura",test:"Prueba"},
-  stepSub:{rec:function(n){return n+" palabras de lecciones anteriores"},dlg:"Escucha, lee, actúa",voc:function(n){return n+" palabras nuevas"},snd:"Escucha y repite",cult:function(n){return n===1?"1 ficha":n+" fichas"},test:function(n){return n+" preguntas · actualiza tu dominio"}},
+  steps:{rec:"Palabras de antes",dlg:"Diálogo",voc:"Palabras",rule:"Gramática",rev:"Repaso",snd:"Pronunciación",cult:"Cultura",test:"Prueba",write:"Escribir a mano"},
+  stepSub:{write:"Opcional · escribe a mano las palabras nuevas",rec:function(n){return n+" palabras de lecciones anteriores"},dlg:"Escucha, lee, actúa",voc:function(n){return n+" palabras nuevas"},snd:"Escucha y repite",cult:function(n){return n===1?"1 ficha":n+" fichas"},test:function(n){return n+" preguntas · actualiza tu dominio"}},
   lesson:function(n){return "Lección "+n},review:"Repaso",min:"min",left:function(m){return "quedan unos "+m+" min"},
   forToday:"Para hoy",forTodaySub:function(m){return "Tu tiempo: "+m+" min"},resume:"Continuar",go:"Ir",
   next:"Siguiente paso",reviewT:"Repaso de palabras",reviewS:function(n,m){return n+(n===1?" palabra":" palabras")+" para repasar hoy · unos "+m+" min"},reviewNone:"Nada que repasar hoy: cada palabra vuelve cuando estás a punto de olvidarla.",
@@ -5428,8 +5659,8 @@ es:{locale:"es-ES",tabs:["Hoy","Curso","Examen","Cultura","Herramientas"],hi:["B
   offT:"Sin conexión",offPages:"Las lecciones ya están guardadas en este dispositivo.",offBtn:function(mb){return "Descargar el audio del curso ("+mb+" MB)"},offBusy:function(a,b){return "Descargando… "+a+" de "+b}
   ,offDone:"Listo: lecciones y audio funcionan también sin conexión.",offErr:"Descarga interrumpida: vuelve a intentarlo con una conexión estable.",offVoice:"La voz es la de tu dispositivo: funciona también sin conexión.",voiceT:"Voz",voiceAuto:"Automática",voiceTip:"",theme:"Tema",themes:["Auto","Claro","Oscuro"],redoPlan:"Rehacer el plan",changeCourse:"Cambiar de curso o de idioma",reset:"Borrar todo y empezar de nuevo",resetQ:"¿Borrar el plan y el progreso guardados en este dispositivo?",close:"Cerrar",back:"Atrás"},
 hi:{locale:"hi-IN",tabs:["आज","कोर्स","परीक्षा","संस्कृति","साधन"],hi:["सुप्रभात","नमस्ते","शुभ संध्या"],
-  steps:{rec:"पिछले शब्द",dlg:"संवाद",voc:"शब्द",rule:"व्याकरण",rev:"दोहराव",snd:"उच्चारण",cult:"संस्कृति",test:"जाँच"},
-  stepSub:{rec:function(n){return "पिछले पाठों के "+n+" शब्द"},dlg:"सुनें, पढ़ें, बोलें",voc:function(n){return n+" नए शब्द"},snd:"सुनें और दोहराएँ",cult:function(n){return n===1?"1 कार्ड":n+" कार्ड"},test:function(n){return n+" सवाल · आपकी पकड़ अपडेट होती है"}},
+  steps:{rec:"पिछले शब्द",dlg:"संवाद",voc:"शब्द",rule:"व्याकरण",rev:"दोहराव",snd:"उच्चारण",cult:"संस्कृति",test:"जाँच",write:"हाथ से लिखना"},
+  stepSub:{write:"वैकल्पिक · नए शब्द हाथ से लिखें",rec:function(n){return "पिछले पाठों के "+n+" शब्द"},dlg:"सुनें, पढ़ें, बोलें",voc:function(n){return n+" नए शब्द"},snd:"सुनें और दोहराएँ",cult:function(n){return n===1?"1 कार्ड":n+" कार्ड"},test:function(n){return n+" सवाल · आपकी पकड़ अपडेट होती है"}},
   lesson:function(n){return "पाठ "+n},review:"दोहराव",min:"मिनट",left:function(m){return "लगभग "+m+" मिनट बाक़ी"},
   forToday:"आज के लिए",forTodaySub:function(m){return "आपका समय: "+m+" मिनट"},resume:"जारी रखें",go:"चलें",
   next:"अगला चरण",reviewT:"शब्दों का दोहराव",reviewS:function(n,m){return "आज दोहराने के लिए "+n+" शब्द · लगभग "+m+" मिनट"},reviewNone:"आज दोहराने को कुछ नहीं: हर शब्द तभी लौटता है जब आप उसे भूलने वाले होते हैं।",
@@ -5452,8 +5683,8 @@ hi:{locale:"hi-IN",tabs:["आज","कोर्स","परीक्षा","स
   offT:"बिना इंटरनेट",offPages:"पाठ पहले से इस डिवाइस पर सहेजे हुए हैं।",offBtn:function(mb){return "कोर्स का ऑडियो डाउनलोड करें ("+mb+" MB)"},offBusy:function(a,b){return "डाउनलोड हो रहा है… "+b+" में से "+a}
   ,offDone:"तैयार: पाठ और ऑडियो बिना इंटरनेट के भी चलते हैं, समुद्र में भी।",offErr:"डाउनलोड रुक गया: अच्छे कनेक्शन के साथ फिर से कोशिश करें।",offVoice:"आवाज़ आपके डिवाइस की है: यह बिना इंटरनेट के भी चलती है।",voiceT:"आवाज़",voiceAuto:"अपने-आप",voiceTip:"",theme:"थीम",themes:["अपने-आप","हल्की","गहरी"],redoPlan:"योजना फिर से बनाएँ",changeCourse:"कोर्स या भाषा बदलें",reset:"सब मिटाकर फिर से शुरू करें",resetQ:"इस डिवाइस पर सहेजी गई योजना और प्रगति मिटा दें?",close:"बंद करें",back:"पीछे"},
 tl:{locale:"fil-PH",tabs:["Ngayon","Kurso","Pagsusulit","Kultura","Kasangkapan"],hi:["Magandang umaga","Magandang hapon","Magandang gabi"],
-  steps:{rec:"Mga salita noon",dlg:"Usapan",voc:"Mga salita",rule:"Gramatika",rev:"Balik-aral",snd:"Bigkas",cult:"Kultura",test:"Pagsubok"},
-  stepSub:{rec:function(n){return n+" salita mula sa mga naunang aralin"},dlg:"Makinig, magbasa, gumanap",voc:function(n){return n+" bagong salita"},snd:"Makinig at ulitin",cult:function(n){return n===1?"1 kard":n+" kard"},test:function(n){return n+" tanong · ina-update ang husay mo"}},
+  steps:{rec:"Mga salita noon",dlg:"Usapan",voc:"Mga salita",rule:"Gramatika",rev:"Balik-aral",snd:"Bigkas",cult:"Kultura",test:"Pagsubok",write:"Isulat sa kamay"},
+  stepSub:{write:"Opsiyonal · isulat sa kamay ang mga bagong salita",rec:function(n){return n+" salita mula sa mga naunang aralin"},dlg:"Makinig, magbasa, gumanap",voc:function(n){return n+" bagong salita"},snd:"Makinig at ulitin",cult:function(n){return n===1?"1 kard":n+" kard"},test:function(n){return n+" tanong · ina-update ang husay mo"}},
   lesson:function(n){return "Aralin "+n},review:"Balik-aral",min:"min",left:function(m){return "mga "+m+" min pa"},
   forToday:"Para ngayon",forTodaySub:function(m){return "Ang oras mo: "+m+" min"},resume:"Magpatuloy",go:"Tara",
   next:"Susunod na hakbang",reviewT:"Balik-aral ng mga salita",reviewS:function(n,m){return n+" salitang babalikan ngayon · mga "+m+" min"},reviewNone:"Walang babalikan ngayon: bumabalik ang bawat salita kapag malapit mo na itong makalimutan.",
@@ -5476,8 +5707,8 @@ tl:{locale:"fil-PH",tabs:["Ngayon","Kurso","Pagsusulit","Kultura","Kasangkapan"]
   offT:"Offline",offPages:"Naka-save na sa device na ito ang mga aralin.",offBtn:function(mb){return "I-download ang audio ng kurso ("+mb+" MB)"},offBusy:function(a,b){return "Nagda-download… "+a+" sa "+b}
   ,offDone:"Handa na: gumagana ang mga aralin at audio kahit offline, kahit nasa laot.",offErr:"Naputol ang download: subukan muli kapag maayos ang koneksyon.",offVoice:"Boses ng device mo ito: gumagana rin kahit offline.",voiceT:"Boses",voiceAuto:"Awtomatiko",voiceTip:"",theme:"Tema",themes:["Awtomatiko","Maliwanag","Madilim"],redoPlan:"Gawin muli ang plano",changeCourse:"Palitan ang kurso o wika",reset:"Burahin lahat at magsimula muli",resetQ:"Burahin ang plano at progresong naka-save sa device na ito?",close:"Isara",back:"Bumalik"},
 zh:{locale:"zh-CN",tabs:["今天","课程","考试","文化","工具"],hi:["早上好","下午好","晚上好"],
-  steps:{rec:"复习旧词",dlg:"对话",voc:"单词",rule:"语法",rev:"复习",snd:"发音",cult:"文化",test:"小测验"},
-  stepSub:{rec:function(n){return "前几课的 "+n+" 个单词"},dlg:"听、读、跟着说",voc:function(n){return n+" 个新单词"},snd:"听和跟读",cult:function(n){return n+" 张卡片"},test:function(n){return n+" 道题 · 更新掌握度"}},
+  steps:{rec:"复习旧词",dlg:"对话",voc:"单词",rule:"语法",rev:"复习",snd:"发音",cult:"文化",test:"小测验",write:"手写单词"},
+  stepSub:{write:"可选 · 用 Apple Pencil 手写本课的新单词",rec:function(n){return "前几课的 "+n+" 个单词"},dlg:"听、读、跟着说",voc:function(n){return n+" 个新单词"},snd:"听和跟读",cult:function(n){return n+" 张卡片"},test:function(n){return n+" 道题 · 更新掌握度"}},
   lesson:function(n){return "第 "+n+" 课"},review:"复习",min:"分钟",left:function(m){return "还剩约 "+m+" 分钟"},
   forToday:"今天",forTodaySub:function(m){return "你的时间："+m+" 分钟"},resume:"继续",go:"开始",
   next:"下一步",reviewT:"复习单词",reviewS:function(n,m){return "今天要复习 "+n+" 个单词 · 约 "+m+" 分钟"},reviewNone:"今天没有要复习的单词：每个词都会在你快要忘记时回来。",
@@ -5530,17 +5761,19 @@ function stepMinutes(id,st){
   if(st.k==="rec")return 3;
   if(st.k==="rule"||st.k==="rev"){var t=0;st.n.forEach(function(n){t+=tlen(n)});return Math.max(4,Math.min(15,Math.round(t/260)+(st.k==="rule"&&st.i===st.of-1?3:0)))}
   if(st.k==="snd")return 5;
+  if(st.k==="write")return 6;
   if(st.k==="cult")return 3*(CULT[id]||[]).length;
   return Math.round(exSplit(id).t.length*0.6)+2}
 function stepDone(id,st){return st.k==="test"?!!(P.sc[id]):!!(P.done[id]&&P.done[id][st.key])}
-function info(id){var ss=stepsOf(id),tot=0,left=0,done=0;ss.forEach(function(st){var m=stepMinutes(id,st);tot+=m;if(stepDone(id,st))done++;else left+=m});
+function info(id){var all=stepsOf(id),ss=all.filter(function(st){return !st.opt}),tot=0,left=0,done=0;ss.forEach(function(st){var m=stepMinutes(id,st);tot+=m;if(stepDone(id,st))done++;else left+=m});
   var sc=P.sc[id],pc=sc?Math.round(sc[0]/Math.max(1,sc[1])*100):null;
-  return {steps:ss,tot:tot,left:left,done:done,n:ss.length,pc:pc,verified:pc!=null&&pc>=70,started:done>0}}
-function nextOf(id){var ss=stepsOf(id);for(var i=0;i<ss.length;i++)if(!stepDone(id,ss[i]))return ss[i];return null}
+  return {steps:all,tot:tot,left:left,done:done,n:ss.length,pc:pc,verified:pc!=null&&pc>=70,started:done>0}}
+function nextOf(id){var ss=stepsOf(id).filter(function(st){return !st.opt});for(var i=0;i<ss.length;i++)if(!stepDone(id,ss[i]))return ss[i];return null}
 function hereIdx(){for(var i=0;i<UNITS.length;i++){var U=UNITS[i];if(U.w<(P.skip||1))continue;if(!info(U.id).verified)return i}return -1}
 function canDo(id){var s=sec(id),cd=s&&q("ul.cando",s);if(!cd)return [];
   return qa("li:not(.cnt)",cd).map(function(li){var x=li.cloneNode(true);qa("input,rt,.ro-i,.ro,.wro",x).forEach(function(e){e.remove()});return x.textContent.replace(/\s+/g," ").trim()}).filter(Boolean)}
 function stepSub(id,st){var d=S.stepSub[st.k];
+  if(st.k==="write")return d||"";
   if(st.k==="voc")return d(lessonWords(id).length);
   if(st.k==="rec")return d(recWords(id).length);
   if(st.k==="cult")return d((CULT[id]||[]).length);
@@ -6203,6 +6436,29 @@ if(/[?&]audit=1/.test(location.search))window.MPAUDIT=function(){
   return {total:Object.keys(seen).length,miss:Object.keys(miss),all:seen,says:Object.keys(says)}};
 /* offline support: the same service worker as the home page (scope: the whole app) */
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){try{navigator.serviceWorker.register("../../sw.js",{scope:"../../"}).catch(function(){})}catch(e){}}
+/* ---------- every word of the language being learned can be heard (courses with "tapAll" in courses.json) ----------
+   For courses whose learner language is in another script (it-zh: Chinese around Italian) any Latin word that the course
+   dictionary knows becomes tappable, also where the text was written without {braces}. Links, buttons, labels and
+   summaries keep their own tap; word cards already have their play button. After a question is answered, its options
+   and tiles in the language being learned play when tapped. */
+if(C.tapAll&&typeof linkMixed==="function"){
+  document.documentElement.classList.add("mp-tapall");
+  var TA_SKIP="a,button,input,textarea,select,label,summary,script,style,svg,.w,[data-say],.wi,.tip,.mpw";
+  var taNode=function(n){var t=n.nodeValue,p=n.parentElement;if(!p||!/[A-Za-zÀ-ÖØ-öø-ÿ]{2}/.test(t)||p.closest(TA_SKIP))return;
+    var h=linkMixed(t);if(h.indexOf('class="w"')<0)return;var f=document.createElement("span");f.innerHTML=h;
+    var frag=document.createDocumentFragment();while(f.firstChild)frag.appendChild(f.firstChild);p.replaceChild(frag,n)};
+  var taScan=function(root){if(root.nodeType===3){taNode(root);return}if(root.nodeType!==1||(root.closest&&root.closest(TA_SKIP)))return;
+    var tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),a=[],n;while((n=tw.nextNode()))a.push(n);a.forEach(taNode)};
+  var taQ=[],taT=0;
+  new MutationObserver(function(ms){ms.forEach(function(m){for(var i=0;i<m.addedNodes.length;i++)taQ.push(m.addedNodes[i])});
+    if(!taT)taT=requestAnimationFrame(function(){taT=0;var q=taQ;taQ=[];q.forEach(function(n){if(n.isConnected)taScan(n)})})}).observe(document.body,{childList:true,subtree:true});
+  taScan(document.body);
+  /* answered questions: disabled options let the tap through (CSS), and the option under the finger is spoken */
+  document.addEventListener("click",function(e){var q=e.target.closest&&e.target.closest(".q");if(!q)return;
+    var done=q.dataset.locked||q.querySelector(".opt:disabled,.xtile:disabled,.xword:disabled,.xopt:disabled");if(!done)return;
+    var hit=null;qa(".opt[lang],.xtile[lang],.xword[lang],.xopt [lang]",q).forEach(function(b){var r=b.getBoundingClientRect();if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)hit=b});
+    if(hit){var t=hit.textContent.replace(/\s+/g," ").trim();if(t&&!e.target.closest("[data-say]"))speak(t)}});
+}
 /* first visit straight to the page: land on Today */
 if(!location.hash||location.hash==="#"||location.hash==="#mappa")try{history.replaceState(null,"","#/oggi")}catch(e){}
 render();

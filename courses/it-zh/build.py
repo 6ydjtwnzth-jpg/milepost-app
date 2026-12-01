@@ -62,6 +62,7 @@ ICONS = {
 'i-ear':'<path d="M20 26 A14 14 0 0 1 48 26 C48 36 40 38 38 46 C36 54 30 58 24 56" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><path d="M28 27 A6 6 0 0 1 40 27 C40 31 36 33 35 36" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>',
 'i-trophy':'<path d="M16 6 H48 V24 A16 16 0 0 1 16 24Z"/><path d="M16 12 H6 V18 A10 10 0 0 0 16 28 M48 12 H58 V18 A10 10 0 0 1 48 28" fill="none" stroke="currentColor" stroke-width="4.5"/><rect x="28" y="38" width="8" height="12" fill-opacity=".55"/><rect x="18" y="50" width="28" height="9" rx="3"/>',
 'i-moka':'<path d="M18 30 H46 L52 60 H12Z"/><path d="M20 28 L24 10 H40 L44 28Z" fill-opacity=".55"/><rect x="28" y="3" width="8" height="8" rx="3"/><path d="M46 36 C56 36 58 48 50 52" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M18 28 L8 22" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>',
+'i-pen':'<path d="M44 6 L58 20 L52 26 L38 12Z" fill-opacity=".55"/><path d="M35 15 L49 29 L22 56 L8 42Z"/><path d="M8 42 L22 56 L4 60Z" fill="var(--c)"/>',
 'i-star':'<polygon points="32,3 40,22 61,23 45,37 50,58 32,47 14,58 19,37 3,23 24,22"/>',
 }
 
@@ -188,7 +189,7 @@ def main():
             sprite() + '\n' + rd('topbar.html') + '<div class="book">\n' + toc() + '\n\n<main>\n' + hero + '\n' +
             '<section class="lesson t-green" id="metodo" data-kind="intro">\n  <header class="lhead"><div class="lh-text"><div class="kicker"><span>开始之前</span><span class="itk">Il metodo</span></div>\n  <h2>学习方法：先用耳朵，再用嘴巴</h2></div><svg class="lic" aria-hidden="true"><use href="#i-bulb"/></svg></header>\n' + metodo + '\n</section>\n\n' +
             ''.join(body) + footer + '\n</main>\n</div>\n\n<script>\n(function(){\n"use strict";\n' +
-            rd('js', 'dict.js') + '\n' + rd('js', 'dict2.js') + '\n' + data_js + '\n' + exams_js() + '\n' + rd('js', 'app.js') + '\n' + rd('js', 'path.js') + '\n})();\n</script>\n\n</body>\n</html>\n')
+            rd('js', 'dict.js') + '\n' + rd('js', 'dict2.js') + '\n' + data_js + '\n' + exams_js() + '\n' + rd('js', 'app.js') + '\n' + rd('js', 'write.js') + '\n' + rd('js', 'path.js') + '\n})();\n</script>\n\n</body>\n</html>\n')
     with open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8') as f:
         f.write(page)
     print(f'index.html: {n_less} lessons, {n_dlg} dialogs, {n_ex} exercises, {n_voc} words, {len(page)//1024} KB')

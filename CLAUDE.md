@@ -72,6 +72,18 @@ ciò che manca si mostra come "In arrivo".
   lettura 1; nessuna soglia ufficiale, la fissa la compagnia: qui 60% indicativo) più le prove Cambridge di en-it con le
   spiegazioni tradotte. Voci: Kokoro `if_sara`/`im_nicola` (italiano, file condivisi con it-zh e it-es), `bf_emma`,
   `bm_george`, `bf_lily` (inglese, file condivisi con en-it). I testi in hindi e filippino vanno riletti da un madrelingua.
+- it-zh (italiano per cinesi), due funzioni solo sue:
+  - `"tapAll": true` in `shell/courses.json`: ogni parola italiana che il dizionario del corso conosce diventa toccabile e si
+    ascolta ovunque, anche nei testi scritti senza graffe (MutationObserver in `shell/course-app.js`, che usa `linkMixed` del
+    motore); restano fuori link, pulsanti, etichette e `summary`. Dopo la risposta, toccare un'opzione o una tessera in
+    italiano la pronuncia. Ha senso solo dove la lingua di chi studia ha un'altra scrittura. Una parola nuova da far ascoltare
+    va in `src/js/dict2.js` (significato) e ha bisogno del suo file audio (voce `if_sara`).
+  - Scrittura a mano solo su iPad (`src/js/write.js`): tappa facoltativa «手写单词» dopo le parole della lezione (`opt:true`,
+    non conta per il completamento; `info`/`nextOf` in `shell/course-app.js` ignorano le tappe facoltative). Si vede il
+    significato in cinese, si sente la parola e la si scrive con l'articolo: con la Apple Pencil iPadOS trasforma la
+    scrittura in testo (Scribble) e l'app corregge (accento e articolo mancanti segnalati a parte); col dito si disegna su un
+    blocco e ci si autovaluta. Al massimo 8 parole per volta, prima quelle scritte meno; risultati in `<storageKey>-write`.
+    L'iPad si riconosce dallo user agent (anche iPadOS che si presenta come Mac con il touch); `?ipad=1` la attiva per prova.
 - Racconti (scheda Cultura): `courses/<id>/src/reads.js` (`READS`: titolo, lezione consigliata `after`, frasi [testo, traduzione],
   parole nuove `gloss`, domande con risposta `a`). Solo fiabe tradizionali o testi nostri (niente opere protette).
   `node tools/reads_check.js <id>` elenca le parole non ancora viste nel corso fino a `after` e senza nota: deve restare vuoto.

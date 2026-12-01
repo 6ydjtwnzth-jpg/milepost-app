@@ -157,7 +157,8 @@
           "soon": true
         }
       ],
-      "examNote": "CILS、PLIDA 每年有多次考试，请在考点确认日期。"
+      "examNote": "CILS、PLIDA 每年有多次考试，请在考点确认日期。",
+      "tapAll": true
     },
     {
       "id": "en-it",
