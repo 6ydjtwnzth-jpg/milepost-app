@@ -157,7 +157,7 @@ document.addEventListener("keydown",function(e){var t=e.target;if((e.key==="Ente
 var tip=document.createElement("div");tip.className="tip";tip.setAttribute("role","tooltip");tip.hidden=true;document.body.appendChild(tip);
 var tipTimer=null,tipFor=null;
 function showTip(w){var h=w.getAttribute("data-say"),m=meaning(h);
-  tip.innerHTML='<span class="tip-w" lang="it">'+esc(h)+'</span>'+(m?'<span class="tip-m">'+esc(m)+'</span>':'');
+  tip.innerHTML='<span class="tip-w" lang="it">'+esc(h)+'</span>'+ipaSpan(h,"tip-i")+(m?'<span class="tip-m">'+esc(m)+'</span>':'');
   tip.hidden=false;tipFor=w;
   var r=w.getBoundingClientRect(),tw=tip.offsetWidth,th=tip.offsetHeight,vw=document.documentElement.clientWidth;
   var x=Math.max(8,Math.min(vw-tw-8,r.left+r.width/2-tw/2)),y=r.top-th-8;if(y<8)y=r.bottom+8;
@@ -298,15 +298,17 @@ var fr=$("#frasario");if(fr){fr.innerHTML=FRASI.map(function(g){return '<h3>'+g[
 
 /* ---------- vocabolario ---------- */
 function art(w,g){if(g==="m")return /^[aeiouh]/i.test(w)?"l'":(/^(s[^aeiou]|z|gn|ps|y)/i.test(w)?"lo ":"il ");if(g==="f")return /^[aeiou]/i.test(w)?"l'":"la ";return ""}
+/* IPA under a word (ipa.js): «il caffè» → /il kafˈfɛ/; nothing when a word of it is not known */
+function ipaSpan(t,cls){var p=typeof ipaOf==="function"?ipaOf(t):"";return p?'<span class="'+(cls||"ipa")+'" lang="und-fonipa">'+esc(p)+'</span>':""}
 function wordHTML(r){var g=r[2],a=art(r[0],g);return g?'<span class="'+g+'"><span class="art">'+a+'</span>'+esc(r[0])+'</span>':esc(r[0])}
 function lessonLabel(L){return L.kind==="lesson"?"第 "+L.n+" 课 · "+L.zh:L.zh}
 var vt=$("#vocabtbl");if(vt){var rowsV=['<tr><th>意大利语</th><th>中文</th><th>性</th><th></th></tr>'];
   LESSONS.forEach(function(L){var ws=VOC[L.id];if(!ws||!ws.length)return;rowsV.push('<tr class="grp"><td colspan="4">'+esc(lessonLabel(L))+'</td></tr>');
-    ws.forEach(function(r){rowsV.push('<tr><td class="itc" lang="it">'+wordHTML(r)+'</td><td>'+esc(r[1])+'</td><td class="fc-g">'+(r[2]==="m"?"阳性":r[2]==="f"?"阴性":"")+'</td><td><button class="say sm" data-say="'+esc(art(r[0],r[2])+r[0])+'" aria-label="播放">'+SPK+'</button></td></tr>')})});
+    ws.forEach(function(r){rowsV.push('<tr><td class="itc" lang="it">'+wordHTML(r)+ipaSpan(art(r[0],r[2])+r[0])+'</td><td>'+esc(r[1])+'</td><td class="fc-g">'+(r[2]==="m"?"阳性":r[2]==="f"?"阴性":"")+'</td><td><button class="say sm" data-say="'+esc(art(r[0],r[2])+r[0])+'" aria-label="播放">'+SPK+'</button></td></tr>')})});
   vt.innerHTML=rowsV.join("")}
 /* parole di ogni lezione */
 function renderWords(el){var ws=VOC[el.getAttribute("data-voc")]||[];
-  el.innerHTML=ws.map(function(r){return '<div class="wd"><span class="wi" lang="it">'+wordHTML(r)+'</span><span class="wz">'+esc(r[1])+'</span><button class="say sm" data-say="'+esc(art(r[0],r[2])+r[0])+'" aria-label="播放">'+SPK+'</button>'+wordExHTML(r)+'</div>'}).join("")}
+  el.innerHTML=ws.map(function(r){return '<div class="wd"><span class="wi" lang="it">'+wordHTML(r)+ipaSpan(art(r[0],r[2])+r[0])+'</span><span class="wz">'+esc(r[1])+'</span><button class="say sm" data-say="'+esc(art(r[0],r[2])+r[0])+'" aria-label="播放">'+SPK+'</button>'+wordExHTML(r)+'</div>'}).join("")}
 $$(".words[data-voc]").forEach(renderWords);
 /* sono capace di */
 $$("ul.cando[data-cando]").forEach(function(ul){var id=ul.getAttribute("data-cando"),lis=$$("li",ul),st=state.can[id]||[];
@@ -325,7 +327,7 @@ function pick(){return SRS.pick(FW(),fcCur)}
 function drawBoxes(){var c=[0,0,0,0,0];FW().forEach(function(w){c[bx(w)-1]++});var mx=Math.max.apply(null,c)||1;
   $("#fcboxes").innerHTML=c.map(function(n,i){return '<div><div class="bar"><i style="height:'+(n/mx*100)+'%"></i></div><b>'+n+'</b><span>盒子 '+(i+1)+'</span></div>'}).join("")}
 function drawCard(auto){var w=fcCur,m=prefs.fcm,full=art(w[0],w[2])+w[0];
-  var word='<div class="fc-word" lang="it">'+wordHTML(w)+'</div>',gtxt=w[2]==="m"?"阳性名词":w[2]==="f"?"阴性名词":"";
+  var word='<div class="fc-word" lang="it">'+wordHTML(w)+'</div>'+ipaSpan(full,"fc-ipa"),gtxt=w[2]==="m"?"阳性名词":w[2]==="f"?"阴性名词":"";
   var front=m==="ear"?'<button class="fc-ear" id="fcplay" type="button" aria-label="播放单词">'+SPK+'</button><p class="fc-hint">听，这是什么意思？先说出来，再看答案。</p>'
     :m==="say"?'<p class="fc-zh">'+esc(w[1])+'</p><p class="fc-hint">用意大利语大声说出来'+(w[2]?'（带冠词）':'')+'，再看答案。</p>'
     :word+'<p class="fc-hint">说出它的意思，再看答案。</p>';
@@ -392,7 +394,7 @@ setupReading(document);
 /* ---------- tutte le parole italiane cliccabili ---------- */
 (function(){
   var MAIN=$("main");if(!MAIN)return;
-  var SKIP="button,.w,script,style,.tok,.opts,.fc-card,#fcboxes,.toc,.stats,.kicker,.tip,.legend,#alfabeto,.conjugator,.demo,.map,.hero-card,.xref,.words,.cando,input,select,.fc-range";
+  var SKIP="button,.w,script,style,[lang=\"und-fonipa\"],.tok,.opts,.fc-card,#fcboxes,.toc,.stats,.kicker,.tip,.legend,#alfabeto,.conjugator,.demo,.map,.hero-card,.xref,.words,.cando,input,select,.fc-range";
   function replaceText(node,html){var t=document.createElement("template");t.innerHTML=html;node.parentNode.replaceChild(t.content,node)}
   function textNodes(root){var out=[],tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),n;while((n=tw.nextNode())){if(!n.nodeValue.trim())continue;var p=n.parentElement;if(!p||p.closest(SKIP))continue;out.push(n)}return out}
   /* zone tutte in italiano: ogni parola diventa cliccabile */

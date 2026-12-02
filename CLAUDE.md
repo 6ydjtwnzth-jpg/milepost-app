@@ -84,6 +84,11 @@ ciò che manca si mostra come "In arrivo".
     scrittura in testo (Scribble) e l'app corregge (accento e articolo mancanti segnalati a parte); col dito si disegna su un
     blocco e ci si autovaluta. Al massimo 8 parole per volta, prima quelle scritte meno; risultati in `<storageKey>-write`.
     L'iPad si riconosce dallo user agent (anche iPadOS che si presenta come Mac con il touch); `?ipad=1` la attiva per prova.
+  - Pronuncia in IPA (`src/js/ipa.js`, generato da `python3 tools/it_ipa.py <it-dictionary.json>`): sotto ogni parola delle
+    schede, nella lista parole, nelle flashcard e nel fumetto («il caffè /il kafˈfɛ/»). Fonte: Wiktionary italiano (CC BY-SA)
+    dal dataset Hugging Face `snizio/parsed-italian-wiktionary`; il dataset ha errori (trascrizioni tronche, accenti), quindi
+    le voci sbagliate o mancanti stanno in `MANUAL` nel tool, controllate a mano dopo un confronto automatico con la lettura
+    della grafia e con espeak-ng. Parola nuova nella lista: rigenerare `ipa.js` e verificare che abbia la trascrizione.
 - Racconti (scheda Cultura): `courses/<id>/src/reads.js` (`READS`: titolo, lezione consigliata `after`, frasi [testo, traduzione],
   parole nuove `gloss`, domande con risposta `a`). Solo fiabe tradizionali o testi nostri (niente opere protette).
   `node tools/reads_check.js <id>` elenca le parole non ancora viste nel corso fino a `after` e senza nota: deve restare vuoto.
