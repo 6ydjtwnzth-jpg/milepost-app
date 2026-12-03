@@ -197,18 +197,25 @@ html.modal-open,html.modal-open body{overflow:hidden}
 .fc-ipa{display:block;font-size:17px;margin-top:6px;text-align:center}
 
 /* ---------- animated dialogue scene (prototype) ---------- */
-.scn{--skin:#f4c7a1;--hair:#2a2230;--scn-ink:#2a2230;--cheek:#ff9fb6;--tap:48px;--steel:#c9c3d1;--wood:#c98a55;--bread:#e8a44a;--foam:#e9cfa8;--mouth:#7a2a34;
+.scn,.scn-grid{--skin:#f4c7a1;--skin2:#e3ad85;--hair:#2a2230;--hair-br:#6b3f26;--hair-gr:#a29aab;--board:#2f4a3f;--scn-ink:#2a2230;--cheek:#ff9fb6;--tap:48px;--steel:#c9c3d1;--wood:#c98a55;--bread:#e8a44a;--foam:#e9cfa8;--mouth:#7a2a34;
   display:flex;flex-direction:column;gap:14px}
 .scn-stage{border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);border:2px solid var(--line);background:var(--yellow-soft)}
 .scn-art{display:block;width:100%;height:auto}
-.scn-wall{fill:var(--yellow-soft)}.scn-floor{fill:var(--line)}.scn-wood{fill:var(--wood)}.scn-cupw{fill:var(--sheet);stroke:var(--line);stroke-width:1.5}
+.scn-floor{fill:var(--line)}.scn-wood{fill:var(--wood)}.scn-cupw{fill:var(--sheet);stroke:var(--line);stroke-width:1.5}
 .scn-cord{stroke:var(--muted);stroke-width:2}.scn-bulb{fill:var(--white)}
-.scn-skin{fill:var(--skin)}.scn-hair{fill:var(--hair)}.scn-white{fill:var(--white)}.scn-cheek{fill:var(--cheek);opacity:.55}
+.scn-cheek{opacity:.55}
 .scn-steel{fill:var(--steel)}.scn-dark{fill:var(--scn-ink)}.scn-dark-s{stroke:var(--scn-ink);stroke-width:3;stroke-linecap:round}
-.scn-stripe{fill:var(--paper);opacity:.35}.scn-top{fill:var(--wood)}
+.scn-stripe{fill:var(--paper);opacity:.35}
 .scn-line{stroke:var(--scn-ink);stroke-width:2;stroke-opacity:.35}.scn-foam{fill:var(--foam)}
 .scn-bread{fill:var(--bread)}.scn-bread-s{stroke:var(--scn-ink);stroke-opacity:.3;stroke-width:1.6;stroke-linecap:round}
 .scn-glass{fill:var(--white);fill-opacity:.55;stroke:var(--blue);stroke-width:1.6}
+.scn-frame{fill:var(--white);stroke:var(--line2);stroke-width:1.5}.scn-sky{fill:var(--blue);fill-opacity:.22}.scn-mull{stroke:var(--white);stroke-width:3}
+.scn-house{opacity:.5}.scn-house.far{opacity:.25}.scn-hwin{fill:var(--white);opacity:.7}.scn-leaf{fill:var(--white);opacity:.25}
+.scn-board{fill:var(--board)}.scn-chalk{fill:none;stroke:var(--white);stroke-opacity:.8;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.scn-num{font:800 11px var(--f-it);fill:var(--white)}.scn-kerb{fill:var(--muted);opacity:.35}.scn-hill{opacity:.25}.scn-grass{opacity:.45}
+.scn-crate{fill:var(--wood);stroke:var(--scn-ink);stroke-opacity:.25}.scn-paper{fill:var(--bread);opacity:.85}.scn-bottle{fill:var(--wood)}
+.scn-seam{fill:none;stroke:var(--scn-ink);stroke-opacity:.22;stroke-width:2;stroke-linecap:round}
+.scn-gl{fill:none;stroke:var(--scn-ink);stroke-width:2}
 .scn-collar{stroke:var(--scn-ink);stroke-opacity:.25;stroke-width:2;stroke-linecap:round}
 .scn-steam{fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round;opacity:.6;animation:scn-steam 2.6s ease-in-out infinite}
 .scn-eyes{fill:var(--scn-ink);transform-box:fill-box;transform-origin:center;animation:scn-blink 5s infinite}
@@ -249,4 +256,9 @@ html.modal-open,html.modal-open body{overflow:hidden}
 .scn-m{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:60px;padding:12px 16px;border-radius:var(--r-sm);border:2px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
 .scn-m b{display:flex;align-items:center;gap:6px;font-size:17px}.scn-m b svg{width:18px;height:18px;color:var(--red)}.scn-m span{font-size:13px;color:var(--muted)}
 .scn-m[data-m=watch]{background:var(--red);border-color:var(--red);color:var(--on-red)}.scn-m[data-m=watch] span,.scn-m[data-m=watch] b svg{color:inherit;opacity:.85}
+.scn-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-bottom:8px}
+.scn-card{display:flex;flex-direction:column;padding:0;border:2px solid var(--line);border-radius:var(--r-sm);background:var(--sheet);color:var(--ink);overflow:hidden;cursor:pointer;text-align:left;font:inherit}
+.scn-thumb{display:block;background:var(--yellow-soft)}.scn-thumb svg{display:block;width:100%;height:auto}
+.scn-thumb *{animation:none!important}
+.scn-ct{display:flex;flex-direction:column;gap:2px;padding:8px 12px 10px;min-height:44px}.scn-ct b{font-family:var(--f-it);font-size:15px}.scn-ct em{font-style:normal;font-size:12px;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){.scn-eyes,.scn-steam,.scn-ch.talk .scn-mo{animation:none}.scn-ch,.scn-prop{transition:none}.scn-ch.talk{transform:none}}

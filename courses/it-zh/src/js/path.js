@@ -20,7 +20,7 @@ function tick(){var t=dayKey(0);P.days[t]=(P.days[t]||0)+1;var ks=Object.keys(P.
 CULT=CULT||{};Object.keys(CULT).forEach(function(id){CULT[id].forEach(function(c){(c.w||[]).forEach(function(w){var k=w[0].toLowerCase();if(!DICT[k])DICT[k]=w[1]})})});
 
 /* ---------- contenuto delle tappe, preso dalle lezioni del libro ---------- */
-var STEPN={rec:["复习旧词","复习旧词","i-loop"],dlg:["听对话","Ascolta","i-ear"],voc:["学单词","Parole","i-cards"],rule:["学规则","Regola","i-bulb"],rev:["复习要点","Ripasso","i-loop"],snd:["练发音","Il suono","i-wave"],cult:["意大利文化","Cultura","i-moka"],test:["小测验","Verifica","i-check"],write:["手写单词","Scrivere a mano","i-pen"]};
+var STEPN={rec:["复习旧词","复习旧词","i-loop"],dlg:["听对话","Ascolta","i-ear"],voc:["学单词","Parole","i-cards"],rule:["学规则","Regola","i-bulb"],rev:["复习要点","Ripasso","i-loop"],snd:["练发音","Il suono","i-wave"],cult:["意大利文化","Cultura","i-moka"],test:["小测验","Verifica","i-check"],write:["手写单词","Scrivere a mano","i-pen"],scene:["动画对话","Scena animata","i-film"]};
 function sec(id){return document.getElementById(id)}
 function readingNodes(id){var s=sec(id),rd=$("#reading",s);if(!rd||$(".dialog",s))return [];
   return Array.prototype.filter.call(s.children,function(c){return c===rd||c.contains($("#rdplay",s))||(c.matches("ul.plain")&&c.nextElementSibling&&c.nextElementSibling.contains($("#rdplay",s)))})}
@@ -35,6 +35,7 @@ function ruleChunks(id){var ns=bodyNodes(id),tot=0;ns.forEach(function(n){tot+=t
 function stepsOf(id){var U=UNITS[uIdx(id)],s=sec(id),out=[],ch=ruleChunks(id);
   if(U.kind==="review"){ch.forEach(function(c,i){out.push({k:"rev",i:i,of:ch.length,n:c})})}
   else{if(recWords(id).length>=4)out.push({k:"rec"});if($(".dialog",s)||readingNodes(id).length)out.push({k:"dlg"});
+    if(typeof SCN!=="undefined"&&SCN[id]&&DLG[id])out.push({k:"scene",opt:true});   /* optional: the dialogue as an animated scene */
     if((VOC[id]||[]).length)out.push({k:"voc"});
     if(typeof MPW_IPAD!=="undefined"&&MPW_IPAD&&(VOC[id]||[]).length)out.push({k:"write",opt:true});   /* iPad only, optional */
     ch.forEach(function(c,i){out.push({k:"rule",i:i,of:ch.length,n:c})});
@@ -145,6 +146,7 @@ function openStep(id,key,opt){opt=opt||{};var U=UNITS[uIdx(id)],steps=stepsOf(id
     pages.push({draw:function(box){if(st.i===0){var ld=$("p.lead",s);if(ld)box.appendChild(ld.cloneNode(true))}box.appendChild(cloneNodes(st.n))},go:st.k==="rule"&&st.i===st.of-1&&exSplit(id).p.length?"练习一下":null});
     if(st.k==="rule"&&st.i===st.of-1){var pr=exSplit(id).p;if(pr.length)pages.push(quizPage(pr,"用刚学的规则做几道题。"))}}
   else if(st.k==="write"){pages.push(writePage(id))}
+  else if(st.k==="scene"){pages.push(scenePage(id))}
   else if(st.k==="snd"){
     pages.push({draw:function(box){box.innerHTML='<p class="st-hint">每个例子先听，再大声跟读两三遍。</p>';box.appendChild(cloneNodes([$(".suono",s)]))},go:"我练好了"})}
   else if(st.k==="cult"){

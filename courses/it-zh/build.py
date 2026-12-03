@@ -62,6 +62,7 @@ ICONS = {
 'i-ear':'<path d="M20 26 A14 14 0 0 1 48 26 C48 36 40 38 38 46 C36 54 30 58 24 56" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><path d="M28 27 A6 6 0 0 1 40 27 C40 31 36 33 35 36" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>',
 'i-trophy':'<path d="M16 6 H48 V24 A16 16 0 0 1 16 24Z"/><path d="M16 12 H6 V18 A10 10 0 0 0 16 28 M48 12 H58 V18 A10 10 0 0 1 48 28" fill="none" stroke="currentColor" stroke-width="4.5"/><rect x="28" y="38" width="8" height="12" fill-opacity=".55"/><rect x="18" y="50" width="28" height="9" rx="3"/>',
 'i-moka':'<path d="M18 30 H46 L52 60 H12Z"/><path d="M20 28 L24 10 H40 L44 28Z" fill-opacity=".55"/><rect x="28" y="3" width="8" height="8" rx="3"/><path d="M46 36 C56 36 58 48 50 52" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M18 28 L8 22" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>',
+'i-film':'<rect x="5" y="24" width="54" height="34" rx="8"/><path d="M5 15 L55 5 L57 15 L7 25Z" fill-opacity=".55"/><path d="M26 32 L42 41 L26 50Z" fill="var(--c)"/>',
 'i-pen':'<path d="M44 6 L58 20 L52 26 L38 12Z" fill-opacity=".55"/><path d="M35 15 L49 29 L22 56 L8 42Z"/><path d="M8 42 L22 56 L4 60Z" fill="var(--c)"/>',
 'i-star':'<polygon points="32,3 40,22 61,23 45,37 50,58 32,47 14,58 19,37 3,23 24,22"/>',
 }

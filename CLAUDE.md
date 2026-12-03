@@ -84,10 +84,12 @@ ciò che manca si mostra come "In arrivo".
     scrittura in testo (Scribble) e l'app corregge (accento e articolo mancanti segnalati a parte); col dito si disegna su un
     blocco e ci si autovaluta. Al massimo 8 parole per volta, prima quelle scritte meno; risultati in `<storageKey>-write`.
     L'iPad si riconosce dallo user agent (anche iPadOS che si presenta come Mac con il touch); `?ipad=1` la attiva per prova.
-  - Scena animata del dialogo (prototipo, `src/js/scene.js`): si apre solo con `?scena=l8` (lezione 8, «Al bar»). Barista e
-    Li Wei disegnati in SVG nello stile dell'app parlano con l'audio del corso (il barista con voce maschile, Kokoro `im_nicola`,
-    file `audio/<hash>-m.mp3`); fumetto con italiano toccabile e cinese; modalità «你来演 Li Wei»: alle sue battute si sceglie
-    tra 3 frasi. Nuove scene: voce in `SCN` (nomi, oggetti che compaiono in `act`).
+  - Scene animate dei dialoghi («动画对话», `src/js/scene.js`): ogni dialogo delle lezioni l1–l22 recitato da due personaggi
+    SVG nello stile dell'app (`PEOPLE`: aspetto, nome, voce; `SCN`: ambiente, personaggi A/B, ruolo di chi studia `me`,
+    oggetti che compaiono dopo una battuta `act`; ambienti in `SCN_BG`/`SCN_FG`). I personaggi maschili parlano con
+    file propri (Kokoro `im_nicola`, `audio/<hash>-m.mp3`), quelli femminili con l'audio del corso. Fumetto con italiano
+    toccabile e cinese; modalità «你来演…»: alle battute del proprio personaggio si sceglie tra 3 frasi. Si apre come tappa
+    facoltativa della lezione (`scene`, `opt:true`), dalla sezione «动画对话» in Strumenti (`sceneBlock`) o con `?scena=l8`.
   - Pronuncia in IPA (`src/js/ipa.js`, generato da `python3 tools/it_ipa.py <it-dictionary.json>`): sotto ogni parola delle
     schede, nella lista parole, nelle flashcard e nel fumetto («il caffè /il kafˈfɛ/»). Fonte: Wiktionary italiano (CC BY-SA)
     dal dataset Hugging Face `snizio/parsed-italian-wiktionary`; il dataset ha errori (trascrizioni tronche, accenti), quindi

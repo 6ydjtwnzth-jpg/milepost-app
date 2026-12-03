@@ -621,18 +621,25 @@ html.modal-open,html.modal-open body{overflow:hidden}
 .fc-ipa{display:block;font-size:17px;margin-top:6px;text-align:center}
 
 /* ---------- animated dialogue scene (prototype) ---------- */
-.scn{--skin:#f4c7a1;--hair:#2a2230;--scn-ink:#2a2230;--cheek:#ff9fb6;--tap:48px;--steel:#c9c3d1;--wood:#c98a55;--bread:#e8a44a;--foam:#e9cfa8;--mouth:#7a2a34;
+.scn,.scn-grid{--skin:#f4c7a1;--skin2:#e3ad85;--hair:#2a2230;--hair-br:#6b3f26;--hair-gr:#a29aab;--board:#2f4a3f;--scn-ink:#2a2230;--cheek:#ff9fb6;--tap:48px;--steel:#c9c3d1;--wood:#c98a55;--bread:#e8a44a;--foam:#e9cfa8;--mouth:#7a2a34;
   display:flex;flex-direction:column;gap:14px}
 .scn-stage{border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);border:2px solid var(--line);background:var(--yellow-soft)}
 .scn-art{display:block;width:100%;height:auto}
-.scn-wall{fill:var(--yellow-soft)}.scn-floor{fill:var(--line)}.scn-wood{fill:var(--wood)}.scn-cupw{fill:var(--sheet);stroke:var(--line);stroke-width:1.5}
+.scn-floor{fill:var(--line)}.scn-wood{fill:var(--wood)}.scn-cupw{fill:var(--sheet);stroke:var(--line);stroke-width:1.5}
 .scn-cord{stroke:var(--muted);stroke-width:2}.scn-bulb{fill:var(--white)}
-.scn-skin{fill:var(--skin)}.scn-hair{fill:var(--hair)}.scn-white{fill:var(--white)}.scn-cheek{fill:var(--cheek);opacity:.55}
+.scn-cheek{opacity:.55}
 .scn-steel{fill:var(--steel)}.scn-dark{fill:var(--scn-ink)}.scn-dark-s{stroke:var(--scn-ink);stroke-width:3;stroke-linecap:round}
-.scn-stripe{fill:var(--paper);opacity:.35}.scn-top{fill:var(--wood)}
+.scn-stripe{fill:var(--paper);opacity:.35}
 .scn-line{stroke:var(--scn-ink);stroke-width:2;stroke-opacity:.35}.scn-foam{fill:var(--foam)}
 .scn-bread{fill:var(--bread)}.scn-bread-s{stroke:var(--scn-ink);stroke-opacity:.3;stroke-width:1.6;stroke-linecap:round}
 .scn-glass{fill:var(--white);fill-opacity:.55;stroke:var(--blue);stroke-width:1.6}
+.scn-frame{fill:var(--white);stroke:var(--line2);stroke-width:1.5}.scn-sky{fill:var(--blue);fill-opacity:.22}.scn-mull{stroke:var(--white);stroke-width:3}
+.scn-house{opacity:.5}.scn-house.far{opacity:.25}.scn-hwin{fill:var(--white);opacity:.7}.scn-leaf{fill:var(--white);opacity:.25}
+.scn-board{fill:var(--board)}.scn-chalk{fill:none;stroke:var(--white);stroke-opacity:.8;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.scn-num{font:800 11px var(--f-it);fill:var(--white)}.scn-kerb{fill:var(--muted);opacity:.35}.scn-hill{opacity:.25}.scn-grass{opacity:.45}
+.scn-crate{fill:var(--wood);stroke:var(--scn-ink);stroke-opacity:.25}.scn-paper{fill:var(--bread);opacity:.85}.scn-bottle{fill:var(--wood)}
+.scn-seam{fill:none;stroke:var(--scn-ink);stroke-opacity:.22;stroke-width:2;stroke-linecap:round}
+.scn-gl{fill:none;stroke:var(--scn-ink);stroke-width:2}
 .scn-collar{stroke:var(--scn-ink);stroke-opacity:.25;stroke-width:2;stroke-linecap:round}
 .scn-steam{fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round;opacity:.6;animation:scn-steam 2.6s ease-in-out infinite}
 .scn-eyes{fill:var(--scn-ink);transform-box:fill-box;transform-origin:center;animation:scn-blink 5s infinite}
@@ -673,6 +680,11 @@ html.modal-open,html.modal-open body{overflow:hidden}
 .scn-m{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:60px;padding:12px 16px;border-radius:var(--r-sm);border:2px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
 .scn-m b{display:flex;align-items:center;gap:6px;font-size:17px}.scn-m b svg{width:18px;height:18px;color:var(--red)}.scn-m span{font-size:13px;color:var(--muted)}
 .scn-m[data-m=watch]{background:var(--red);border-color:var(--red);color:var(--on-red)}.scn-m[data-m=watch] span,.scn-m[data-m=watch] b svg{color:inherit;opacity:.85}
+.scn-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-bottom:8px}
+.scn-card{display:flex;flex-direction:column;padding:0;border:2px solid var(--line);border-radius:var(--r-sm);background:var(--sheet);color:var(--ink);overflow:hidden;cursor:pointer;text-align:left;font:inherit}
+.scn-thumb{display:block;background:var(--yellow-soft)}.scn-thumb svg{display:block;width:100%;height:auto}
+.scn-thumb *{animation:none!important}
+.scn-ct{display:flex;flex-direction:column;gap:2px;padding:8px 12px 10px;min-height:44px}.scn-ct b{font-family:var(--f-it);font-size:15px}.scn-ct em{font-style:normal;font-size:12px;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){.scn-eyes,.scn-steam,.scn-ch.talk .scn-mo{animation:none}.scn-ch,.scn-prop{transition:none}.scn-ch.talk{transform:none}}
 
 </style>
@@ -784,7 +796,7 @@ window.mpSplashReady=function(){setTimeout(hide,Math.max(0,min-(Date.now()-t0)))
 setTimeout(hide,Math.max(4000,min))})();
 </script>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-abc" viewBox="0 0 64 64" fill="currentColor"><rect x="6" y="8" width="52" height="40" rx="13"/><path d="M16 46 L12 58 L28 47Z"/><text x="32" y="37" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="23" fill="var(--c)">Aa</text></symbol><symbol id="i-wave" viewBox="0 0 64 64" fill="currentColor"><path d="M4 38 C12 20 20 20 28 38 S44 56 52 38" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><circle cx="46" cy="20" r="8"/><rect x="50" y="2" width="5" height="19" rx="2.5"/></symbol><symbol id="i-tag" viewBox="0 0 64 64" fill="currentColor"><rect x="6" y="14" width="52" height="40" rx="11"/><rect x="25" y="6" width="14" height="12" rx="4" fill-opacity=".55"/><circle cx="22" cy="33" r="7" fill="var(--c)"/><rect x="34" y="27" width="17" height="5" rx="2.5" fill="var(--c)"/><rect x="34" y="36" width="11" height="5" rx="2.5" fill="var(--c)"/></symbol><symbol id="i-book" viewBox="0 0 64 64" fill="currentColor"><path d="M5 14 Q19 7 31 14 V55 Q19 48 5 55Z"/><path d="M59 14 Q45 7 33 14 V55 Q45 48 59 55Z" fill-opacity=".55"/></symbol><symbol id="i-sun" viewBox="0 0 64 64" fill="currentColor"><g><rect x="29.5" y="2" width="5" height="11" rx="2.5" transform="rotate(0 32 32)"/><rect x="29.5" y="2" width="5" height="11" rx="2.5" transform="rotate(45 32 32)"/><rect x="29.5" y="2" width="5" height="11" rx="2.5" transform="rotate(90 32 32)"/><rect x="29.5" y="2" width="5" height="11" rx="2.5" transform="rotate(135 32 32)"/><rect x="29.5" y="2" width="5" height="11" rx="2.5" transform="rotate(180 32 32)"/><rect x="29.5" y="2" width="5" height="11" rx="2.5" transform="rotate(225 32 32)"/><rect x="29.5" y="2" width="5" height="11" rx="2.5" transform="rotate(270 32 32)"/><rect x="29.5" y="2" width="5" height="11" rx="2.5" transform="rotate(315 32 32)"/></g><circle cx="32" cy="32" r="14"/><circle cx="27" cy="29" r="2" fill="var(--c)"/><circle cx="37" cy="29" r="2" fill="var(--c)"/><path d="M26 35 Q32 41 38 35" stroke="var(--c)" stroke-width="3" fill="none" stroke-linecap="round"/></symbol><symbol id="i-chat" viewBox="0 0 64 64" fill="currentColor"><rect x="3" y="6" width="38" height="28" rx="11"/><path d="M11 33 L9 44 L22 34Z"/><rect x="23" y="26" width="38" height="26" rx="11" fill-opacity=".55"/><path d="M51 51 L55 60 L42 51Z" fill-opacity=".55"/></symbol><symbol id="i-q" viewBox="0 0 64 64" fill="currentColor"><circle cx="32" cy="32" r="28"/><text x="32" y="45" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="38" fill="var(--c)">?</text></symbol><symbol id="i-cup" viewBox="0 0 64 64" fill="currentColor"><path d="M8 26 H46 V37 C46 49 38 55 27 55 C16 55 8 49 8 37Z"/><circle cx="48" cy="36" r="7" fill="none" stroke="currentColor" stroke-width="4.5"/><rect x="3" y="57" width="50" height="5" rx="2.5" fill-opacity=".55"/><path d="M21 8 c-5 4 5 8 0 13 M33 6 c-5 4 5 8 0 13" stroke="currentColor" stroke-width="3.5" fill="none" stroke-linecap="round"/></symbol><symbol id="i-phone" viewBox="0 0 64 64" fill="currentColor"><rect x="15" y="3" width="34" height="58" rx="9"/><rect x="20" y="11" width="24" height="36" rx="4" fill="var(--c)"/><circle cx="32" cy="53" r="3" fill="var(--c)"/></symbol><symbol id="i-ticket" viewBox="0 0 64 64" fill="currentColor"><path d="M5 17 H59 V27 A5 5 0 0 0 59 37 V47 H5 V37 A5 5 0 0 0 5 27Z"/><polygon points="32,21 35,28.5 43,29 37,34 39,42 32,37.5 25,42 27,34 21,29 29,28.5" fill="var(--c)"/></symbol><symbol id="i-clock" viewBox="0 0 64 64" fill="currentColor"><circle cx="32" cy="32" r="28"/><rect x="29.5" y="13" width="5" height="22" rx="2.5" fill="var(--c)"/><rect x="29.5" y="29.5" width="17" height="5" rx="2.5" fill="var(--c)"/><circle cx="32" cy="32" r="4" fill="currentColor"/></symbol><symbol id="i-umbrella" viewBox="0 0 64 64" fill="currentColor"><path d="M4 32 A28 24 0 0 1 60 32Z"/><path d="M18 32 A14 24 0 0 1 46 32Z" fill-opacity=".5"/><rect x="29.5" y="28" width="5" height="30" rx="2.5"/><ellipse cx="32" cy="59" rx="22" ry="4" fill-opacity=".5"/></symbol><symbol id="i-heart" viewBox="0 0 64 64" fill="currentColor"><path d="M32 57 C10 43 4 31 8 20 C12 10 26 8 32 21 C38 8 52 10 56 20 C60 31 54 43 32 57Z"/></symbol><symbol id="i-bag" viewBox="0 0 64 64" fill="currentColor"><path d="M9 22 H55 L51 59 H13Z"/><path d="M22 26 V18 A10 10 0 0 1 42 18 V26" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="22" cy="30" r="3" fill="var(--c)"/><circle cx="42" cy="30" r="3" fill="var(--c)"/></symbol><symbol id="i-suitcase" viewBox="0 0 64 64" fill="currentColor"><rect x="5" y="18" width="54" height="40" rx="9"/><rect x="23" y="7" width="18" height="14" rx="5" fill="none" stroke="currentColor" stroke-width="4.5"/><rect x="17" y="18" width="5" height="40" fill="var(--c)"/><rect x="42" y="18" width="5" height="40" fill="var(--c)"/></symbol><symbol id="i-arch" viewBox="0 0 64 64" fill="currentColor"><path d="M3 58 V23 Q32 5 61 23 V58Z"/><path d="M8 37 v-6 a4.5 4.5 0 0 1 9 0 v6z" fill="var(--c)"/><path d="M8 54 v-8 a4.5 4.5 0 0 1 9 0 v8z" fill="var(--c)"/><path d="M20.5 37 v-6 a4.5 4.5 0 0 1 9 0 v6z" fill="var(--c)"/><path d="M20.5 54 v-8 a4.5 4.5 0 0 1 9 0 v8z" fill="var(--c)"/><path d="M33 37 v-6 a4.5 4.5 0 0 1 9 0 v6z" fill="var(--c)"/><path d="M33 54 v-8 a4.5 4.5 0 0 1 9 0 v8z" fill="var(--c)"/><path d="M45.5 37 v-6 a4.5 4.5 0 0 1 9 0 v6z" fill="var(--c)"/><path d="M45.5 54 v-8 a4.5 4.5 0 0 1 9 0 v8z" fill="var(--c)"/></symbol><symbol id="i-lemon" viewBox="0 0 64 64" fill="currentColor"><ellipse cx="29" cy="37" rx="23" ry="18" transform="rotate(-22 29 37)"/><path d="M44 15 Q56 3 61 14 Q51 23 44 15Z" fill-opacity=".55"/><circle cx="20" cy="41" r="2.5" fill="var(--c)"/><circle cx="30" cy="36" r="2.5" fill="var(--c)"/></symbol><symbol id="i-cards" viewBox="0 0 64 64" fill="currentColor"><rect x="6" y="14" width="30" height="42" rx="7" fill-opacity=".55" transform="rotate(-11 21 35)"/><rect x="25" y="8" width="30" height="42" rx="7" transform="rotate(8 40 29)"/><text x="40" y="36" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="18" fill="var(--c)" transform="rotate(8 40 29)">ciao</text></symbol><symbol id="i-verb" viewBox="0 0 64 64" fill="currentColor"><rect x="5" y="9" width="22" height="11" rx="5.5"/><rect x="5" y="26" width="34" height="11" rx="5.5"/><rect x="5" y="43" width="46" height="11" rx="5.5"/><path d="M45 8 L60 20 L45 32Z" fill-opacity=".55"/></symbol><symbol id="i-bulb" viewBox="0 0 64 64" fill="currentColor"><circle cx="32" cy="25" r="19"/><rect x="23" y="44" width="18" height="14" rx="4" fill-opacity=".55"/><path d="M25 26 l7 7 l7 -7" stroke="var(--c)" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-family" viewBox="0 0 64 64" fill="currentColor"><circle cx="20" cy="17" r="9"/><circle cx="44" cy="17" r="9"/><path d="M5 52 C5 36 13 29 20 29 C27 29 35 36 35 52Z"/><path d="M29 52 C29 36 37 29 44 29 C51 29 59 36 59 52Z" fill-opacity=".55"/><circle cx="32" cy="38" r="6" fill="var(--c)"/><circle cx="32" cy="38" r="4.5"/><path d="M24 60 C24 51 28 47 32 47 C36 47 40 51 40 60Z"/></symbol><symbol id="i-pin" viewBox="0 0 64 64" fill="currentColor"><path d="M32 60 C32 60 10 38 10 24 A22 22 0 0 1 54 24 C54 38 32 60 32 60Z"/><circle cx="32" cy="24" r="8" fill="var(--c)"/></symbol><symbol id="i-fork" viewBox="0 0 64 64" fill="currentColor"><circle cx="34" cy="34" r="22" fill-opacity=".55"/><circle cx="34" cy="34" r="14"/><rect x="3" y="6" width="4" height="18" rx="2"/><rect x="9" y="6" width="4" height="18" rx="2"/><rect x="15" y="6" width="4" height="18" rx="2"/><rect x="5" y="20" width="12" height="6" rx="3"/><rect x="8.5" y="22" width="5" height="36" rx="2.5"/></symbol><symbol id="i-ball" viewBox="0 0 64 64" fill="currentColor"><circle cx="32" cy="32" r="27"/><path d="M8 24 Q32 34 56 24 M8 40 Q32 30 56 40" stroke="var(--c)" stroke-width="3.5" fill="none"/><path d="M32 5 Q22 32 32 59" stroke="var(--c)" stroke-width="3.5" fill="none"/></symbol><symbol id="i-kite" viewBox="0 0 64 64" fill="currentColor"><polygon points="32,3 54,26 32,49 10,26"/><path d="M32 3 V49 M10 26 H54" stroke="var(--c)" stroke-width="3"/><path d="M32 49 q-6 4 0 7 q6 3 0 6" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/></symbol><symbol id="i-scroll" viewBox="0 0 64 64" fill="currentColor"><rect x="10" y="8" width="40" height="48" rx="6"/><rect x="40" y="4" width="16" height="12" rx="6" fill-opacity=".55"/><rect x="17" y="20" width="26" height="4" rx="2" fill="var(--c)"/><rect x="17" y="29" width="26" height="4" rx="2" fill="var(--c)"/><rect x="17" y="38" width="18" height="4" rx="2" fill="var(--c)"/></symbol><symbol id="i-cross" viewBox="0 0 64 64" fill="currentColor"><rect x="4" y="4" width="56" height="56" rx="16"/><path d="M26 15 H38 V26 H49 V38 H38 V49 H26 V38 H15 V26 H26Z" fill="var(--c)"/></symbol><symbol id="i-loop" viewBox="0 0 64 64" fill="currentColor"><path d="M32 8 A24 24 0 1 1 9 38" stroke="currentColor" stroke-width="8" fill="none" stroke-linecap="round"/><polygon points="32,0 44,9 32,18"/><circle cx="32" cy="32" r="8" fill-opacity=".55"/></symbol><symbol id="i-lock" viewBox="0 0 64 64" fill="currentColor"><rect x="12" y="28" width="40" height="30" rx="8"/><path d="M21 29 V20 A11 11 0 0 1 43 20 V29" fill="none" stroke="currentColor" stroke-width="6"/></symbol><symbol id="i-flame" viewBox="0 0 64 64" fill="currentColor"><path d="M32 60 C17 60 9 50 10 38 C11 27 20 22 21 10 C29 15 33 23 31 31 C35 28 37 23 37 18 C48 26 55 36 54 44 C53 54 45 60 32 60Z"/><path d="M32 56 C25 56 21 51 22 45 C23 40 28 37 29 31 C33 35 35 40 34 44 C37 42 38 40 39 37 C43 41 44 45 43 49 C41 54 37 56 32 56Z" fill-opacity=".45"/></symbol><symbol id="i-check" viewBox="0 0 64 64" fill="currentColor"><path d="M12 33 L26 47 L53 18" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-ear" viewBox="0 0 64 64" fill="currentColor"><path d="M20 26 A14 14 0 0 1 48 26 C48 36 40 38 38 46 C36 54 30 58 24 56" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><path d="M28 27 A6 6 0 0 1 40 27 C40 31 36 33 35 36" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></symbol><symbol id="i-trophy" viewBox="0 0 64 64" fill="currentColor"><path d="M16 6 H48 V24 A16 16 0 0 1 16 24Z"/><path d="M16 12 H6 V18 A10 10 0 0 0 16 28 M48 12 H58 V18 A10 10 0 0 1 48 28" fill="none" stroke="currentColor" stroke-width="4.5"/><rect x="28" y="38" width="8" height="12" fill-opacity=".55"/><rect x="18" y="50" width="28" height="9" rx="3"/></symbol><symbol id="i-moka" viewBox="0 0 64 64" fill="currentColor"><path d="M18 30 H46 L52 60 H12Z"/><path d="M20 28 L24 10 H40 L44 28Z" fill-opacity=".55"/><rect x="28" y="3" width="8" height="8" rx="3"/><path d="M46 36 C56 36 58 48 50 52" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M18 28 L8 22" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></symbol><symbol id="i-pen" viewBox="0 0 64 64" fill="currentColor"><path d="M44 6 L58 20 L52 26 L38 12Z" fill-opacity=".55"/><path d="M35 15 L49 29 L22 56 L8 42Z"/><path d="M8 42 L22 56 L4 60Z" fill="var(--c)"/></symbol><symbol id="i-star" viewBox="0 0 64 64" fill="currentColor"><polygon points="32,3 40,22 61,23 45,37 50,58 32,47 14,58 19,37 3,23 24,22"/></symbol><symbol id="sc-ciao" viewBox="0 0 320 180"><rect x="0" y="0" width="320" height="180" rx="0" fill="#fff3e6"/><circle cx="250" cy="60" r="46" fill="var(--yellow)"/><rect x="0" y="148" width="320" height="32" rx="0" fill="var(--pink)"/><path d="M40 40 H190 A18 18 0 0 1 208 58 V108 A18 18 0 0 1 190 126 H96 L70 150 L74 126 H40 A18 18 0 0 1 22 108 V58 A18 18 0 0 1 40 40Z" fill="var(--red)" /><text x="115" y="103" font-size="52" text-anchor="middle" fill="#fff" font-family="Bricolage Grotesque,sans-serif" font-weight="800" >Ciao!</text><path d="M226 92 H284 A12 12 0 0 1 296 104 V128 A12 12 0 0 1 284 140 H270 L278 156 L254 140 H226 A12 12 0 0 1 214 128 V104 A12 12 0 0 1 226 92Z" fill="var(--blue)" /><text x="255" y="128" font-size="26" text-anchor="middle" fill="#fff" font-family="Bricolage Grotesque,sans-serif" font-weight="800" >Ciao!</text></symbol>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-abc" viewBox="0 0 64 64" fill="currentColor"><rect x="6" y="8" width="52" height="40" rx="13"/><path d="M16 46 L12 58 L28 47Z"/><text x="32" y="37" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="23" fill="var(--c)">Aa</text></symbol><symbol id="i-wave" viewBox="0 0 64 64" fill="currentColor"><path d="M4 38 C12 20 20 20 28 38 S44 56 52 38" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><circle cx="46" cy="20" r="8"/><rect x="50" y="2" width="5" height="19" rx="2.5"/></symbol><symbol id="i-tag" viewBox="0 0 64 64" fill="currentColor"><rect x="6" y="14" width="52" height="40" rx="11"/><rect x="25" y="6" width="14" height="12" rx="4" fill-opacity=".55"/><circle cx="22" cy="33" r="7" fill="var(--c)"/><rect x="34" y="27" width="17" height="5" rx="2.5" fill="var(--c)"/><rect x="34" y="36" width="11" height="5" rx="2.5" fill="var(--c)"/></symbol><symbol id="i-book" viewBox="0 0 64 64" fill="currentColor"><path d="M5 14 Q19 7 31 14 V55 Q19 48 5 55Z"/><path d="M59 14 Q45 7 33 14 V55 Q45 48 59 55Z" fill-opacity=".55"/></symbol><symbol id="i-sun" viewBox="0 0 64 64" fill="currentColor"><g><rect x="29.5" y="2" width="5" height="11" rx="2.5" transform="rotate(0 32 32)"/><rect x="29.5" y="2" width="5" height="11" rx="2.5" transform="rotate(45 32 32)"/><rect x="29.5" y="2" width="5" height="11" rx="2.5" transform="rotate(90 32 32)"/><rect x="29.5" y="2" width="5" height="11" rx="2.5" transform="rotate(135 32 32)"/><rect x="29.5" y="2" width="5" height="11" rx="2.5" transform="rotate(180 32 32)"/><rect x="29.5" y="2" width="5" height="11" rx="2.5" transform="rotate(225 32 32)"/><rect x="29.5" y="2" width="5" height="11" rx="2.5" transform="rotate(270 32 32)"/><rect x="29.5" y="2" width="5" height="11" rx="2.5" transform="rotate(315 32 32)"/></g><circle cx="32" cy="32" r="14"/><circle cx="27" cy="29" r="2" fill="var(--c)"/><circle cx="37" cy="29" r="2" fill="var(--c)"/><path d="M26 35 Q32 41 38 35" stroke="var(--c)" stroke-width="3" fill="none" stroke-linecap="round"/></symbol><symbol id="i-chat" viewBox="0 0 64 64" fill="currentColor"><rect x="3" y="6" width="38" height="28" rx="11"/><path d="M11 33 L9 44 L22 34Z"/><rect x="23" y="26" width="38" height="26" rx="11" fill-opacity=".55"/><path d="M51 51 L55 60 L42 51Z" fill-opacity=".55"/></symbol><symbol id="i-q" viewBox="0 0 64 64" fill="currentColor"><circle cx="32" cy="32" r="28"/><text x="32" y="45" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="38" fill="var(--c)">?</text></symbol><symbol id="i-cup" viewBox="0 0 64 64" fill="currentColor"><path d="M8 26 H46 V37 C46 49 38 55 27 55 C16 55 8 49 8 37Z"/><circle cx="48" cy="36" r="7" fill="none" stroke="currentColor" stroke-width="4.5"/><rect x="3" y="57" width="50" height="5" rx="2.5" fill-opacity=".55"/><path d="M21 8 c-5 4 5 8 0 13 M33 6 c-5 4 5 8 0 13" stroke="currentColor" stroke-width="3.5" fill="none" stroke-linecap="round"/></symbol><symbol id="i-phone" viewBox="0 0 64 64" fill="currentColor"><rect x="15" y="3" width="34" height="58" rx="9"/><rect x="20" y="11" width="24" height="36" rx="4" fill="var(--c)"/><circle cx="32" cy="53" r="3" fill="var(--c)"/></symbol><symbol id="i-ticket" viewBox="0 0 64 64" fill="currentColor"><path d="M5 17 H59 V27 A5 5 0 0 0 59 37 V47 H5 V37 A5 5 0 0 0 5 27Z"/><polygon points="32,21 35,28.5 43,29 37,34 39,42 32,37.5 25,42 27,34 21,29 29,28.5" fill="var(--c)"/></symbol><symbol id="i-clock" viewBox="0 0 64 64" fill="currentColor"><circle cx="32" cy="32" r="28"/><rect x="29.5" y="13" width="5" height="22" rx="2.5" fill="var(--c)"/><rect x="29.5" y="29.5" width="17" height="5" rx="2.5" fill="var(--c)"/><circle cx="32" cy="32" r="4" fill="currentColor"/></symbol><symbol id="i-umbrella" viewBox="0 0 64 64" fill="currentColor"><path d="M4 32 A28 24 0 0 1 60 32Z"/><path d="M18 32 A14 24 0 0 1 46 32Z" fill-opacity=".5"/><rect x="29.5" y="28" width="5" height="30" rx="2.5"/><ellipse cx="32" cy="59" rx="22" ry="4" fill-opacity=".5"/></symbol><symbol id="i-heart" viewBox="0 0 64 64" fill="currentColor"><path d="M32 57 C10 43 4 31 8 20 C12 10 26 8 32 21 C38 8 52 10 56 20 C60 31 54 43 32 57Z"/></symbol><symbol id="i-bag" viewBox="0 0 64 64" fill="currentColor"><path d="M9 22 H55 L51 59 H13Z"/><path d="M22 26 V18 A10 10 0 0 1 42 18 V26" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="22" cy="30" r="3" fill="var(--c)"/><circle cx="42" cy="30" r="3" fill="var(--c)"/></symbol><symbol id="i-suitcase" viewBox="0 0 64 64" fill="currentColor"><rect x="5" y="18" width="54" height="40" rx="9"/><rect x="23" y="7" width="18" height="14" rx="5" fill="none" stroke="currentColor" stroke-width="4.5"/><rect x="17" y="18" width="5" height="40" fill="var(--c)"/><rect x="42" y="18" width="5" height="40" fill="var(--c)"/></symbol><symbol id="i-arch" viewBox="0 0 64 64" fill="currentColor"><path d="M3 58 V23 Q32 5 61 23 V58Z"/><path d="M8 37 v-6 a4.5 4.5 0 0 1 9 0 v6z" fill="var(--c)"/><path d="M8 54 v-8 a4.5 4.5 0 0 1 9 0 v8z" fill="var(--c)"/><path d="M20.5 37 v-6 a4.5 4.5 0 0 1 9 0 v6z" fill="var(--c)"/><path d="M20.5 54 v-8 a4.5 4.5 0 0 1 9 0 v8z" fill="var(--c)"/><path d="M33 37 v-6 a4.5 4.5 0 0 1 9 0 v6z" fill="var(--c)"/><path d="M33 54 v-8 a4.5 4.5 0 0 1 9 0 v8z" fill="var(--c)"/><path d="M45.5 37 v-6 a4.5 4.5 0 0 1 9 0 v6z" fill="var(--c)"/><path d="M45.5 54 v-8 a4.5 4.5 0 0 1 9 0 v8z" fill="var(--c)"/></symbol><symbol id="i-lemon" viewBox="0 0 64 64" fill="currentColor"><ellipse cx="29" cy="37" rx="23" ry="18" transform="rotate(-22 29 37)"/><path d="M44 15 Q56 3 61 14 Q51 23 44 15Z" fill-opacity=".55"/><circle cx="20" cy="41" r="2.5" fill="var(--c)"/><circle cx="30" cy="36" r="2.5" fill="var(--c)"/></symbol><symbol id="i-cards" viewBox="0 0 64 64" fill="currentColor"><rect x="6" y="14" width="30" height="42" rx="7" fill-opacity=".55" transform="rotate(-11 21 35)"/><rect x="25" y="8" width="30" height="42" rx="7" transform="rotate(8 40 29)"/><text x="40" y="36" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="18" fill="var(--c)" transform="rotate(8 40 29)">ciao</text></symbol><symbol id="i-verb" viewBox="0 0 64 64" fill="currentColor"><rect x="5" y="9" width="22" height="11" rx="5.5"/><rect x="5" y="26" width="34" height="11" rx="5.5"/><rect x="5" y="43" width="46" height="11" rx="5.5"/><path d="M45 8 L60 20 L45 32Z" fill-opacity=".55"/></symbol><symbol id="i-bulb" viewBox="0 0 64 64" fill="currentColor"><circle cx="32" cy="25" r="19"/><rect x="23" y="44" width="18" height="14" rx="4" fill-opacity=".55"/><path d="M25 26 l7 7 l7 -7" stroke="var(--c)" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-family" viewBox="0 0 64 64" fill="currentColor"><circle cx="20" cy="17" r="9"/><circle cx="44" cy="17" r="9"/><path d="M5 52 C5 36 13 29 20 29 C27 29 35 36 35 52Z"/><path d="M29 52 C29 36 37 29 44 29 C51 29 59 36 59 52Z" fill-opacity=".55"/><circle cx="32" cy="38" r="6" fill="var(--c)"/><circle cx="32" cy="38" r="4.5"/><path d="M24 60 C24 51 28 47 32 47 C36 47 40 51 40 60Z"/></symbol><symbol id="i-pin" viewBox="0 0 64 64" fill="currentColor"><path d="M32 60 C32 60 10 38 10 24 A22 22 0 0 1 54 24 C54 38 32 60 32 60Z"/><circle cx="32" cy="24" r="8" fill="var(--c)"/></symbol><symbol id="i-fork" viewBox="0 0 64 64" fill="currentColor"><circle cx="34" cy="34" r="22" fill-opacity=".55"/><circle cx="34" cy="34" r="14"/><rect x="3" y="6" width="4" height="18" rx="2"/><rect x="9" y="6" width="4" height="18" rx="2"/><rect x="15" y="6" width="4" height="18" rx="2"/><rect x="5" y="20" width="12" height="6" rx="3"/><rect x="8.5" y="22" width="5" height="36" rx="2.5"/></symbol><symbol id="i-ball" viewBox="0 0 64 64" fill="currentColor"><circle cx="32" cy="32" r="27"/><path d="M8 24 Q32 34 56 24 M8 40 Q32 30 56 40" stroke="var(--c)" stroke-width="3.5" fill="none"/><path d="M32 5 Q22 32 32 59" stroke="var(--c)" stroke-width="3.5" fill="none"/></symbol><symbol id="i-kite" viewBox="0 0 64 64" fill="currentColor"><polygon points="32,3 54,26 32,49 10,26"/><path d="M32 3 V49 M10 26 H54" stroke="var(--c)" stroke-width="3"/><path d="M32 49 q-6 4 0 7 q6 3 0 6" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/></symbol><symbol id="i-scroll" viewBox="0 0 64 64" fill="currentColor"><rect x="10" y="8" width="40" height="48" rx="6"/><rect x="40" y="4" width="16" height="12" rx="6" fill-opacity=".55"/><rect x="17" y="20" width="26" height="4" rx="2" fill="var(--c)"/><rect x="17" y="29" width="26" height="4" rx="2" fill="var(--c)"/><rect x="17" y="38" width="18" height="4" rx="2" fill="var(--c)"/></symbol><symbol id="i-cross" viewBox="0 0 64 64" fill="currentColor"><rect x="4" y="4" width="56" height="56" rx="16"/><path d="M26 15 H38 V26 H49 V38 H38 V49 H26 V38 H15 V26 H26Z" fill="var(--c)"/></symbol><symbol id="i-loop" viewBox="0 0 64 64" fill="currentColor"><path d="M32 8 A24 24 0 1 1 9 38" stroke="currentColor" stroke-width="8" fill="none" stroke-linecap="round"/><polygon points="32,0 44,9 32,18"/><circle cx="32" cy="32" r="8" fill-opacity=".55"/></symbol><symbol id="i-lock" viewBox="0 0 64 64" fill="currentColor"><rect x="12" y="28" width="40" height="30" rx="8"/><path d="M21 29 V20 A11 11 0 0 1 43 20 V29" fill="none" stroke="currentColor" stroke-width="6"/></symbol><symbol id="i-flame" viewBox="0 0 64 64" fill="currentColor"><path d="M32 60 C17 60 9 50 10 38 C11 27 20 22 21 10 C29 15 33 23 31 31 C35 28 37 23 37 18 C48 26 55 36 54 44 C53 54 45 60 32 60Z"/><path d="M32 56 C25 56 21 51 22 45 C23 40 28 37 29 31 C33 35 35 40 34 44 C37 42 38 40 39 37 C43 41 44 45 43 49 C41 54 37 56 32 56Z" fill-opacity=".45"/></symbol><symbol id="i-check" viewBox="0 0 64 64" fill="currentColor"><path d="M12 33 L26 47 L53 18" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-ear" viewBox="0 0 64 64" fill="currentColor"><path d="M20 26 A14 14 0 0 1 48 26 C48 36 40 38 38 46 C36 54 30 58 24 56" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><path d="M28 27 A6 6 0 0 1 40 27 C40 31 36 33 35 36" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></symbol><symbol id="i-trophy" viewBox="0 0 64 64" fill="currentColor"><path d="M16 6 H48 V24 A16 16 0 0 1 16 24Z"/><path d="M16 12 H6 V18 A10 10 0 0 0 16 28 M48 12 H58 V18 A10 10 0 0 1 48 28" fill="none" stroke="currentColor" stroke-width="4.5"/><rect x="28" y="38" width="8" height="12" fill-opacity=".55"/><rect x="18" y="50" width="28" height="9" rx="3"/></symbol><symbol id="i-moka" viewBox="0 0 64 64" fill="currentColor"><path d="M18 30 H46 L52 60 H12Z"/><path d="M20 28 L24 10 H40 L44 28Z" fill-opacity=".55"/><rect x="28" y="3" width="8" height="8" rx="3"/><path d="M46 36 C56 36 58 48 50 52" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M18 28 L8 22" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></symbol><symbol id="i-film" viewBox="0 0 64 64" fill="currentColor"><rect x="5" y="24" width="54" height="34" rx="8"/><path d="M5 15 L55 5 L57 15 L7 25Z" fill-opacity=".55"/><path d="M26 32 L42 41 L26 50Z" fill="var(--c)"/></symbol><symbol id="i-pen" viewBox="0 0 64 64" fill="currentColor"><path d="M44 6 L58 20 L52 26 L38 12Z" fill-opacity=".55"/><path d="M35 15 L49 29 L22 56 L8 42Z"/><path d="M8 42 L22 56 L4 60Z" fill="var(--c)"/></symbol><symbol id="i-star" viewBox="0 0 64 64" fill="currentColor"><polygon points="32,3 40,22 61,23 45,37 50,58 32,47 14,58 19,37 3,23 24,22"/></symbol><symbol id="sc-ciao" viewBox="0 0 320 180"><rect x="0" y="0" width="320" height="180" rx="0" fill="#fff3e6"/><circle cx="250" cy="60" r="46" fill="var(--yellow)"/><rect x="0" y="148" width="320" height="32" rx="0" fill="var(--pink)"/><path d="M40 40 H190 A18 18 0 0 1 208 58 V108 A18 18 0 0 1 190 126 H96 L70 150 L74 126 H40 A18 18 0 0 1 22 108 V58 A18 18 0 0 1 40 40Z" fill="var(--red)" /><text x="115" y="103" font-size="52" text-anchor="middle" fill="#fff" font-family="Bricolage Grotesque,sans-serif" font-weight="800" >Ciao!</text><path d="M226 92 H284 A12 12 0 0 1 296 104 V128 A12 12 0 0 1 284 140 H270 L278 156 L254 140 H226 A12 12 0 0 1 214 128 V104 A12 12 0 0 1 226 92Z" fill="var(--blue)" /><text x="255" y="128" font-size="26" text-anchor="middle" fill="#fff" font-family="Bricolage Grotesque,sans-serif" font-weight="800" >Ciao!</text></symbol>
 <symbol id="sc-kiss" viewBox="0 0 320 180"><rect x="0" y="0" width="320" height="180" rx="0" fill="#fff3e6"/><circle cx="160" cy="84" r="70" fill="var(--yellow)"/><rect x="0" y="148" width="320" height="32" rx="0" fill="var(--green)"/><circle cx="118" cy="92" r="36" fill="#f2c9a8"/><circle cx="202" cy="92" r="36" fill="#e9b48f"/><path d="M86 76 C90 48 118 40 140 52 C128 58 116 62 100 62Z" fill="#1a1720" /><path d="M234 72 C232 46 204 40 182 52 C196 56 206 62 220 64Z" fill="#6b3a22" /><path d="M160 72 C150 58 136 66 146 78 L160 90 L174 78 C184 66 170 58 160 72Z" fill="var(--red)" /><circle cx="104" cy="94" r="3" fill="#1a1720"/><circle cx="216" cy="94" r="3" fill="#1a1720"/><rect x="84" y="128" width="68" height="30" rx="10" fill="var(--red)"/><rect x="168" y="128" width="68" height="30" rx="10" fill="var(--blue)"/></symbol>
 <symbol id="sc-abc" viewBox="0 0 320 180"><rect x="0" y="0" width="320" height="180" rx="0" fill="#fff3e6"/><rect x="0" y="148" width="320" height="32" rx="0" fill="var(--yellow)"/><rect x="30" y="40" width="70" height="80" rx="16" fill="var(--red)"/><text x="65" y="100" font-size="58" text-anchor="middle" fill="#fff" font-family="Bricolage Grotesque,sans-serif" font-weight="800" >A</text><rect x="125" y="40" width="70" height="80" rx="16" fill="var(--blue)"/><text x="160" y="100" font-size="58" text-anchor="middle" fill="#fff" font-family="Bricolage Grotesque,sans-serif" font-weight="800" >b</text><rect x="220" y="40" width="70" height="80" rx="16" fill="var(--green)"/><text x="255" y="100" font-size="58" text-anchor="middle" fill="#fff" font-family="Bricolage Grotesque,sans-serif" font-weight="800" >c</text><text x="160" y="170" font-size="20" text-anchor="middle" fill="#1a1720" font-family="Bricolage Grotesque,sans-serif" font-weight="800" opacity=".45">j · k · w · x · y</text></symbol>
 <symbol id="sc-names" viewBox="0 0 320 180"><rect x="0" y="0" width="320" height="180" rx="0" fill="#fff3e6"/><circle cx="70" cy="50" r="30" fill="var(--yellow)"/><rect x="0" y="148" width="320" height="32" rx="0" fill="var(--blue)"/><rect x="60" y="48" width="200" height="104" rx="18" fill="#fff"/><rect x="60" y="48" width="200" height="34" rx="18" fill="var(--red)"/><rect x="60" y="66" width="200" height="16" rx="0" fill="var(--red)"/><text x="160" y="74" font-size="20" text-anchor="middle" fill="#fff" font-family="Bricolage Grotesque,sans-serif" font-weight="800" >CIAO, MI CHIAMO</text><text x="160" y="128" font-size="40" text-anchor="middle" fill="#1a1720" font-family="Bricolage Grotesque,sans-serif" font-weight="800" >Rossi</text><circle cx="270" cy="40" r="10" fill="var(--pink)"/></symbol>
@@ -5444,85 +5456,170 @@ function mpwPad(cv){var ctx=cv.getContext("2d"),down=null,last=null,penSeen=fals
   window.addEventListener("resize",function(){if(!cv.closest("[hidden]"))fit()});
   return api}
 
-/* ---------- animated dialogue scene (prototype, opened with ?scena=l8) ----------
-   The lesson dialogue acted by two characters: the barista speaks with a male voice (audio/<hash>-m.mp3),
-   the customer (Li Wei) with the course voice. Two modes: watch, or play Li Wei (pick her line at her turns). */
-var SCN={l8:{title:"在咖啡馆 · Al bar",who:{A:["Marco","咖啡师"],B:["Li Wei","顾客"]},act:{1:["cup","cro"],3:["glass"],5:["coins"]}}};
+/* ---------- animated dialogue scenes («动画对话») ----------
+   Each lesson dialogue acted by two characters drawn in the app style. Male characters speak with their own
+   recordings (audio/<hash>-m.mp3, Kokoro im_nicola), female ones with the course voice. Two modes: watch, or play
+   the learner's character (pick her line at each turn). Opened from the lesson (optional step «动画对话»), from
+   Strumenti (all scenes) or directly with ?scena=<lesson id>. */
+var PEOPLE={
+  li:{n:"Li Wei",r:"中国留学生",v:"f",hair:"long",top:"var(--green)",clip:1},
+  lin:{n:"Lin",r:"上海女孩",v:"f",hair:"bun",top:"var(--pink)"},
+  giulia:{n:"Giulia",r:"意大利朋友",v:"f",hair:"curly",hc:"var(--hair-br)",top:"var(--yellow)"},
+  sig:{n:"阿姨",r:"米兰本地人",v:"f",hair:"bun",hc:"var(--hair-gr)",top:"var(--blue)",glasses:1,skin:"var(--skin2)"},
+  marco:{n:"Marco",r:"意大利朋友",v:"m",hair:"short",hc:"var(--hair-br)",top:"var(--blue)"},
+  gino:{n:"Gino",r:"咖啡师",v:"m",hair:"short",top:"var(--white)",apron:"var(--blue)",bow:1,mus:1},
+  paolo:{n:"Paolo Rossi",r:"老师",v:"m",hair:"short",hc:"var(--hair-gr)",top:"var(--red)",glasses:1,beard:1,skin:"var(--skin2)"},
+  luca:{n:"Luca",r:"厨师",v:"m",hair:"curly",top:"var(--yellow)"},
+  tur:{n:"游客",r:"在找火车站",v:"m",hair:"cap",cap:"var(--red)",top:"var(--yellow)"},
+  beppe:{n:"Beppe",r:"卖水果的",v:"m",hair:"cap",cap:"var(--green)",top:"var(--red)",apron:"var(--green)",mus:1,skin:"var(--skin2)"},
+  com:{n:"店员",r:"服装店",v:"m",hair:"short",top:"var(--pink)"},
+  far:{n:"药剂师",r:"药店",v:"m",hair:"short",hc:"var(--hair-gr)",coat:1,glasses:1}
+};
+/* set: background; A (left) and B (right): people; me: the role the learner plays; act: props shown after line i */
+var SCN={
+  l1:{set:"bar",A:"gino",B:"li",act:{3:["cup"]}},
+  l2:{set:"class",A:"marco",B:"li"},
+  l3:{set:"class",A:"paolo",B:"li"},
+  l4:{set:"room",A:"marco",B:"li"},
+  l5:{set:"room",A:"marco",B:"li"},
+  l6:{set:"street",A:"marco",B:"li"},
+  l7:{set:"park",A:"luca",B:"li"},
+  l8:{set:"bar",A:"gino",B:"li",act:{1:["cup","cro"],3:["glass"],5:["coins"]}},
+  l9:{set:"street",A:"marco",B:"lin"},
+  l10:{set:"park",A:"marco",B:"li"},
+  l11:{set:"park",A:"marco",B:"li"},
+  l12:{set:"street",A:"tur",B:"sig",me:"A"},
+  l13:{set:"street",A:"marco",B:"li"},
+  l14:{set:"market",A:"beppe",B:"li",act:{5:["bag"]}},
+  l15:{set:"park",A:"marco",B:"li"},
+  l16:{set:"park",A:"marco",B:"giulia"},
+  l17:{set:"room",A:"marco",B:"li"},
+  l18:{set:"street",A:"li",B:"marco",me:"A"},
+  l19:{set:"park",A:"marco",B:"li"},
+  l20:{set:"shop",A:"com",B:"li"},
+  l21:{set:"class",A:"marco",B:"li"},
+  l22:{set:"pharmacy",A:"far",B:"li",act:{4:["syrup"]}}
+};
 var SCN_IC={play:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',
   pause:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>',
   again:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v5h5"/></svg>'};
+var SCN_SET={zh:{bar:"咖啡馆",class:"教室",room:"房间",street:"街上",park:"公园",market:"市场",shop:"服装店",pharmacy:"药店"}};
 
-function sceneSVG(){return '<svg class="scn-art" viewBox="0 0 360 240" role="img" aria-label="咖啡馆：咖啡师 Marco 和顾客 Li Wei">'+
-  '<rect width="360" height="240" class="scn-wall"/>'+
-  /* shelf with cups and bottles */
-  '<rect x="14" y="56" width="160" height="7" rx="3.5" class="scn-wood"/>'+
-  '<g class="scn-cupw"><path d="M24 40h16v8q0 8-8 8t-8-8z"/><path d="M50 40h16v8q0 8-8 8t-8-8z"/><path d="M76 40h16v8q0 8-8 8t-8-8z"/></g>'+
-  '<rect x="108" y="26" width="12" height="30" rx="5" fill="var(--green)"/><rect x="126" y="20" width="12" height="36" rx="5" fill="var(--yellow)"/><rect x="144" y="30" width="12" height="26" rx="5" fill="var(--red)"/>'+
-  /* lamp */
-  '<path d="M228 0v24" class="scn-cord"/><path d="M210 40q0-16 18-16t18 16z" fill="var(--yellow)"/><circle cx="228" cy="42" r="5" class="scn-bulb"/>'+
-  /* sign */
-  '<circle cx="318" cy="30" r="19" fill="var(--blue)"/><path d="M308 26h16v5q0 7-8 7t-8-7z" fill="#fff"/><path d="M324 28h2.5a3 3 0 0 1 0 6H323" fill="none" stroke="#fff" stroke-width="2"/>'+
-  '<rect y="206" width="360" height="34" class="scn-floor"/>'+
-  /* barista */
-  '<g class="scn-ch" data-who="A">'+
-    '<rect x="84" y="104" width="16" height="22" class="scn-skin"/>'+
-    '<path d="M50 206V152q0-30 42-30t42 30v54z" class="scn-white"/>'+
-    '<path d="M68 142h48v64H68z" fill="var(--blue)"/><path d="M68 142l-6-18M116 142l6-18" stroke="var(--blue)" stroke-width="5" stroke-linecap="round"/>'+
-    '<path d="M92 128l-11-6v12zM92 128l11-6v12z" fill="var(--red)"/>'+
-    '<circle cx="65" cy="90" r="6" class="scn-skin"/><circle cx="119" cy="90" r="6" class="scn-skin"/>'+
-    '<circle cx="92" cy="86" r="27" class="scn-skin"/>'+
-    '<path d="M65 84q-1-29 27-29t27 29q-6-15-27-15t-27 15z" class="scn-hair"/>'+
-    '<g class="scn-eyes"><circle cx="82" cy="88" r="3.3"/><circle cx="102" cy="88" r="3.3"/></g>'+
-    '<circle cx="75" cy="98" r="5" class="scn-cheek"/><circle cx="109" cy="98" r="5" class="scn-cheek"/>'+
-    '<path d="M81 101q5-6 11-2q6-4 11 2q-5-1-11 1q-6-2-11-1z" class="scn-hair"/>'+
-    '<path class="scn-mc" d="M86 106q6 5 12 0"/><ellipse class="scn-mo" cx="92" cy="107" rx="5" ry="4.5"/>'+
-  '</g>'+
-  /* coffee machine and counter */
-  '<rect x="6" y="110" width="38" height="42" rx="9" class="scn-steel"/><rect x="14" y="120" width="22" height="7" rx="3.5" class="scn-dark"/><path d="M22 127v10M28 127v10" class="scn-dark-s"/>'+
-  '<rect x="0" y="160" width="232" height="80" fill="var(--red)"/><rect x="0" y="182" width="232" height="6" class="scn-stripe"/>'+
-  '<rect x="0" y="152" width="238" height="12" rx="6" class="scn-top"/>'+
-  /* props, shown as the order arrives */
-  '<g class="scn-prop" data-p="cup"><ellipse cx="146" cy="152" rx="16" ry="3.5" class="scn-white"/><path d="M135 134h22v10q0 8-11 8t-11-8z" class="scn-white"/>'+
-    '<path d="M157 137h3a4 4 0 0 1 0 8h-3" fill="none" class="scn-line"/><ellipse cx="146" cy="134" rx="11" ry="2.8" class="scn-foam"/>'+
-    '<path class="scn-steam" d="M141 128q-3-5 0-9t0-9M151 128q-3-5 0-9t0-9"/></g>'+
-  '<g class="scn-prop" data-p="cro"><path d="M168 151q12-22 26 0q-7-7-13-6q-6-1-13 6z" class="scn-bread"/><path d="M176 143l2 6M181 140v8M186 143l-2 6" class="scn-bread-s"/></g>'+
-  '<g class="scn-prop" data-p="glass"><path d="M199 126h15l-2 26h-11z" class="scn-glass"/><path d="M200.4 136h12.2l-1.2 15h-9.8z" fill="var(--blue)" fill-opacity=".35"/></g>'+
-  '<g class="scn-prop" data-p="coins"><ellipse cx="225" cy="150" rx="7" ry="2.6" fill="var(--yellow)"/><ellipse cx="225" cy="147" rx="7" ry="2.6" fill="var(--yellow)"/><ellipse cx="225" cy="147" rx="7" ry="2.6" fill="none" class="scn-line"/></g>'+
-  /* Li Wei */
-  '<g class="scn-ch" data-who="B">'+
-    '<path d="M262 102q-2-38 28-38t28 38v50q-14 6-28 0q-14 6-28 0z" class="scn-hair"/>'+
-    '<rect x="282" y="118" width="16" height="28" class="scn-skin"/>'+
-    '<path d="M246 240v-62q0-36 44-36t44 36v62z" fill="var(--green)"/><path d="M276 142q14 14 28 0" fill="none" class="scn-collar"/>'+
-    '<circle cx="290" cy="100" r="26" class="scn-skin"/>'+
-    '<path d="M264 98q1-28 26-28t26 28q-8-14-26-14t-26 14z" class="scn-hair"/>'+
-    '<circle cx="309" cy="80" r="4.5" fill="var(--yellow)"/>'+
-    '<g class="scn-eyes"><circle cx="281" cy="102" r="3.2"/><circle cx="299" cy="102" r="3.2"/></g>'+
-    '<circle cx="274" cy="111" r="5" class="scn-cheek"/><circle cx="306" cy="111" r="5" class="scn-cheek"/>'+
-    '<path class="scn-mc" d="M285 113q5 5 10 0"/><ellipse class="scn-mo" cx="290" cy="115" rx="4.5" ry="4.2"/>'+
-  '</g></svg>'}
+/* one character, centred on x=c (head centre y=96, body down to the bottom edge) */
+function scnChar(p,c,w){var H=96,s=p.skin||"var(--skin)",hc=p.hc||"var(--hair)",o='<g class="scn-ch" data-who="'+w+'">';
+  function P(d,f){return '<path d="'+d+'" fill="'+f+'"/>'}
+  function circ(x,y,r,f){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'"/>'}
+  if(p.hair==="long")o+=P("M"+(c-28)+" "+(H+2)+"q-2-38 28-38t28 38v52q-14 6-28 0q-14 6-28 0z",hc);
+  if(p.hair==="bun")o+=circ(c,H-30,13,hc);
+  if(p.hair==="curly")o+=[[-26,4,10],[-25,18,8],[26,4,10],[25,18,8]].map(function(k){return circ(c+k[0],H+k[1],k[2],hc)}).join("");
+  o+='<rect x="'+(c-8)+'" y="'+(H+16)+'" width="16" height="32" fill="'+s+'"/>';
+  o+=P("M"+(c-44)+" 240v-62q0-36 44-36t44 36v62z",p.coat?"var(--white)":p.top);
+  if(p.coat)o+=P("M"+(c-13)+" 142l13 30l13-30z","var(--blue)")+'<path d="M'+c+' 172v68M'+(c-13)+' 142l-6 40M'+(c+13)+' 142l6 40" class="scn-seam"/>';
+  else o+='<path d="M'+(c-14)+' 142q14 14 28 0" fill="none" class="scn-collar"/>';
+  if(p.apron)o+=P("M"+(c-24)+" 160h48v80h-48z",p.apron)+'<path d="M'+(c-24)+' 160l-6-18M'+(c+24)+' 160l6-18" stroke="'+p.apron+'" stroke-width="5" stroke-linecap="round"/>';
+  if(p.bow)o+=P("M"+c+" "+(H+34)+"l-11-6v12zM"+c+" "+(H+34)+"l11-6v12z","var(--red)");
+  if(p.hair!=="long")o+=circ(c-27,H+4,6,s)+circ(c+27,H+4,6,s);
+  o+=circ(c,H,27,s);
+  if(p.hair==="short")o+=P("M"+(c-27)+" "+(H-2)+"q-1-29 27-29t27 29q-6-15-27-15t-27 15z",hc);
+  if(p.hair==="long"||p.hair==="bun")o+=P("M"+(c-26)+" "+(H-2)+"q1-28 26-28t26 28q-8-14-26-14t-26 14z",hc);
+  if(p.hair==="curly")o+=[[-19,-17,11],[-5,-24,12],[11,-23,12],[22,-12,10],[-26,-6,8]].map(function(k){return circ(c+k[0],H+k[1],k[2],hc)}).join("");
+  if(p.hair==="cap")o+=P("M"+(c-27)+" "+(H-6)+"h7v12h-7z",hc)+P("M"+(c-27)+" "+(H-4)+"q0-28 27-28t27 28z",p.cap)+P("M"+(c+4)+" "+(H-9)+"h30a4 4 0 0 1 0 8h-30z",p.cap);
+  if(p.clip)o+=circ(c+19,H-20,4.5,"var(--yellow)");
+  if(p.beard)o+=P("M"+(c-25)+" "+(H+6)+"q0 30 25 30t25-30q-8 13-25 13t-25-13z",hc);
+  o+='<g class="scn-eyes">'+circ(c-10,H+2,3.3,"var(--scn-ink)")+circ(c+10,H+2,3.3,"var(--scn-ink)")+'</g>';
+  if(p.glasses)o+='<g class="scn-gl"><circle cx="'+(c-10)+'" cy="'+(H+2)+'" r="7.5"/><circle cx="'+(c+10)+'" cy="'+(H+2)+'" r="7.5"/><path d="M'+(c-2.5)+' '+(H+2)+'h5"/></g>';
+  o+=circ(c-17,H+12,5,"var(--cheek)").replace("<circle",'<circle class="scn-cheek"')+circ(c+17,H+12,5,"var(--cheek)").replace("<circle",'<circle class="scn-cheek"');
+  if(p.mus)o+=P("M"+(c-11)+" "+(H+15)+"q5-6 11-2q6-4 11 2q-5-1-11 1q-6-2-11-1z",hc);
+  o+='<path class="scn-mc" d="M'+(c-6)+' '+(H+20)+'q6 5 12 0"/><ellipse class="scn-mo" cx="'+c+'" cy="'+(H+21)+'" rx="5" ry="4.5"/>';
+  return o+'</g>'}
 
-/* the barista has his own recordings; anything missing falls back to the course voice */
-function scnSay(l,cb){var t=l[1];
-  if(l[0]!=="A"||!AUD||USE_DEVICE_VOICE){speak(t,cb,{chain:true,pitch:l[0]==="A"?.8:1.15});return}
+/* backgrounds (behind the characters) and foregrounds (counters, props) */
+function scnWin(x,y,w,h){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="6" class="scn-frame"/><rect x="'+(x+5)+'" y="'+(y+5)+'" width="'+(w-10)+'" height="'+(h-10)+'" rx="3" class="scn-sky"/><path d="M'+(x+w/2)+' '+(y+5)+'v'+(h-10)+'M'+(x+5)+' '+(y+h/2)+'h'+(w-10)+'" class="scn-mull"/>'}
+function scnHouses(){var cols=[["var(--yellow)",0,70,40],["var(--red)",70,80,18],["var(--green)",150,80,50],["var(--yellow)",230,70,28],["var(--pink)",300,60,58]],o="";
+  cols.forEach(function(b){o+='<rect x="'+b[1]+'" y="'+b[3]+'" width="'+b[2]+'" height="'+(200-b[3])+'" fill="'+b[0]+'" class="scn-house"/>';
+    for(var y=b[3]+14;y<170;y+=34)for(var x=b[1]+12;x<b[1]+b[2]-14;x+=22)o+='<rect x="'+x+'" y="'+y+'" width="12" height="18" rx="2" class="scn-hwin"/>'});return o}
+function scnTree(x){return '<rect x="'+(x-5)+'" y="112" width="10" height="88" rx="4" class="scn-wood"/><circle cx="'+x+'" cy="96" r="30" fill="var(--green)"/><circle cx="'+(x-22)+'" cy="112" r="19" fill="var(--green)"/><circle cx="'+(x+22)+'" cy="112" r="19" fill="var(--green)"/><circle cx="'+(x-8)+'" cy="86" r="9" class="scn-leaf"/>'}
+var SCN_BG={
+  bar:function(){return '<rect width="360" height="240" fill="var(--yellow-soft)"/><rect x="14" y="56" width="160" height="7" rx="3.5" class="scn-wood"/>'+
+    '<g class="scn-cupw"><path d="M24 40h16v8q0 8-8 8t-8-8z"/><path d="M50 40h16v8q0 8-8 8t-8-8z"/><path d="M76 40h16v8q0 8-8 8t-8-8z"/></g>'+
+    '<rect x="108" y="26" width="12" height="30" rx="5" fill="var(--green)"/><rect x="126" y="20" width="12" height="36" rx="5" fill="var(--yellow)"/><rect x="144" y="30" width="12" height="26" rx="5" fill="var(--red)"/>'+
+    '<path d="M228 0v24" class="scn-cord"/><path d="M210 40q0-16 18-16t18 16z" fill="var(--yellow)"/><circle cx="228" cy="42" r="5" class="scn-bulb"/>'+
+    '<circle cx="318" cy="30" r="19" fill="var(--blue)"/><path d="M308 26h16v5q0 7-8 7t-8-7z" fill="var(--white)"/><path d="M324 28h2.5a3 3 0 0 1 0 6H323" fill="none" stroke="var(--white)" stroke-width="2"/>'+
+    '<rect y="206" width="360" height="34" class="scn-floor"/>'},
+  class:function(){return '<rect width="360" height="240" fill="var(--blue-soft)"/>'+scnWin(10,26,64,84)+
+    '<rect x="128" y="22" width="108" height="80" rx="8" class="scn-wood"/><rect x="134" y="28" width="96" height="68" rx="4" class="scn-board"/>'+
+    '<path d="M146 48q6-10 12 0t12 0M146 66h40M146 80h26M196 46l8 14l8-14" class="scn-chalk"/>'+
+    '<circle cx="318" cy="34" r="16" class="scn-frame"/><circle cx="318" cy="34" r="12" fill="var(--white)"/><path d="M318 26v8h6" fill="none" stroke="var(--scn-ink)" stroke-width="2" stroke-linecap="round"/>'+
+    '<rect y="206" width="360" height="34" class="scn-floor"/>'},
+  room:function(){return '<rect width="360" height="240" fill="var(--pink-soft)"/>'+scnWin(132,28,40,56)+scnWin(186,28,40,56)+
+    '<rect x="0" y="60" width="44" height="146" rx="5" class="scn-wood"/><path d="M22 66v134" class="scn-seam"/><circle cx="17" cy="132" r="2.5" class="scn-dark"/><circle cx="27" cy="132" r="2.5" class="scn-dark"/>'+
+    '<rect x="312" y="26" width="38" height="32" rx="4" class="scn-frame"/><rect x="316" y="30" width="30" height="24" rx="2" fill="var(--blue)" fill-opacity=".45"/><circle cx="326" cy="40" r="4" fill="var(--yellow)"/>'+
+    '<rect x="322" y="150" width="38" height="56" rx="6" fill="var(--blue)"/><rect x="330" y="140" width="30" height="16" rx="7" fill="var(--white)"/>'+
+    '<rect x="146" y="150" width="76" height="8" rx="3" class="scn-wood"/><rect x="152" y="158" width="7" height="48" class="scn-wood"/><rect x="209" y="158" width="7" height="48" class="scn-wood"/>'+
+    '<rect x="156" y="136" width="26" height="6" rx="2" fill="var(--red)"/><rect x="158" y="130" width="22" height="6" rx="2" fill="var(--green)"/><rect x="155" y="142" width="28" height="8" rx="2" fill="var(--blue)"/>'+
+    '<path d="M204 150v-18l8-10" fill="none" class="scn-cord"/><path d="M204 124l12-8l4 8z" fill="var(--yellow)"/>'+
+    '<rect y="206" width="360" height="34" class="scn-floor"/>'},
+  street:function(){return '<rect width="360" height="240" fill="var(--blue-soft)"/>'+scnHouses()+
+    '<rect x="194" y="110" width="4" height="90" class="scn-dark"/><circle cx="196" cy="108" r="13" fill="var(--blue)"/><text x="196" y="113" text-anchor="middle" class="scn-num">64</text>'+
+    '<rect y="196" width="360" height="44" class="scn-floor"/><rect y="196" width="360" height="5" class="scn-kerb"/>'},
+  park:function(){return '<rect width="360" height="240" fill="var(--blue-soft)"/><circle cx="320" cy="34" r="16" fill="var(--yellow)"/>'+
+    '<path d="M0 170q90-40 180-6t180-10v86H0z" fill="var(--green)" class="scn-hill"/>'+scnTree(184)+
+    '<rect y="196" width="360" height="44" fill="var(--green)" class="scn-grass"/>'},
+  market:function(){var o='<rect width="360" height="240" fill="var(--blue-soft)"/>'+scnHouses().replace(/scn-house"/g,'scn-house far"');
+    for(var x=0;x<230;x+=23)o+='<rect x="'+x+'" y="14" width="23" height="34" fill="'+(x/23%2?"var(--white)":"var(--red)")+'"/><circle cx="'+(x+11.5)+'" cy="48" r="11.5" fill="'+(x/23%2?"var(--white)":"var(--red)")+'"/>';
+    return o+'<rect x="4" y="48" width="5" height="110" class="scn-wood"/><rect x="221" y="48" width="5" height="110" class="scn-wood"/><rect y="200" width="360" height="40" class="scn-floor"/>'},
+  shop:function(){var o='<rect width="360" height="240" fill="var(--green-soft)"/><ellipse cx="22" cy="120" rx="18" ry="58" class="scn-frame"/><ellipse cx="22" cy="120" rx="13" ry="52" class="scn-sky"/>'+
+    '<rect x="146" y="40" width="80" height="4" rx="2" class="scn-dark"/>';
+    [["var(--scn-ink)",156],["var(--red)",178],["var(--blue)",200]].forEach(function(g){o+='<path d="M'+g[1]+' 44v6" class="scn-cord"/><path d="M'+(g[1]-10)+' 54q10-6 20 0l4 46h-28z" fill="'+g[0]+'"/>'});
+    o+='<rect x="300" y="30" width="54" height="5" class="scn-wood"/><rect x="304" y="18" width="22" height="12" rx="3" fill="var(--yellow)"/><rect x="328" y="20" width="22" height="10" rx="3" fill="var(--blue)"/>';
+    return o+'<rect y="206" width="360" height="34" class="scn-floor"/>'},
+  pharmacy:function(){var o='<rect width="360" height="240" fill="var(--sheet)"/><path d="M308 18h14v14h14v14h-14v14h-14v-14h-14v-14h14z" fill="var(--green)"/>',bc=["var(--blue)","var(--pink)","var(--yellow)","var(--green)","var(--red)"];
+    [48,92].forEach(function(y,r){o+='<rect x="0" y="'+y+'" width="190" height="5" class="scn-wood"/>';for(var x=6,k=r;x<180;x+=20,k++)o+='<rect x="'+x+'" y="'+(y-18-(k%2)*6)+'" width="15" height="'+(18+(k%2)*6)+'" rx="2" fill="'+bc[k%5]+'"/>'});
+    return o+'<rect y="206" width="360" height="34" class="scn-floor"/>'}
+};
+function scnCounter(fill){return '<rect x="0" y="160" width="232" height="80" fill="'+fill+'"/><rect x="0" y="182" width="232" height="6" class="scn-stripe"/><rect x="0" y="152" width="238" height="12" rx="6" class="scn-wood"/>'}
+var SCN_FG={
+  bar:function(){return '<rect x="6" y="110" width="38" height="42" rx="9" class="scn-steel"/><rect x="14" y="120" width="22" height="7" rx="3.5" class="scn-dark"/><path d="M22 127v10M28 127v10" class="scn-dark-s"/>'+scnCounter("var(--red)")+
+    '<g class="scn-prop" data-p="cup"><ellipse cx="146" cy="152" rx="16" ry="3.5" fill="var(--white)"/><path d="M135 134h22v10q0 8-11 8t-11-8z" fill="var(--white)"/>'+
+      '<path d="M157 137h3a4 4 0 0 1 0 8h-3" fill="none" class="scn-line"/><ellipse cx="146" cy="134" rx="11" ry="2.8" class="scn-foam"/>'+
+      '<path class="scn-steam" d="M141 128q-3-5 0-9t0-9M151 128q-3-5 0-9t0-9"/></g>'+
+    '<g class="scn-prop" data-p="cro"><path d="M168 151q12-22 26 0q-7-7-13-6q-6-1-13 6z" class="scn-bread"/><path d="M176 143l2 6M181 140v8M186 143l-2 6" class="scn-bread-s"/></g>'+
+    '<g class="scn-prop" data-p="glass"><path d="M199 126h15l-2 26h-11z" class="scn-glass"/><path d="M200.4 136h12.2l-1.2 15h-9.8z" fill="var(--blue)" fill-opacity=".35"/></g>'+
+    '<g class="scn-prop" data-p="coins"><ellipse cx="225" cy="150" rx="7" ry="2.6" fill="var(--yellow)"/><ellipse cx="225" cy="147" rx="7" ry="2.6" fill="var(--yellow)"/><ellipse cx="225" cy="147" rx="7" ry="2.6" fill="none" class="scn-line"/></g>'},
+  market:function(){var o='<rect x="0" y="152" width="226" height="88" class="scn-wood"/><rect x="0" y="176" width="226" height="5" class="scn-stripe"/>'+
+    '<rect x="130" y="138" width="44" height="18" rx="3" class="scn-crate"/><rect x="180" y="138" width="44" height="18" rx="3" class="scn-crate"/>';
+    for(var i=0;i<4;i++){o+='<circle cx="'+(138+i*10)+'" cy="136" r="6" fill="var(--red)"/><circle cx="'+(188+i*10)+'" cy="136" r="6" fill="'+(i%2?"var(--green)":"var(--red)")+'"/>'}
+    return o+'<g class="scn-prop" data-p="bag"><path d="M98 152l3-24h22l3 24z" class="scn-paper"/><circle cx="106" cy="126" r="5" fill="var(--red)"/><circle cx="116" cy="125" r="5" fill="var(--red)"/><path d="M101 128h22" class="scn-line"/></g>'},
+  pharmacy:function(){return scnCounter("var(--green)")+
+    '<g class="scn-prop" data-p="syrup"><rect x="160" y="126" width="18" height="26" rx="4" class="scn-bottle"/><rect x="163" y="120" width="12" height="7" rx="2" fill="var(--blue)"/><rect x="162" y="134" width="14" height="10" rx="1.5" fill="var(--white)"/><path d="M165 139h8" stroke="var(--green)" stroke-width="2"/></g>'}
+};
+
+function sceneSVG(id){var C=SCN[id],A=PEOPLE[C.A],B=PEOPLE[C.B];
+  return '<svg class="scn-art" viewBox="0 0 360 240" role="img" aria-label="'+esc(SCN_SET.zh[C.set]+"："+A.n+" 和 "+B.n)+'">'+SCN_BG[C.set]()+
+    scnChar(A,92,"A")+scnChar(B,278,"B")+(SCN_FG[C.set]?SCN_FG[C.set]():"")+'</svg>'}
+
+/* male characters have their own recordings; anything missing falls back to the course voice */
+function scnSay(id,l,cb){var t=l[1],p=PEOPLE[SCN[id][l[0]]];
+  if(p.v!=="m"||!AUD||USE_DEVICE_VOICE){speak(t,cb,{chain:true,pitch:p.v==="m"?.8:1.15});return}
   var my=++speakSeq,fell=false;stopAll();
   function back(){if(fell||my!==speakSeq)return;fell=true;speak(t,cb,{chain:true,pitch:.8})}
   try{AUD.onended=function(){if(my===speakSeq)cb()};AUD.onerror=back;AUD.src="audio/"+cyrb53(akey(t)).toString(36)+"-m.mp3";
     var r=prefs.slow?.75:1;AUD.defaultPlaybackRate=r;AUD.playbackRate=r;
     var pr=AUD.play();if(pr&&pr.catch)pr.catch(function(e){if(e&&e.name==="AbortError")return;back()})}catch(e){back()}}
 
-function scenePage(id){var C=SCN[id],L=DLG[id];return {go:"完成",draw:function(box){
-  box.innerHTML='<div class="scn"><div class="scn-stage">'+sceneSVG()+'</div>'+
+function scenePage(id){var C=SCN[id],L=DLG[id],me=C.me||"B",ppl={A:PEOPLE[C.A],B:PEOPLE[C.B]},U=UNITS[uIdx(id)];return {go:"完成",draw:function(box){
+  box.innerHTML='<div class="scn"><div class="scn-stage">'+sceneSVG(id)+'</div>'+
     '<div class="scn-dots" aria-hidden="true">'+L.map(function(l){return '<i data-who="'+l[0]+'"></i>'}).join("")+'</div>'+
     '<div class="scn-bub" aria-live="polite"></div>'+
     '<div class="scn-ctl" hidden><button class="scn-b" type="button" data-a="again" aria-label="再听这一句">'+SCN_IC.again+'</button>'+
     '<button class="scn-b pri" type="button" data-a="play" aria-label="播放">'+SCN_IC.play+'</button>'+
     '<button class="scn-b txt" type="button" data-a="sub" aria-pressed="true">中文</button></div></div>';
   var root=$(".scn",box),bub=$(".scn-bub",box),ctl=$(".scn-ctl",box),dots=$$(".scn-dots i",box),pb=$('[data-a="play"]',box),
-    S={i:0,mode:"watch",on:false,sub:true,ok:0,asked:0,miss:false,timer:0};
+    S={i:0,mode:"watch",on:false,sub:true,ok:0,asked:0,last:-1,miss:false,timer:0,answered:false};
   function alive(){return box.isConnected}
-  function who(w){return '<div class="scn-who"><b>'+esc(C.who[w][0])+'</b> '+esc(C.who[w][1])+'</div>'}
+  function who(w){return '<div class="scn-who"><b>'+esc(ppl[w].n)+'</b> '+esc(ppl[w].r)+'</div>'}
   function talk(w,on){$$(".scn-ch",root).forEach(function(g){g.classList.toggle("talk",on&&g.getAttribute("data-who")===w)})}
-  function props(upTo){var on={};for(var k in C.act)if(+k<upTo)C.act[k].forEach(function(p){on[p]=1});
+  function props(upTo){var on={},act=C.act||{};for(var k in act)if(+k<upTo)act[k].forEach(function(p){on[p]=1});
     $$(".scn-prop",root).forEach(function(g){g.classList.toggle("on",!!on[g.getAttribute("data-p")])})}
   function mark(i){dots.forEach(function(d,j){d.className=j<i?"done":j===i?"now":""})}
   function setOn(v){S.on=v;pb.innerHTML=v?SCN_IC.pause:SCN_IC.play;pb.setAttribute("aria-label",v?"暂停":"播放")}
@@ -5531,14 +5628,14 @@ function scenePage(id){var C=SCN[id],L=DLG[id];return {go:"完成",draw:function
   function stop(){clearTimeout(S.timer);speakSeq++;stopAll();talk("",false);setOn(false)}
   function play(i){if(!alive())return;clearTimeout(S.timer);S.i=i;mark(i);props(i);
     if(i>=L.length)return end();
-    var l=L[i];if(S.mode==="role"&&l[0]==="B"&&!S.answered)return ask(i);
+    var l=L[i];if(S.mode==="role"&&l[0]===me&&!S.answered)return ask(i);
     S.answered=false;setOn(true);line(i);talk(l[0],true);
-    scnSay(l,function(){if(!alive())return;talk(l[0],false);props(i+1);S.timer=setTimeout(function(){if(alive()&&S.on)play(i+1)},700)})}
-  function ask(i){setOn(false);talk("",false);if(S.last!==i){S.asked++;S.miss=false;S.last=i}bub.setAttribute("data-who","B");
-    var others=L.filter(function(l,j){return l[0]==="B"&&j!==i}).map(function(l){return l[1]});
+    scnSay(id,l,function(){if(!alive())return;talk(l[0],false);props(i+1);S.timer=setTimeout(function(){if(alive()&&S.on)play(i+1)},700)})}
+  function ask(i){setOn(false);talk("",false);if(S.last!==i){S.asked++;S.miss=false;S.last=i}bub.setAttribute("data-who",me);
+    var others=L.filter(function(l,j){return l[0]===me&&l[1]!==L[i][1]}).map(function(l){return l[1]});
     others.sort(function(){return Math.random()-.5});
     var opts=[L[i][1]].concat(others.slice(0,2)).sort(function(){return Math.random()-.5});
-    bub.innerHTML='<div class="scn-who"><b>轮到你了</b> 你是 Li Wei，你说什么？</div>'+
+    bub.innerHTML='<div class="scn-who"><b>轮到你了</b> 你是 '+esc(ppl[me].n)+'，你说什么？</div>'+
       '<div class="scn-opts">'+opts.map(function(o){return '<button class="scn-opt" type="button" lang="it">'+esc(o)+'</button>'}).join("")+'</div>'+
       '<button class="scn-hint" type="button">提示</button>';
     $(".scn-hint",bub).onclick=function(){this.outerHTML='<p class="scn-zh">'+esc(L[i][2])+'</p>'};
@@ -5546,20 +5643,29 @@ function scenePage(id){var C=SCN[id],L=DLG[id];return {go:"完成",draw:function
       if(b.textContent===L[i][1]){if(!S.miss)S.ok++;b.classList.add("ok");$$(".scn-opt",bub).forEach(function(x){x.disabled=true});
         S.answered=true;S.timer=setTimeout(function(){play(i)},450)}
       else{S.miss=true;b.classList.add("no");b.disabled=true;b.insertAdjacentHTML("afterbegin",'<span class="scn-x" aria-hidden="true">✕</span>')}}})}
-  function end(){stop();mark(L.length);ctl.hidden=true;
-    bub.removeAttribute("data-who");
+  function end(){stop();mark(L.length);ctl.hidden=true;bub.removeAttribute("data-who");
     bub.innerHTML='<div class="scn-end"><b>演完了！</b>'+(S.mode==="role"?'<span>一次答对 '+S.ok+' / '+S.asked+'</span>':'')+'</div>'+menu();bind()}
-  function menu(){return '<div class="scn-menu"><button class="scn-m" type="button" data-m="watch"><b>'+SCN_IC.play+' 看对话</b><span>听 Marco 和 Li Wei 说话</span></button>'+
-    '<button class="scn-m" type="button" data-m="role"><b>你来演 Li Wei</b><span>轮到她说话时，你来选</span></button></div>'}
+  function menu(){return '<div class="scn-menu"><button class="scn-m" type="button" data-m="watch"><b>'+SCN_IC.play+' 看对话</b><span>听 '+esc(ppl.A.n)+' 和 '+esc(ppl.B.n)+' 说话</span></button>'+
+    '<button class="scn-m" type="button" data-m="role"><b>你来演 '+esc(ppl[me].n)+'</b><span>轮到'+(ppl[me].v==="m"?"他":"她")+'说话时，你来选</span></button></div>'}
   function bind(){$$(".scn-m",bub).forEach(function(b){b.onclick=function(){S.mode=b.getAttribute("data-m");S.ok=0;S.asked=0;S.last=-1;S.answered=false;ctl.hidden=false;play(0)}})}
   ctl.onclick=function(e){var b=e.target.closest(".scn-b");if(!b)return;var a=b.getAttribute("data-a");
     if(a==="play"){if(S.on)stop();else play(S.i)}
-    else if(a==="again"){stop();var j=S.i;if(S.mode==="role"&&L[j]&&L[j][0]==="B"&&!S.answered&&j>0)j--;play(j)}
+    else if(a==="again"){stop();var j=S.i;if(S.mode==="role"&&L[j]&&L[j][0]===me&&!S.answered&&j>0)j--;play(j)}
     else if(a==="sub"){S.sub=!S.sub;b.setAttribute("aria-pressed",S.sub?"true":"false");$$(".scn-zh",bub).forEach(function(z){z.hidden=!S.sub})}};
-  bub.removeAttribute("data-who");bub.innerHTML='<div class="scn-end"><b>'+esc(C.title)+'</b><span>动画对话 · 试用版</span></div>'+menu();bind();mark(-1);props(0)}}}
+  bub.innerHTML='<div class="scn-end"><b lang="it">'+esc(U.it)+'</b><span>第 '+U.n+' 课 · '+esc(SCN_SET.zh[C.set])+'</span></div>'+menu();bind();mark(-1);props(0)}}}
 
-function openScene(id){if(!SCN[id]||!DLG[id])return;var U=UNITS[uIdx(id)];
-  runStage({title:"第 "+U.n+" 课 · 动画对话",color:"red",pages:[scenePage(id)],done:function(){}})}
+function sceneSeen(id){return !!(P.done[id]&&P.done[id].scene)}
+function openScene(id,after){if(!SCN[id]||!DLG[id])return;var U=UNITS[uIdx(id)];
+  runStage({title:"第 "+U.n+" 课 · 动画对话",color:U.color||"red",pages:[scenePage(id)],done:function(){markStep(id,"scene");if(after)after()}})}
+
+/* «动画对话» section in Strumenti: every scene, with its lesson */
+function sceneBlock(){var ids=Object.keys(SCN).filter(function(id){return DLG[id]&&uIdx(id)>=0});if(!ids.length)return "";
+  return '<h2 class="mp-h2">动画对话</h2><p class="mp-lead mp-lead0">看课文对话变成动画，听意大利人怎么说；再自己演一个角色，选出该说的话。</p>'+
+    '<div class="scn-grid">'+ids.map(function(id){var U=UNITS[uIdx(id)];
+      return '<button class="scn-card" type="button" data-scn="'+id+'"><span class="scn-thumb" aria-hidden="true">'+sceneSVG(id)+'</span>'+
+        '<span class="scn-ct"><b lang="it">'+esc(U.it)+'</b><em>第 '+U.n+' 课'+(sceneSeen(id)?' · ✓ 看过':'')+'</em></span></button>'}).join("")+'</div>'}
+function sceneBind(root,after){$$("[data-scn]",root).forEach(function(b){b.onclick=function(){openScene(b.getAttribute("data-scn"),after)}})}
+
 (function(){var m=location.search.match(/[?&]scena=(l\d+)/);if(!m||!SCN[m[1]])return;
   window.addEventListener("load",function(){setTimeout(function(){openScene(m[1])},350)})})();
 
@@ -5585,7 +5691,7 @@ function tick(){var t=dayKey(0);P.days[t]=(P.days[t]||0)+1;var ks=Object.keys(P.
 CULT=CULT||{};Object.keys(CULT).forEach(function(id){CULT[id].forEach(function(c){(c.w||[]).forEach(function(w){var k=w[0].toLowerCase();if(!DICT[k])DICT[k]=w[1]})})});
 
 /* ---------- contenuto delle tappe, preso dalle lezioni del libro ---------- */
-var STEPN={rec:["复习旧词","复习旧词","i-loop"],dlg:["听对话","Ascolta","i-ear"],voc:["学单词","Parole","i-cards"],rule:["学规则","Regola","i-bulb"],rev:["复习要点","Ripasso","i-loop"],snd:["练发音","Il suono","i-wave"],cult:["意大利文化","Cultura","i-moka"],test:["小测验","Verifica","i-check"],write:["手写单词","Scrivere a mano","i-pen"]};
+var STEPN={rec:["复习旧词","复习旧词","i-loop"],dlg:["听对话","Ascolta","i-ear"],voc:["学单词","Parole","i-cards"],rule:["学规则","Regola","i-bulb"],rev:["复习要点","Ripasso","i-loop"],snd:["练发音","Il suono","i-wave"],cult:["意大利文化","Cultura","i-moka"],test:["小测验","Verifica","i-check"],write:["手写单词","Scrivere a mano","i-pen"],scene:["动画对话","Scena animata","i-film"]};
 function sec(id){return document.getElementById(id)}
 function readingNodes(id){var s=sec(id),rd=$("#reading",s);if(!rd||$(".dialog",s))return [];
   return Array.prototype.filter.call(s.children,function(c){return c===rd||c.contains($("#rdplay",s))||(c.matches("ul.plain")&&c.nextElementSibling&&c.nextElementSibling.contains($("#rdplay",s)))})}
@@ -5600,6 +5706,7 @@ function ruleChunks(id){var ns=bodyNodes(id),tot=0;ns.forEach(function(n){tot+=t
 function stepsOf(id){var U=UNITS[uIdx(id)],s=sec(id),out=[],ch=ruleChunks(id);
   if(U.kind==="review"){ch.forEach(function(c,i){out.push({k:"rev",i:i,of:ch.length,n:c})})}
   else{if(recWords(id).length>=4)out.push({k:"rec"});if($(".dialog",s)||readingNodes(id).length)out.push({k:"dlg"});
+    if(typeof SCN!=="undefined"&&SCN[id]&&DLG[id])out.push({k:"scene",opt:true});   /* optional: the dialogue as an animated scene */
     if((VOC[id]||[]).length)out.push({k:"voc"});
     if(typeof MPW_IPAD!=="undefined"&&MPW_IPAD&&(VOC[id]||[]).length)out.push({k:"write",opt:true});   /* iPad only, optional */
     ch.forEach(function(c,i){out.push({k:"rule",i:i,of:ch.length,n:c})});
@@ -5710,6 +5817,7 @@ function openStep(id,key,opt){opt=opt||{};var U=UNITS[uIdx(id)],steps=stepsOf(id
     pages.push({draw:function(box){if(st.i===0){var ld=$("p.lead",s);if(ld)box.appendChild(ld.cloneNode(true))}box.appendChild(cloneNodes(st.n))},go:st.k==="rule"&&st.i===st.of-1&&exSplit(id).p.length?"练习一下":null});
     if(st.k==="rule"&&st.i===st.of-1){var pr=exSplit(id).p;if(pr.length)pages.push(quizPage(pr,"用刚学的规则做几道题。"))}}
   else if(st.k==="write"){pages.push(writePage(id))}
+  else if(st.k==="scene"){pages.push(scenePage(id))}
   else if(st.k==="snd"){
     pages.push({draw:function(box){box.innerHTML='<p class="st-hint">每个例子先听，再大声跟读两三遍。</p>';box.appendChild(cloneNodes([$(".suono",s)]))},go:"我练好了"})}
   else if(st.k==="cult"){
@@ -5804,8 +5912,8 @@ var ZH=C.speak==="zh",UI=C.speak; /* UI: the learner's language (it, zh, es, hi,
 var LL={ja:"ja",zh:"zh-CN",it:"it"}[C.learn]||C.learn;
 var S={
 it:{locale:"it-IT",tabs:["Oggi","Corso","Esame","Cultura","Strumenti"],hi:["Buongiorno","Buon pomeriggio","Buonasera"],
-  steps:{rec:"Parole di prima",dlg:"Dialogo",voc:"Parole",rule:"Grammatica",rev:"Ripasso",snd:"Suoni e scrittura",cult:"Cultura",test:"Verifica",write:"Scrivere a mano"},
-  stepSub:{write:"Facoltativa · scrivi a mano le parole nuove",rec:function(n){return n+" parole delle lezioni precedenti"},dlg:"Ascolta, leggi, recita",voc:function(n){return n+" parole nuove"},snd:"Ascolta e ripeti",cult:function(n){return n===1?"1 scheda":n+" schede"},test:function(n){return n+" domande · aggiorna la padronanza"}},
+  steps:{rec:"Parole di prima",dlg:"Dialogo",voc:"Parole",rule:"Grammatica",rev:"Ripasso",snd:"Suoni e scrittura",cult:"Cultura",test:"Verifica",write:"Scrivere a mano",scene:"Scena animata"},
+  stepSub:{scene:"Facoltativa · il dialogo animato, poi lo reciti tu",write:"Facoltativa · scrivi a mano le parole nuove",rec:function(n){return n+" parole delle lezioni precedenti"},dlg:"Ascolta, leggi, recita",voc:function(n){return n+" parole nuove"},snd:"Ascolta e ripeti",cult:function(n){return n===1?"1 scheda":n+" schede"},test:function(n){return n+" domande · aggiorna la padronanza"}},
   lesson:function(n){return "Lezione "+n},review:"Ripasso",min:"min",left:function(m){return "circa "+m+" min rimasti"},
   forToday:"Per oggi",forTodaySub:function(m){return "Il tuo tempo: "+m+" min"},resume:"Riprendi",go:"Vai",
   next:"Prossimo passo",reviewT:"Ripasso parole",reviewS:function(n,m){return n+(n===1?" parola":" parole")+" da ripassare oggi · circa "+m+" min"},reviewNone:"Niente da ripassare oggi: ogni parola torna quando stai per dimenticarla.",
@@ -5830,8 +5938,8 @@ it:{locale:"it-IT",tabs:["Oggi","Corso","Esame","Cultura","Strumenti"],hi:["Buon
   offT:"Senza connessione",offPages:"Le lezioni sono già salvate su questo dispositivo.",offBtn:function(mb){return "Scarica l'audio del corso ("+mb+" MB)"},offBusy:function(a,b){return "Scaricamento… "+a+" di "+b}
   ,offDone:"Fatto: lezioni e audio funzionano anche senza connessione.",offErr:"Download interrotto: riprova con una connessione stabile.",offVoice:"La voce è quella del tuo dispositivo: funziona anche senza connessione.",voiceT:"Voce cinese",voiceAuto:"Automatica",voiceTip:"Su iPhone la voce più naturale è una voce cinese «Premium» o «Ottimizzata»: si scarica gratis da Impostazioni › Accessibilità › Contenuto letto › Voci › Cinese (Cina continentale). Poi sceglila qui.",theme:"Tema",themes:["Auto","Chiaro","Scuro"],redoPlan:"Rifai il piano",changeCourse:"Cambia corso o lingua",reset:"Cancella tutto e ricomincia",resetQ:"Cancellare piano e progressi salvati in questo dispositivo?",close:"Chiudi",back:"Indietro"},
 es:{locale:"es-ES",tabs:["Hoy","Curso","Examen","Cultura","Herramientas"],hi:["Buenos días","Buenas tardes","Buenas noches"],
-  steps:{rec:"Palabras de antes",dlg:"Diálogo",voc:"Palabras",rule:"Gramática",rev:"Repaso",snd:"Pronunciación",cult:"Cultura",test:"Prueba",write:"Escribir a mano"},
-  stepSub:{write:"Opcional · escribe a mano las palabras nuevas",rec:function(n){return n+" palabras de lecciones anteriores"},dlg:"Escucha, lee, actúa",voc:function(n){return n+" palabras nuevas"},snd:"Escucha y repite",cult:function(n){return n===1?"1 ficha":n+" fichas"},test:function(n){return n+" preguntas · actualiza tu dominio"}},
+  steps:{rec:"Palabras de antes",dlg:"Diálogo",voc:"Palabras",rule:"Gramática",rev:"Repaso",snd:"Pronunciación",cult:"Cultura",test:"Prueba",write:"Escribir a mano",scene:"Escena animada"},
+  stepSub:{scene:"Opcional · el diálogo animado, luego lo actúas tú",write:"Opcional · escribe a mano las palabras nuevas",rec:function(n){return n+" palabras de lecciones anteriores"},dlg:"Escucha, lee, actúa",voc:function(n){return n+" palabras nuevas"},snd:"Escucha y repite",cult:function(n){return n===1?"1 ficha":n+" fichas"},test:function(n){return n+" preguntas · actualiza tu dominio"}},
   lesson:function(n){return "Lección "+n},review:"Repaso",min:"min",left:function(m){return "quedan unos "+m+" min"},
   forToday:"Para hoy",forTodaySub:function(m){return "Tu tiempo: "+m+" min"},resume:"Continuar",go:"Ir",
   next:"Siguiente paso",reviewT:"Repaso de palabras",reviewS:function(n,m){return n+(n===1?" palabra":" palabras")+" para repasar hoy · unos "+m+" min"},reviewNone:"Nada que repasar hoy: cada palabra vuelve cuando estás a punto de olvidarla.",
@@ -5854,8 +5962,8 @@ es:{locale:"es-ES",tabs:["Hoy","Curso","Examen","Cultura","Herramientas"],hi:["B
   offT:"Sin conexión",offPages:"Las lecciones ya están guardadas en este dispositivo.",offBtn:function(mb){return "Descargar el audio del curso ("+mb+" MB)"},offBusy:function(a,b){return "Descargando… "+a+" de "+b}
   ,offDone:"Listo: lecciones y audio funcionan también sin conexión.",offErr:"Descarga interrumpida: vuelve a intentarlo con una conexión estable.",offVoice:"La voz es la de tu dispositivo: funciona también sin conexión.",voiceT:"Voz",voiceAuto:"Automática",voiceTip:"",theme:"Tema",themes:["Auto","Claro","Oscuro"],redoPlan:"Rehacer el plan",changeCourse:"Cambiar de curso o de idioma",reset:"Borrar todo y empezar de nuevo",resetQ:"¿Borrar el plan y el progreso guardados en este dispositivo?",close:"Cerrar",back:"Atrás"},
 hi:{locale:"hi-IN",tabs:["आज","कोर्स","परीक्षा","संस्कृति","साधन"],hi:["सुप्रभात","नमस्ते","शुभ संध्या"],
-  steps:{rec:"पिछले शब्द",dlg:"संवाद",voc:"शब्द",rule:"व्याकरण",rev:"दोहराव",snd:"उच्चारण",cult:"संस्कृति",test:"जाँच",write:"हाथ से लिखना"},
-  stepSub:{write:"वैकल्पिक · नए शब्द हाथ से लिखें",rec:function(n){return "पिछले पाठों के "+n+" शब्द"},dlg:"सुनें, पढ़ें, बोलें",voc:function(n){return n+" नए शब्द"},snd:"सुनें और दोहराएँ",cult:function(n){return n===1?"1 कार्ड":n+" कार्ड"},test:function(n){return n+" सवाल · आपकी पकड़ अपडेट होती है"}},
+  steps:{rec:"पिछले शब्द",dlg:"संवाद",voc:"शब्द",rule:"व्याकरण",rev:"दोहराव",snd:"उच्चारण",cult:"संस्कृति",test:"जाँच",write:"हाथ से लिखना",scene:"एनिमेटेड दृश्य"},
+  stepSub:{scene:"वैकल्पिक · एनिमेटेड संवाद, फिर आप अभिनय करें",write:"वैकल्पिक · नए शब्द हाथ से लिखें",rec:function(n){return "पिछले पाठों के "+n+" शब्द"},dlg:"सुनें, पढ़ें, बोलें",voc:function(n){return n+" नए शब्द"},snd:"सुनें और दोहराएँ",cult:function(n){return n===1?"1 कार्ड":n+" कार्ड"},test:function(n){return n+" सवाल · आपकी पकड़ अपडेट होती है"}},
   lesson:function(n){return "पाठ "+n},review:"दोहराव",min:"मिनट",left:function(m){return "लगभग "+m+" मिनट बाक़ी"},
   forToday:"आज के लिए",forTodaySub:function(m){return "आपका समय: "+m+" मिनट"},resume:"जारी रखें",go:"चलें",
   next:"अगला चरण",reviewT:"शब्दों का दोहराव",reviewS:function(n,m){return "आज दोहराने के लिए "+n+" शब्द · लगभग "+m+" मिनट"},reviewNone:"आज दोहराने को कुछ नहीं: हर शब्द तभी लौटता है जब आप उसे भूलने वाले होते हैं।",
@@ -5878,8 +5986,8 @@ hi:{locale:"hi-IN",tabs:["आज","कोर्स","परीक्षा","स
   offT:"बिना इंटरनेट",offPages:"पाठ पहले से इस डिवाइस पर सहेजे हुए हैं।",offBtn:function(mb){return "कोर्स का ऑडियो डाउनलोड करें ("+mb+" MB)"},offBusy:function(a,b){return "डाउनलोड हो रहा है… "+b+" में से "+a}
   ,offDone:"तैयार: पाठ और ऑडियो बिना इंटरनेट के भी चलते हैं, समुद्र में भी।",offErr:"डाउनलोड रुक गया: अच्छे कनेक्शन के साथ फिर से कोशिश करें।",offVoice:"आवाज़ आपके डिवाइस की है: यह बिना इंटरनेट के भी चलती है।",voiceT:"आवाज़",voiceAuto:"अपने-आप",voiceTip:"",theme:"थीम",themes:["अपने-आप","हल्की","गहरी"],redoPlan:"योजना फिर से बनाएँ",changeCourse:"कोर्स या भाषा बदलें",reset:"सब मिटाकर फिर से शुरू करें",resetQ:"इस डिवाइस पर सहेजी गई योजना और प्रगति मिटा दें?",close:"बंद करें",back:"पीछे"},
 tl:{locale:"fil-PH",tabs:["Ngayon","Kurso","Pagsusulit","Kultura","Kasangkapan"],hi:["Magandang umaga","Magandang hapon","Magandang gabi"],
-  steps:{rec:"Mga salita noon",dlg:"Usapan",voc:"Mga salita",rule:"Gramatika",rev:"Balik-aral",snd:"Bigkas",cult:"Kultura",test:"Pagsubok",write:"Isulat sa kamay"},
-  stepSub:{write:"Opsiyonal · isulat sa kamay ang mga bagong salita",rec:function(n){return n+" salita mula sa mga naunang aralin"},dlg:"Makinig, magbasa, gumanap",voc:function(n){return n+" bagong salita"},snd:"Makinig at ulitin",cult:function(n){return n===1?"1 kard":n+" kard"},test:function(n){return n+" tanong · ina-update ang husay mo"}},
+  steps:{rec:"Mga salita noon",dlg:"Usapan",voc:"Mga salita",rule:"Gramatika",rev:"Balik-aral",snd:"Bigkas",cult:"Kultura",test:"Pagsubok",write:"Isulat sa kamay",scene:"Animadong eksena"},
+  stepSub:{scene:"Opsiyonal · ang usapan bilang animasyon, saka ka gumanap",write:"Opsiyonal · isulat sa kamay ang mga bagong salita",rec:function(n){return n+" salita mula sa mga naunang aralin"},dlg:"Makinig, magbasa, gumanap",voc:function(n){return n+" bagong salita"},snd:"Makinig at ulitin",cult:function(n){return n===1?"1 kard":n+" kard"},test:function(n){return n+" tanong · ina-update ang husay mo"}},
   lesson:function(n){return "Aralin "+n},review:"Balik-aral",min:"min",left:function(m){return "mga "+m+" min pa"},
   forToday:"Para ngayon",forTodaySub:function(m){return "Ang oras mo: "+m+" min"},resume:"Magpatuloy",go:"Tara",
   next:"Susunod na hakbang",reviewT:"Balik-aral ng mga salita",reviewS:function(n,m){return n+" salitang babalikan ngayon · mga "+m+" min"},reviewNone:"Walang babalikan ngayon: bumabalik ang bawat salita kapag malapit mo na itong makalimutan.",
@@ -5902,8 +6010,8 @@ tl:{locale:"fil-PH",tabs:["Ngayon","Kurso","Pagsusulit","Kultura","Kasangkapan"]
   offT:"Offline",offPages:"Naka-save na sa device na ito ang mga aralin.",offBtn:function(mb){return "I-download ang audio ng kurso ("+mb+" MB)"},offBusy:function(a,b){return "Nagda-download… "+a+" sa "+b}
   ,offDone:"Handa na: gumagana ang mga aralin at audio kahit offline, kahit nasa laot.",offErr:"Naputol ang download: subukan muli kapag maayos ang koneksyon.",offVoice:"Boses ng device mo ito: gumagana rin kahit offline.",voiceT:"Boses",voiceAuto:"Awtomatiko",voiceTip:"",theme:"Tema",themes:["Awtomatiko","Maliwanag","Madilim"],redoPlan:"Gawin muli ang plano",changeCourse:"Palitan ang kurso o wika",reset:"Burahin lahat at magsimula muli",resetQ:"Burahin ang plano at progresong naka-save sa device na ito?",close:"Isara",back:"Bumalik"},
 zh:{locale:"zh-CN",tabs:["今天","课程","考试","文化","工具"],hi:["早上好","下午好","晚上好"],
-  steps:{rec:"复习旧词",dlg:"对话",voc:"单词",rule:"语法",rev:"复习",snd:"发音",cult:"文化",test:"小测验",write:"手写单词"},
-  stepSub:{write:"可选 · 用 Apple Pencil 手写本课的新单词",rec:function(n){return "前几课的 "+n+" 个单词"},dlg:"听、读、跟着说",voc:function(n){return n+" 个新单词"},snd:"听和跟读",cult:function(n){return n+" 张卡片"},test:function(n){return n+" 道题 · 更新掌握度"}},
+  steps:{rec:"复习旧词",dlg:"对话",voc:"单词",rule:"语法",rev:"复习",snd:"发音",cult:"文化",test:"小测验",write:"手写单词",scene:"动画对话"},
+  stepSub:{scene:"可选 · 看对话动画，再自己演一个角色",write:"可选 · 用 Apple Pencil 手写本课的新单词",rec:function(n){return "前几课的 "+n+" 个单词"},dlg:"听、读、跟着说",voc:function(n){return n+" 个新单词"},snd:"听和跟读",cult:function(n){return n+" 张卡片"},test:function(n){return n+" 道题 · 更新掌握度"}},
   lesson:function(n){return "第 "+n+" 课"},review:"复习",min:"分钟",left:function(m){return "还剩约 "+m+" 分钟"},
   forToday:"今天",forTodaySub:function(m){return "你的时间："+m+" 分钟"},resume:"继续",go:"开始",
   next:"下一步",reviewT:"复习单词",reviewS:function(n,m){return "今天要复习 "+n+" 个单词 · 约 "+m+" 分钟"},reviewNone:"今天没有要复习的单词：每个词都会在你快要忘记时回来。",
@@ -5943,7 +6051,8 @@ var I={
   dlg:icon('<path d="M3 12a9 9 0 1 1 4 7.5L3 21l1.5-4A9 9 0 0 1 3 12z"/>'),voc:icon('<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 10h8M8 14h5"/>'),
   rule:icon('<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/>'),rev:icon('<path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/>'),
   snd:icon('<path d="M3 12h3l3-7 4 14 3-7h5"/>'),cultS:icon('<path d="M3 10l9-6 9 6M5 10v9h14v-9"/>'),test:icon('<path d="M5 3h10l4 4v14H5z"/><path d="M9 13l2.5 2.5L16 10"/>'),
-  cards:icon('<rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/>')
+  cards:icon('<rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/>'),
+  scene:icon('<rect x="3" y="8" width="18" height="13" rx="2"/><path d="M3 8l16-4 1 3M10.5 12v5l4-2.5z"/>'),write:icon('<path d="M4 20l1-5L15 5l4 4L9 19z"/><path d="M13 7l4 4"/>')
 };
 
 /* ---------- course data helpers ---------- */
@@ -5957,6 +6066,7 @@ function stepMinutes(id,st){
   if(st.k==="rule"||st.k==="rev"){var t=0;st.n.forEach(function(n){t+=tlen(n)});return Math.max(4,Math.min(15,Math.round(t/260)+(st.k==="rule"&&st.i===st.of-1?3:0)))}
   if(st.k==="snd")return 5;
   if(st.k==="write")return 6;
+  if(st.k==="scene")return 4;
   if(st.k==="cult")return 3*(CULT[id]||[]).length;
   return Math.round(exSplit(id).t.length*0.6)+2}
 function stepDone(id,st){return st.k==="test"?!!(P.sc[id]):!!(P.done[id]&&P.done[id][st.key])}
@@ -5968,7 +6078,7 @@ function hereIdx(){for(var i=0;i<UNITS.length;i++){var U=UNITS[i];if(U.w<(P.skip
 function canDo(id){var s=sec(id),cd=s&&q("ul.cando",s);if(!cd)return [];
   return qa("li:not(.cnt)",cd).map(function(li){var x=li.cloneNode(true);qa("input,rt,.ro-i,.ro,.wro",x).forEach(function(e){e.remove()});return x.textContent.replace(/\s+/g," ").trim()}).filter(Boolean)}
 function stepSub(id,st){var d=S.stepSub[st.k];
-  if(st.k==="write")return d||"";
+  if(st.k==="write"||st.k==="scene")return d||"";
   if(st.k==="voc")return d(lessonWords(id).length);
   if(st.k==="rec")return d(recWords(id).length);
   if(st.k==="cult")return d((CULT[id]||[]).length);
@@ -6214,7 +6324,7 @@ function vTools(){
   Object.keys(S.toolList).forEach(function(k){if(!document.getElementById(k))return;var L=S.toolList[k];
     var g={flash:"⇄",verbi:{it:"essere",zh:"了过",fr:"être",en:"be",es:"ser",de:"sein"}[C.learn]||"行く",kana:"あア",frasi:{zh:"“”",fr:"« »",en:"“ ”",es:"¿ ?",de:"„ “"}[C.learn]||"「」",vocab:"A–Z",tratti:"㇐㇑",caratteri:"亻木"}[k];
     html+='<a class="mp-tool hc-'+cols[i++%cols.length]+'" href="#/leggi/'+k+'"><span class="g"'+(/^(verbi|kana|tratti|caratteri)$/.test(k)?' lang="'+(ZH?"it":LL)+'"':'')+'>'+h(g)+'</span><b>'+h(L[0])+'</b><small>'+h(L[1])+'</small></a>'});
-  html+='</div>';show(html);
+  html+='</div>'+(typeof sceneBlock==="function"?sceneBlock():"");show(html);if(typeof sceneBind==="function")sceneBind(view,vTools);
   var rv=q("#mprev",view);if(rv)rv.onclick=function(){openReview()}}
 
 /* ---------- reading view: a lesson or a tool from the book ---------- */
