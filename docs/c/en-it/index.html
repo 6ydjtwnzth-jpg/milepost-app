@@ -6305,7 +6305,7 @@ if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostnam
    and tiles in the language being learned play when tapped. */
 if(C.tapAll&&typeof linkMixed==="function"){
   document.documentElement.classList.add("mp-tapall");
-  var TA_SKIP="a,button,input,textarea,select,label,summary,script,style,svg,.w,[data-say],.wi,.tip,.mpw";
+  var TA_SKIP=".scn-who,a,button,input,textarea,select,label,summary,script,style,svg,.w,[data-say],.wi,.tip,.mpw,[lang=und-fonipa]";
   var taNode=function(n){var t=n.nodeValue,p=n.parentElement;if(!p||!/[A-Za-zÀ-ÖØ-öø-ÿ]{2}/.test(t)||p.closest(TA_SKIP))return;
     var h=linkMixed(t);if(h.indexOf('class="w"')<0)return;var f=document.createElement("span");f.innerHTML=h;
     var frag=document.createDocumentFragment();while(f.firstChild)frag.appendChild(f.firstChild);p.replaceChild(frag,n)};

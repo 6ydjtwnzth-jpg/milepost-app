@@ -84,6 +84,10 @@ ciò che manca si mostra come "In arrivo".
     scrittura in testo (Scribble) e l'app corregge (accento e articolo mancanti segnalati a parte); col dito si disegna su un
     blocco e ci si autovaluta. Al massimo 8 parole per volta, prima quelle scritte meno; risultati in `<storageKey>-write`.
     L'iPad si riconosce dallo user agent (anche iPadOS che si presenta come Mac con il touch); `?ipad=1` la attiva per prova.
+  - Scena animata del dialogo (prototipo, `src/js/scene.js`): si apre solo con `?scena=l8` (lezione 8, «Al bar»). Barista e
+    Li Wei disegnati in SVG nello stile dell'app parlano con l'audio del corso (il barista con voce maschile, Kokoro `im_nicola`,
+    file `audio/<hash>-m.mp3`); fumetto con italiano toccabile e cinese; modalità «你来演 Li Wei»: alle sue battute si sceglie
+    tra 3 frasi. Nuove scene: voce in `SCN` (nomi, oggetti che compaiono in `act`).
   - Pronuncia in IPA (`src/js/ipa.js`, generato da `python3 tools/it_ipa.py <it-dictionary.json>`): sotto ogni parola delle
     schede, nella lista parole, nelle flashcard e nel fumetto («il caffè /il kafˈfɛ/»). Fonte: Wiktionary italiano (CC BY-SA)
     dal dataset Hugging Face `snizio/parsed-italian-wiktionary`; il dataset ha errori (trascrizioni tronche, accenti), quindi
