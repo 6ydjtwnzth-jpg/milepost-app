@@ -122,7 +122,7 @@ ciò che manca si mostra come "In arrivo".
   parole, una domanda su due diventa un «completa» su quella frase (`wordGap` in `shell/srs.js`): la parola deve comparire
   nella frase esattamente come nella lista (in cinese e giapponese come token, non all'inizio della frase). Le frasi
   italiane sono condivise da it-zh e it-es (stesso file audio).
-- zh-it: pinyin «che sparisce» (impostazione `tbpya`, attiva di default): nelle tappe delle lezioni le parole studiate da 3+
+- zh-it: pinyin «che sparisce» (impostazione `tbpya`, preferenza `pya2`, spenta di default: il pinyin si vede su tutte le parole; chi vuole la accende in Impostazioni): nelle tappe delle lezioni le parole studiate da 3+
   lezioni non mostrano il pinyin. Gli esercizi sui toni usano 4 voci registrate (`audio/<hash>-v1..v4.mp3`, `speakVar`).
 - Esami con scritto/orale (fr-it, it-zh, it-es, en-it, es-it, de-it, it-hi, it-tl, en-hi, en-tl): sotto ogni prova c'è una griglia di autovalutazione con i criteri delle griglie
   ufficiali (`gridHTML` in `shell/course-app.js`, spunte in `<storageKey>-exgrid`).
