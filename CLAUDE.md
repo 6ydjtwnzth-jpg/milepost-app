@@ -129,6 +129,11 @@ ciò che manca si mostra come "In arrivo".
 - ja-it: i kana sono distribuiti su l1–l7 (`KSTEP` in `src/js/app.js`: hiragana l1–l4, katakana l5–l7). Con il rōmaji su «auto»
   compare sotto ogni parola solo finché contiene kana non ancora insegnati nella lezione (`autoRo`). Si parte dal cortese
   (spiegato in l2) e fino a l17 le regole hanno una nota «Tra amici» con la forma informale.
+- Appunti su iPad (`shell/notes.js`, stili `.mpn-…` in `shell/course-app.css`, in tutti i corsi): pulsante giallo col quadernino,
+  il quaderno si affianca a destra (stile Split View: corso e appunti usabili insieme, `html.mpn-on` sposta le parti fisse).
+  Una pagina per lezione più una generale, che segue la lezione aperta; penna (Apple Pencil; il dito disegna finché non si usa la
+  Pencil, poi scorre), evidenziatore, gomma a tratti, testo, 3 colori dai token, annulla; parole prese dal fumetto del corso.
+  Dati in `<storageKey>-notes` (tratti in uno spazio largo 400, così la pagina si adatta). `?ipad=1` lo attiva per prova.
 - Account e salvataggio dei progressi: `shell/sync.js` (nessuna libreria: parla con Supabase via REST), configurazione in
   `shell/sync-config.js` (vuota = niente account in app), schema e regole in `supabase/schema.sql`, guida in `supabase/README.md`.
   Accesso con codice di 6 cifre via email. Si sincronizzano le chiavi `milepost-…` e quelle dei corsi (storageKey…), tranne
