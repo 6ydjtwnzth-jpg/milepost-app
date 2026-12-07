@@ -20,7 +20,7 @@ function tick(){var t=dayKey(0);P.days[t]=(P.days[t]||0)+1;var ks=Object.keys(P.
 CULT=CULT||{};Object.keys(CULT).forEach(function(id){CULT[id].forEach(function(c){(c.w||[]).forEach(function(w){var k=w[0].toLowerCase();if(!DICT[k])DICT[k]=w[1]})})});
 
 /* ---------- contenuto delle tappe, preso dalle lezioni del libro ---------- */
-var STEPN={rec:["复习旧词","复习旧词","i-loop"],dlg:["听对话","Ascolta","i-ear"],voc:["学单词","Parole","i-cards"],rule:["学规则","Regola","i-bulb"],rev:["复习要点","Ripasso","i-loop"],snd:["练发音","Il suono","i-wave"],cult:["意大利文化","Cultura","i-moka"],test:["小测验","Verifica","i-check"],write:["手写单词","Scrivere a mano","i-pen"],scene:["动画对话","Scena animata","i-film"]};
+var STEPN={rec:["复习旧词和句子","复习旧词和句子","i-loop"],dlg:["听对话","Ascolta","i-ear"],voc:["学单词","Parole","i-cards"],rule:["学规则","Regola","i-bulb"],rev:["复习要点","Ripasso","i-loop"],snd:["练发音","Il suono","i-wave"],cult:["意大利文化","Cultura","i-moka"],test:["小测验","Verifica","i-check"],write:["手写单词","Scrivere a mano","i-pen"],scene:["动画对话","Scena animata","i-film"]};
 function sec(id){return document.getElementById(id)}
 function readingNodes(id){var s=sec(id),rd=$("#reading",s);if(!rd||$(".dialog",s))return [];
   return Array.prototype.filter.call(s.children,function(c){return c===rd||c.contains($("#rdplay",s))||(c.matches("ul.plain")&&c.nextElementSibling&&c.nextElementSibling.contains($("#rdplay",s)))})}
@@ -138,7 +138,7 @@ function openStep(id,key,opt){opt=opt||{};var U=UNITS[uIdx(id)],steps=stepsOf(id
       else $$(".dialog[data-dlg]",s).forEach(function(d){var n=document.createElement("div");n.className="dialog";n.setAttribute("data-dlg",d.getAttribute("data-dlg"));box.appendChild(n);renderDialog(n)});
       var h=document.createElement("p");h.className="st-hint";h.textContent="先听几遍，不看翻译也能听懂多少？然后做下面的小测验。";box.insertBefore(h,box.firstChild)},go:"去做小测验"});
     var dq=dlgQuiz(id,4);if(dq.length)pages.push(quizPage(dq,"听对话里的句子，选择意思。"))}
-  else if(st.k==="rec"){var rw=recWords(id),li=LESSONS.findIndex(function(L){return L.id===id});pages.push(quizPage(vocQuiz(rw,rw.length,W.filter(function(w){return w[3]<=li})),"前几课的单词：你还记得吗？快要忘记的词会回来。",null,SRSMK))}
+  else if(st.k==="rec"){var rw=recWords(id),li=LESSONS.findIndex(function(L){return L.id===id});pages.push(quizPage(vocQuiz(rw,rw.length,W.filter(function(w){return w[3]<=li})),"前几课的单词：你还记得吗？快要忘记的词会回来。",null,SRSMK));var rph=recPhrases(id);if(rph.length)pages.push(quizPage(rph,recT()[1]))}
   else if(st.k==="voc"){
     pages.push({draw:function(box){box.innerHTML='<p class="st-hint">点 ▶ 听每个词，大声跟读。名词连冠词一起记。</p>';var w=document.createElement("div");w.className="words";w.setAttribute("data-voc",id);box.appendChild(w);renderWords(w)},go:"去做小测验"});
     pages.push(quizPage(vocQuiz(lessonWords(id),6),"这些词你记住了吗？",null,SRSMK))}

@@ -2846,6 +2846,25 @@ var SRS=(function(){
 function SRSMK(i,ok,it){if(it&&it.w)SRS.grade(it.w[0],ok)}
 function SRSREV(i,ok,it){if(it&&it.w)SRS.grade(it.w[0],ok,1)}
 if(/[?&]audit=1/.test(location.search))window.MPSRS=SRS;
+/* ---------- recap of earlier lessons: sentences too, not only words ----------
+   The «words from before» step adds a page of sentences from 1, 2, 4 and 8 lessons back: dialogue lines to understand
+   by ear (choose the meaning) and the sentence exercises of those lessons (answer, reorder, complete, find the error). */
+var REC_T={zh:["听，选择意思：","前几课的句子：还听得懂、还会用吗？"],es:["Escucha y elige el significado:","Frases de lecciones anteriores: ¿todavía las entiendes y las usas?"],
+  hi:["सुनें और अर्थ चुनें:","पिछले पाठों के वाक्य: क्या आप अब भी समझते और बोलते हैं?"],fil:["Makinig at piliin ang kahulugan:","Mga pangungusap mula sa mga naunang aralin: naiintindihan at nagagamit mo pa ba?"],
+  it:["Ascolta e scegli il significato:","Frasi delle lezioni precedenti: le capisci e le sai ancora usare?"]};
+function recT(){var l=(document.documentElement.lang||"it").split("-")[0];return REC_T[l]||REC_T.it}
+function recPhrases(id,n){n=n||4;if(typeof LESSONS==="undefined"||typeof dlgLines!=="function")return [];
+  var li=-1;LESSONS.forEach(function(L,k){if(L.id===id)li=k});if(li<1)return [];
+  var near=[],pool=[],drills=[],seen={};
+  for(var k=1;k<=li;k++){var L=LESSONS[li-k],close=k===1||k===2||k===4||k===8;
+    dlgLines(L.id).forEach(function(l){if(!l[0]||!l[1]||seen[l[0]]||seen[l[1]])return;seen[l[0]]=seen[l[1]]=1;pool.push(l);
+      if(close&&String(l[0]).replace(/\[[^\]]*\]|\s/g,"").length>=8)near.push(l)});
+    if(close)(EX[L.id]||[]).forEach(function(x){if(/^(rep|ord|gap|err)$/.test(x.t||""))drills.push(x)})}
+  var out=[],nd=Math.min(drills.length,Math.floor(n/2)),nl=Math.min(near.length,n-nd);
+  pickN(near,nl).forEach(function(l){var o=pickN(pool.filter(function(x){return x[1]!==l[1]}).map(function(x){return x[1]}),2);
+    if(o.length===2)out.push({q:recT()[0],au:l[0],o:[l[1]].concat(o),e:""})});
+  return out.concat(pickN(drills,Math.min(drills.length,n-out.length)))}
+if(/[?&]audit=1/.test(location.search))window.MPREC=function(id,open){var r=recPhrases(id);if(open&&r.length)runStage({title:"recap",pages:[quizPage(r,recT()[1])]});return r.map(function(x){return x.t||("au:"+x.au+" = "+x.o[0])})};
 /* ---------- words in context: an example sentence for each word (src/wordex.js → EXW) ----------
    In word quizzes every second word that has an example becomes a fill-in-the-blank on its sentence: the word is
    recalled inside a sentence, not only as a translation. The word list shows the sentence under the word. */
@@ -4365,8 +4384,8 @@ var READS=[
    «err» uses mistakes that Italian speakers really make. Checked by tools/drills_check.js. */
 function XX(id,a){EX[id]=(EX[id]||[]).concat(a)}
 XX("l1",[
- {t:"rep",ask:"Danke schön!",who:"un'amica",o:[["Bitte schön!","Prego!"],["Hallo!","Ciao!"],["Tschüss!","Ciao! (andando via)"]],e:"A {danke} si risponde {bitte}."},
- {t:"rep",ask:"Guten Morgen!",who:"il barista, alle 8",o:[["Guten Morgen!","Buongiorno!"],["Gute Nacht!","Buonanotte!"],["Bis morgen!","A domani!"]],e:"Si risponde con lo stesso saluto."},
+ {t:"rep",ask:"Danke schön!",tr:"Grazie mille!",who:"un'amica",o:[["Bitte schön!","Prego!"],["Hallo!","Ciao!"],["Tschüss!","Ciao! (andando via)"]],e:"A {danke} si risponde {bitte}."},
+ {t:"rep",ask:"Guten Morgen!",tr:"Buongiorno!",who:"il barista, alle 8",o:[["Guten Morgen!","Buongiorno!"],["Gute Nacht!","Buonanotte!"],["Bis morgen!","A domani!"]],e:"Si risponde con lo stesso saluto."},
  {t:"gap",s:"Einen Kaffee, ＿ .",o:["bitte","danke","tschüss"],it:"Un caffè, per favore.",e:"{bitte} = per favore."},
  {t:"ord",q:"«Grazie mille, arrivederci!»",w:["danke","schön","auf","Wiedersehen"],x:["bitte"],a:["Danke schön, auf Wiedersehen!"]},
  {t:"err",s:"Ein kaffee, bitte.",bad:1,fix:"Ein Kaffee, bitte.",it:"Vuoi dire «Un caffè, per favore».",e:"I nomi hanno sempre la maiuscola: {Kaffee}."}
@@ -4377,7 +4396,7 @@ XX("l2",[
  {t:"gap",s:"Wir ＿ Studenten.",o:["sind","seid","ist"],it:"Siamo studenti.",e:"{sein}: {wir sind}."},
  {t:"err",s:"Bin Luca.",bad:0,fix:"Ich bin Luca.",it:"Vuoi dire «Sono Luca».",e:"In tedesco il soggetto è obbligatorio: {Ich bin Luca}."},
  {t:"err",s:"Ich bin ein Student.",bad:2,fix:"Ich bin Student.",it:"Vuoi dire «Sono studente».",e:"Con professioni e stato di studente niente articolo."},
- {t:"rep",ask:"Hallo! Ich bin Anna. Wie heißt du?",o:[["Ich heiße Luca.","Mi chiamo Luca."],["Ich komme aus Rom.","Vengo da Roma."],["Sehr gut, danke.","Molto bene, grazie."]],e:"Ti chiede il nome: {Ich heiße…}"}
+ {t:"rep",ask:"Hallo! Ich bin Anna. Wie heißt du?",tr:"Ciao! Sono Anna. Come ti chiami?",o:[["Ich heiße Luca.","Mi chiamo Luca."],["Ich komme aus Rom.","Vengo da Roma."],["Sehr gut, danke.","Molto bene, grazie."]],e:"Ti chiede il nome: {Ich heiße…}"}
 ]);
 XX("l3",[
  {t:"ord",q:"«Come sta, signora Weber?»",w:["wie","geht","es","Ihnen","Frau","Weber"],x:["dir"],a:["Wie geht es Ihnen, Frau Weber?"]},
@@ -4385,7 +4404,7 @@ XX("l3",[
  {t:"gap",s:"Wie alt ＿ du?",o:["bist","hast","bin"],it:"Quanti anni hai?",e:"L'età con {sein}."},
  {t:"err",s:"Ich habe zwanzig Jahre.",bad:1,fix:"Ich bin zwanzig Jahre alt.",it:"Vuoi dire «Ho vent'anni».",e:"L'età si dice con {sein}: {Ich bin zwanzig}."},
  {t:"err",s:"Er ist zwanzigeins.",bad:2,fix:"Er ist einundzwanzig.",it:"Vuoi dire «Ha ventun anni».",e:"Prima l'unità: {einundzwanzig}."},
- {t:"rep",ask:"Wie geht's dir?",who:"un collega, la mattina",o:[["Gut, danke. Und dir?","Bene, grazie. E tu?"],["Ich bin zwanzig.","Ho vent'anni."],["Ich heiße Tom.","Mi chiamo Tom."]],e:"Rispondi e ricambia la domanda."}
+ {t:"rep",ask:"Wie geht's dir?",tr:"Come stai?",who:"un collega, la mattina",o:[["Gut, danke. Und dir?","Bene, grazie. E tu?"],["Ich bin zwanzig.","Ho vent'anni."],["Ich heiße Tom.","Mi chiamo Tom."]],e:"Rispondi e ricambia la domanda."}
 ]);
 XX("l4",[
  {t:"ord",q:"«Questo è il soggiorno.»",w:["das","ist","das","Wohnzimmer"],x:["der"],a:["Das ist das Wohnzimmer."]},
@@ -4393,7 +4412,7 @@ XX("l4",[
  {t:"gap",s:"Das ist ＿ Sofa, das ist ein Bett.",o:["kein","nicht","nein"],it:"Non è un divano, è un letto.",e:"Con un nome: {kein}."},
  {t:"err",s:"Die Mädchen heißt Lena.",bad:0,fix:"Das Mädchen heißt Lena.",it:"Vuoi dire «La ragazza si chiama Lena».",e:"{Mädchen} è neutro: {das Mädchen}."},
  {t:"err",s:"Hier sind zwei Tischs.",bad:3,fix:"Hier sind zwei Tische.",it:"Vuoi dire «Qui ci sono due tavoli».",e:"Il plurale di {Tisch} è {Tische}."},
- {t:"rep",ask:"Ist das ein Sofa?",o:[["Nein, das ist ein Bett.","No, è un letto."],["Nein, das ist nicht Sofa.","No, non è divano."],["Ja, das ist eine Sofa.","Sì, è una divano."]],e:"{das Sofa} → {ein Sofa}, {kein Sofa}."}
+ {t:"rep",ask:"Ist das ein Sofa?",tr:"Questo è un divano?",o:[["Nein, das ist ein Bett.","No, è un letto."],["Nein, das ist nicht Sofa.","No, non è divano."],["Ja, das ist eine Sofa.","Sì, è una divano."]],e:"{das Sofa} → {ein Sofa}, {kein Sofa}."}
 ]);
 XX("l5",[
  {t:"ord",q:"«Ho un fratello.»",w:["ich","habe","einen","Bruder"],x:["ein"],a:["Ich habe einen Bruder."]},
@@ -4401,7 +4420,7 @@ XX("l5",[
  {t:"gap",s:"Anna und ＿ Bruder wohnen in Köln.",o:["ihr","sein","ihre"],it:"Anna e suo fratello abitano a Colonia.",e:"Possessore donna: {ihr}; {Bruder} maschile: senza {-e}."},
  {t:"err",s:"Ich habe ein Hund.",bad:2,fix:"Ich habe einen Hund.",it:"Vuoi dire «Ho un cane».",e:"Maschile all'accusativo: {einen}."},
  {t:"err",s:"Paul und ihre Schwester.",bad:2,fix:"Paul und seine Schwester.",it:"Vuoi dire «Paul e sua sorella».",e:"Il possessore è un uomo: {sein}, {seine}."},
- {t:"rep",ask:"Hast du Kinder?",o:[["Ja, ich habe eine Tochter.","Sì, ho una figlia."],["Ja, ich bin eine Tochter.","Sì, sono una figlia."],["Ja, es gibt Kinder.","Sì, ci sono bambini."]],e:"Con {haben}: {Ja, ich habe…} / {Nein, ich habe keine Kinder}."}
+ {t:"rep",ask:"Hast du Kinder?",tr:"Hai figli?",o:[["Ja, ich habe eine Tochter.","Sì, ho una figlia."],["Ja, ich bin eine Tochter.","Sì, sono una figlia."],["Ja, es gibt Kinder.","Sì, ci sono bambini."]],e:"Con {haben}: {Ja, ich habe…} / {Nein, ich habe keine Kinder}."}
 ]);
 XX("l6",[
  {t:"ord",q:"«Sono le cinque e un quarto.»",w:["es","ist","Viertel","nach","fünf"],x:["vor"],a:["Es ist Viertel nach fünf."]},
@@ -4409,7 +4428,7 @@ XX("l6",[
  {t:"gap",s:"Der Kurs beginnt ＿ acht Uhr.",o:["um","am","im"],it:"Il corso comincia alle otto.",e:"Con l'ora: {um}."},
  {t:"err",s:"Es ist halb drei: Es ist 3:30.",bad:4,fix:"Es ist halb drei: Es ist 2:30.",it:"Vuoi dire «Sono le due e mezza».",e:"{halb drei} = mezz'ora prima delle tre: 2:30."},
  {t:"err",s:"Wir kommen um Montag.",bad:2,fix:"Wir kommen am Montag.",it:"Vuoi dire «Veniamo lunedì».",e:"Con i giorni: {am}."},
- {t:"rep",ask:"Wie spät ist es?",o:[["Es ist halb zehn.","Sono le nove e mezza."],["Es ist Montag.","È lunedì."],["Um zehn Uhr.","Alle dieci."]],e:"La risposta comincia con {Es ist…}"}
+ {t:"rep",ask:"Wie spät ist es?",tr:"Che ore sono?",o:[["Es ist halb zehn.","Sono le nove e mezza."],["Es ist Montag.","È lunedì."],["Um zehn Uhr.","Alle dieci."]],e:"La risposta comincia con {Es ist…}"}
 ]);
 XX("l7",[
  {t:"ord",q:"«Nel fine settimana lavoro.»",w:["am","Wochenende","arbeite","ich"],x:["bin"],a:["Am Wochenende arbeite ich."]},
@@ -4417,7 +4436,7 @@ XX("l7",[
  {t:"gap",s:"Er ＿ in Hamburg.",o:["arbeitet","arbeitt","arbeiten"],it:"Lavora ad Amburgo.",e:"Radice in {-t}: {arbeitet}."},
  {t:"err",s:"Heute ich arbeite nicht.",bad:1,fix:"Heute arbeite ich nicht.",it:"Vuoi dire «Oggi non lavoro».",e:"Il verbo al secondo posto: {Heute arbeite ich}."},
  {t:"err",s:"Ich habe nicht ein Auto.",bad:2,fix:"Ich habe kein Auto.",it:"Vuoi dire «Non ho una macchina».",e:"Un nome con {ein}: {kein}."},
- {t:"rep",ask:"Was machst du beruflich?",o:[["Ich bin Lehrerin.","Sono insegnante."],["Ich heiße Anna.","Mi chiamo Anna."],["Ich wohne in Rom.","Abito a Roma."]],e:"{Was machst du beruflich?} chiede il lavoro."}
+ {t:"rep",ask:"Was machst du beruflich?",tr:"Che lavoro fai?",o:[["Ich bin Lehrerin.","Sono insegnante."],["Ich heiße Anna.","Mi chiamo Anna."],["Ich wohne in Rom.","Abito a Roma."]],e:"{Was machst du beruflich?} chiede il lavoro."}
 ]);
 XX("l8",[
  {t:"ord",q:"«Vorrei un cappuccino.»",w:["ich","hätte","gern","einen","Cappuccino"],x:["ein"],a:["Ich hätte gern einen Cappuccino."]},
@@ -4425,7 +4444,7 @@ XX("l8",[
  {t:"gap",s:"Ich nehme ＿ Apfelkuchen.",o:["den","der","dem"],it:"Prendo la torta di mele.",e:"Maschile all'accusativo: {den}."},
  {t:"err",s:"Ich möchte ein Kaffee.",bad:2,fix:"Ich möchte einen Kaffee.",it:"Vuoi dire «Vorrei un caffè».",e:"{Kaffee} è maschile: {einen}."},
  {t:"err",s:"Ich habe gern einen Tee.",bad:1,fix:"Ich hätte gern einen Tee.",it:"Vuoi dire «Vorrei un tè».",e:"«vorrei» = {ich hätte gern}."},
- {t:"rep",ask:"Was möchten Sie?",who:"la cameriera",o:[["Einen Tee, bitte.","Un tè, per favore."],["Das macht drei Euro.","Sono tre euro."],["Bitte schön.","Prego."]],e:"Ti chiede che cosa vuoi: ordina."}
+ {t:"rep",ask:"Was möchten Sie?",tr:"Che cosa desidera?",who:"la cameriera",o:[["Einen Tee, bitte.","Un tè, per favore."],["Das macht drei Euro.","Sono tre euro."],["Bitte schön.","Prego."]],e:"Ti chiede che cosa vuoi: ordina."}
 ]);
 XX("r1",[
  {t:"gap",s:"Meine Schwester ist Ärztin und ＿ zwei Kinder.",o:["hat","ist","habt"],it:"Mia sorella è medico e ha due figli.",e:"{sie hat}."},
@@ -4438,7 +4457,7 @@ XX("l9",[
  {t:"gap",s:"Was ＿ du gern? (lesen)",o:["liest","lest","lesst"],it:"Che cosa ti piace leggere?",e:"e → ie: {du liest}."},
  {t:"err",s:"Wer wohnst du?",bad:0,fix:"Wo wohnst du?",it:"Vuoi dire «Dove abiti?».",e:"{wer} = chi; {wo} = dove."},
  {t:"err",s:"Er fahrt nach Wien.",bad:1,fix:"Er fährt nach Wien.",it:"Vuoi dire «Va a Vienna».",e:"a → ä: {er fährt}."},
- {t:"rep",ask:"Wie bitte?",o:[["Ich spreche langsamer.","Parlo più piano."],["Bitte schön.","Prego."],["Danke, gut.","Bene, grazie."]],e:"L'altro non ha capito: ripeti più piano."}
+ {t:"rep",ask:"Wie bitte?",tr:"Come, scusi?",o:[["Ich spreche langsamer.","Parlo più piano."],["Bitte schön.","Prego."],["Danke, gut.","Bene, grazie."]],e:"L'altro non ha capito: ripeti più piano."}
 ]);
 XX("l10",[
  {t:"ord",q:"«Mi alzo alle sette.»",w:["ich","stehe","um","sieben","auf"],x:["aufstehe"],a:["Ich stehe um sieben auf."]},
@@ -4446,7 +4465,7 @@ XX("l10",[
  {t:"gap",s:"Der Film fängt um acht ＿ .",o:["an","auf","ab"],it:"Il film comincia alle otto.",e:"{anfangen}: {fängt… an}."},
  {t:"err",s:"Ich aufstehe um sieben.",bad:1,fix:"Ich stehe um sieben auf.",it:"Vuoi dire «Mi alzo alle sette».",e:"Il prefisso separabile va in fondo."},
  {t:"err",s:"Gehst du nie aus? — Ja, manchmal!",bad:5,fix:"Gehst du nie aus? — Doch, manchmal!",it:"Vuoi dire «Non esci mai? — Sì, a volte!».",e:"Sì a una domanda negativa: {doch}."},
- {t:"rep",ask:"Wann stehst du auf?",o:[["Um halb sieben.","Alle sei e mezza."],["Ich stehe auf.","Mi alzo."],["Am Abend.","La sera."]],e:"Ti chiede l'ora."}
+ {t:"rep",ask:"Wann stehst du auf?",tr:"Quando ti alzi?",o:[["Um halb sieben.","Alle sei e mezza."],["Ich stehe auf.","Mi alzo."],["Am Abend.","La sera."]],e:"Ti chiede l'ora."}
 ]);
 XX("l11",[
  {t:"ord",q:"«Mi piace molto ballare.»",w:["ich","tanze","sehr","gern"],x:["mag"],a:["Ich tanze sehr gern."]},
@@ -4454,7 +4473,7 @@ XX("l11",[
  {t:"gap",s:"Ich höre ＿ Jazz als Pop.",o:["lieber","gerner","mehr gern"],it:"Preferisco il jazz al pop.",e:"{gern} → {lieber}."},
  {t:"err",s:"Ich gern lese.",bad:1,fix:"Ich lese gern.",it:"Vuoi dire «Mi piace leggere».",e:"{gern} va dopo il verbo coniugato."},
  {t:"err",s:"Ich kann spielen Gitarre.",bad:2,fix:"Ich kann Gitarre spielen.",it:"Vuoi dire «So suonare la chitarra».",e:"L'infinito va in fondo."},
- {t:"rep",ask:"Magst du Fußball?",o:[["Ja, ich spiele jeden Samstag.","Sì, gioco ogni sabato."],["Ja, ich bin Fußball.","Sì, sono calcio."],["Ja, es gefällt.","Sì, piace."]],e:"Rispondi con quello che fai."}
+ {t:"rep",ask:"Magst du Fußball?",tr:"Ti piace il calcio?",o:[["Ja, ich spiele jeden Samstag.","Sì, gioco ogni sabato."],["Ja, ich bin Fußball.","Sì, sono calcio."],["Ja, es gefällt.","Sì, piace."]],e:"Rispondi con quello che fai."}
 ]);
 XX("l12",[
  {t:"ord",q:"«Come arrivo alla stazione?»",w:["wie","komme","ich","zum","Bahnhof"],x:["zu"],a:["Wie komme ich zum Bahnhof?"]},
@@ -4462,7 +4481,7 @@ XX("l12",[
  {t:"gap",s:"Gibt es hier ＿ Supermarkt?",o:["einen","ein","einem"],it:"C'è un supermercato qui?",e:"{es gibt} + accusativo: {einen}."},
  {t:"err",s:"Ich fahre mit Bus.",bad:3,fix:"Ich fahre mit dem Bus.",it:"Vuoi dire «Vado in autobus».",e:"{mit dem Bus}: l'articolo ci vuole, al dativo."},
  {t:"err",s:"Der Geldautomat ist vor die Bank.",bad:4,fix:"Der Geldautomat ist vor der Bank.",it:"Vuoi dire «Il bancomat è davanti alla banca».",e:"Dove? Dativo: {der Bank}."},
- {t:"rep",ask:"Entschuldigung, gibt es hier eine Apotheke?",o:[["Ja, neben der Post.","Sì, accanto alla posta."],["Ja, ich bin Apotheke.","Sì, sono farmacia."],["Nein, danke.","No, grazie."]],e:"Indica dove: {neben der…}"}
+ {t:"rep",ask:"Entschuldigung, gibt es hier eine Apotheke?",tr:"Scusi, c'è una farmacia qui?",o:[["Ja, neben der Post.","Sì, accanto alla posta."],["Ja, ich bin Apotheke.","Sì, sono farmacia."],["Nein, danke.","No, grazie."]],e:"Indica dove: {neben der…}"}
 ]);
 XX("l13",[
  {t:"ord",q:"«Stasera devo lavorare.»",w:["heute","Abend","muss","ich","arbeiten"],x:["habe"],a:["Heute Abend muss ich arbeiten."]},
@@ -4470,7 +4489,7 @@ XX("l13",[
  {t:"gap",s:"Hier ＿ man nicht rauchen.",o:["darf","muss","will"],it:"Qui non si può fumare.",e:"Divieto: {nicht dürfen}."},
  {t:"err",s:"Ich muss arbeiten heute.",bad:3,fix:"Ich muss heute arbeiten.",it:"Vuoi dire «Oggi devo lavorare».",e:"L'infinito va in fondo."},
  {t:"err",s:"Er kannt gut schwimmen.",bad:1,fix:"Er kann gut schwimmen.",it:"Vuoi dire «Sa nuotare bene».",e:"Modali: {er kann}, senza {-t}."},
- {t:"rep",ask:"Hast du Lust auf ein Konzert?",o:[["Ja, gern! Wann?","Sì, volentieri! Quando?"],["Ja, ich habe Lust.","Sì, ho voglia. (e basta)"],["Nein, ich muss.","No, devo."]],e:"Accetti e chiedi i dettagli."}
+ {t:"rep",ask:"Hast du Lust auf ein Konzert?",tr:"Ti va un concerto?",o:[["Ja, gern! Wann?","Sì, volentieri! Quando?"],["Ja, ich habe Lust.","Sì, ho voglia. (e basta)"],["Nein, ich muss.","No, devo."]],e:"Accetti e chiedi i dettagli."}
 ]);
 XX("l14",[
  {t:"ord",q:"«Il formaggio? Lo prendo.»",w:["der","Käse","ich","nehme","ihn"],x:["es"],a:["Der Käse? Ich nehme ihn."]},
@@ -4478,7 +4497,7 @@ XX("l14",[
  {t:"gap",s:"Das Brot? Ich nehme ＿ .",o:["es","ihn","sie"],it:"Il pane? Lo prendo.",e:"{das Brot} è neutro: {es}."},
  {t:"err",s:"Ein Kilo von Tomaten, bitte.",bad:2,fix:"Ein Kilo Tomaten, bitte.",it:"Vuoi dire «Un chilo di pomodori, per favore».",e:"Dopo una quantità niente «di»."},
  {t:"err",s:"Der Käse ist lecker. Ich nehme es.",bad:6,fix:"Der Käse ist lecker. Ich nehme ihn.",it:"Vuoi dire «Il formaggio è buonissimo. Lo prendo».",e:"{der Käse} è maschile: {ihn}."},
- {t:"rep",ask:"Schmeckt es Ihnen?",who:"il cameriere",o:[["Ja, sehr lecker!","Sì, buonissimo!"],["Ja, ich schmecke.","Sì, assaggio."],["Die Speisekarte, bitte.","Il menù, per favore."]],e:"Ti chiede se ti piace."}
+ {t:"rep",ask:"Schmeckt es Ihnen?",tr:"Le piace?",who:"il cameriere",o:[["Ja, sehr lecker!","Sì, buonissimo!"],["Ja, ich schmecke.","Sì, assaggio."],["Die Speisekarte, bitte.","Il menù, per favore."]],e:"Ti chiede se ti piace."}
 ]);
 XX("r2",[
  {t:"gap",s:"Wann ＿ du morgen auf?",o:["stehst","aufstehst","steht"],it:"Quando ti alzi domani?",e:"Separabile: {stehst… auf}."},
@@ -4491,7 +4510,7 @@ XX("l15",[
  {t:"gap",s:"Am Sonntag habe ich die Wohnung ＿ .",o:["aufgeräumt","geaufräumt","aufräumt"],it:"Domenica ho messo in ordine l'appartamento.",e:"Separabile: {auf} + {ge} + {räumt}."},
  {t:"err",s:"Ich habe gemacht einen Kuchen.",bad:2,fix:"Ich habe einen Kuchen gemacht.",it:"Vuoi dire «Ho fatto una torta».",e:"Il participio va in fondo."},
  {t:"err",s:"Ich habe meine Oma gebesucht.",bad:4,fix:"Ich habe meine Oma besucht.",it:"Vuoi dire «Sono andato a trovare mia nonna».",e:"Con {be-} niente {ge-}."},
- {t:"rep",ask:"Was hast du gestern gemacht?",o:[["Ich habe gearbeitet.","Ho lavorato."],["Ich arbeite.","Lavoro."],["Ich werde arbeiten.","Lavorerò."]],e:"Domanda al passato → risposta al passato."}
+ {t:"rep",ask:"Was hast du gestern gemacht?",tr:"Che cosa hai fatto ieri?",o:[["Ich habe gearbeitet.","Ho lavorato."],["Ich arbeite.","Lavoro."],["Ich werde arbeiten.","Lavorerò."]],e:"Domanda al passato → risposta al passato."}
 ]);
 XX("l16",[
  {t:"ord",q:"«L'estate scorsa siamo andati a Vienna.»",w:["letzten","Sommer","sind","wir","nach","Wien","gefahren"],x:["haben"],a:["Letzten Sommer sind wir nach Wien gefahren."]},
@@ -4499,7 +4518,7 @@ XX("l16",[
  {t:"gap",s:"Wann ＿ ihr angekommen?",o:["seid","habt","sind"],it:"Quando siete arrivati?",e:"{ankommen} vuole {sein}: {ihr seid}."},
  {t:"err",s:"Ich habe nach Berlin geflogen.",bad:1,fix:"Ich bin nach Berlin geflogen.",it:"Vuoi dire «Sono andato a Berlino in aereo».",e:"Movimento: {sein}."},
  {t:"err",s:"Wir sind am dritte August losgefahren.",bad:3,fix:"Wir sind am dritten August losgefahren.",it:"Vuoi dire «Siamo partiti il 3 agosto».",e:"Dopo {am} l'ordinale finisce in {-en}."},
- {t:"rep",ask:"Wie war der Urlaub?",o:[["Super! Wir sind ans Meer gefahren.","Benissimo! Siamo andati al mare."],["Ich fahre ans Meer.","Vado al mare."],["Ich werde ans Meer fahren.","Andrò al mare."]],e:"Racconta al passato."}
+ {t:"rep",ask:"Wie war der Urlaub?",tr:"Com'è andata la vacanza?",o:[["Super! Wir sind ans Meer gefahren.","Benissimo! Siamo andati al mare."],["Ich fahre ans Meer.","Vado al mare."],["Ich werde ans Meer fahren.","Andrò al mare."]],e:"Racconta al passato."}
 ]);
 XX("l17",[
  {t:"ord",q:"«Da bambino ero timido.»",w:["als","Kind","war","ich","schüchtern"],x:["bin"],a:["Als Kind war ich schüchtern."]},
@@ -4507,7 +4526,7 @@ XX("l17",[
  {t:"gap",s:"＿ ich klein war, habe ich in Bayern gewohnt.",o:["Als","Wenn","Wann"],it:"Quando ero piccolo abitavo in Baviera.",e:"Un periodo unico del passato: {als}."},
  {t:"err",s:"Als ich war klein, habe ich viel gespielt.",bad:2,fix:"Als ich klein war, habe ich viel gespielt.",it:"Vuoi dire «Quando ero piccolo giocavo molto».",e:"Dopo {als} il verbo va in fondo."},
  {t:"err",s:"Ich müsste jeden Tag helfen, als ich klein war.",bad:1,fix:"Ich musste jeden Tag helfen, als ich klein war.",it:"Vuoi dire «Dovevo aiutare ogni giorno quando ero piccolo».",e:"«dovevo» = {musste}; {müsste} = dovrei."},
- {t:"rep",ask:"Wo hast du als Kind gewohnt?",o:[["In einem kleinen Dorf.","In un paesino."],["Ich wohne in Rom.","Abito a Roma."],["Ich werde in Rom wohnen.","Abiterò a Roma."]],e:"Domanda sul passato."}
+ {t:"rep",ask:"Wo hast du als Kind gewohnt?",tr:"Dove abitavi da bambino?",o:[["In einem kleinen Dorf.","In un paesino."],["Ich wohne in Rom.","Abito a Roma."],["Ich werde in Rom wohnen.","Abiterò a Roma."]],e:"Domanda sul passato."}
 ]);
 XX("l18",[
  {t:"ord",q:"«All'improvviso è andata via la luce.»",w:["plötzlich","ist","das","Licht","ausgegangen"],x:["hat"],a:["Plötzlich ist das Licht ausgegangen."]},
@@ -4515,7 +4534,7 @@ XX("l18",[
  {t:"gap",s:"Es war einmal ein Mädchen. Eines Tages ＿ es in den Wald.",o:["ging","gehte","gang"],it:"C'era una volta una bambina. Un giorno andò nel bosco.",e:"Präteritum forte: {ging}."},
  {t:"err",s:"Plötzlich die U-Bahn ist stehen geblieben.",bad:1,fix:"Plötzlich ist die U-Bahn stehen geblieben.",it:"Vuoi dire «All'improvviso la metro si è fermata».",e:"Dopo {plötzlich} il verbo viene subito."},
  {t:"err",s:"Ich bin kalt. Mach bitte das Fenster zu!",bad:0,fix:"Mir ist kalt. Mach bitte das Fenster zu!",it:"Vuoi dire «Ho freddo. Chiudi la finestra, per favore!».",e:"«ho freddo» = {mir ist kalt}."},
- {t:"rep",ask:"Wie ist das Wetter?",o:[["Die Sonne scheint, aber es ist kalt.","C'è il sole, ma fa freddo."],["Es ist Sonne.","È sole."],["Ich bin warm.","Sono caldo."]],e:"{Die Sonne scheint}, {es ist kalt}."}
+ {t:"rep",ask:"Wie ist das Wetter?",tr:"Che tempo fa?",o:[["Die Sonne scheint, aber es ist kalt.","C'è il sole, ma fa freddo."],["Es ist Sonne.","È sole."],["Ich bin warm.","Sono caldo."]],e:"{Die Sonne scheint}, {es ist kalt}."}
 ]);
 XX("l19",[
  {t:"ord",q:"«Le regalo un libro.»",w:["ich","schenke","ihr","ein","Buch"],x:["sie"],a:["Ich schenke ihr ein Buch."]},
@@ -4523,7 +4542,7 @@ XX("l19",[
  {t:"gap",s:"Berlin ist größer ＿ München.",o:["als","wie","von"],it:"Berlino è più grande di Monaco.",e:"Il confronto con {als}."},
  {t:"err",s:"Kannst du mich helfen?",bad:2,fix:"Kannst du mir helfen?",it:"Vuoi dire «Mi puoi aiutare?».",e:"{helfen} + dativo: {mir}."},
  {t:"err",s:"Dieser Kaffee ist mehr gut.",bad:3,fix:"Dieser Kaffee ist besser.",it:"Vuoi dire «Questo caffè è migliore».",e:"{gut} → {besser}."},
- {t:"rep",ask:"Was schenkst du deiner Mutter?",o:[["Ich schenke ihr Blumen.","Le regalo dei fiori."],["Ich schenke sie Blumen.","La regalo fiori."],["Ich schenke mir Blumen.","Mi regalo fiori."]],e:"«a lei» = {ihr}."}
+ {t:"rep",ask:"Was schenkst du deiner Mutter?",tr:"Che cosa regali a tua madre?",o:[["Ich schenke ihr Blumen.","Le regalo dei fiori."],["Ich schenke sie Blumen.","La regalo fiori."],["Ich schenke mir Blumen.","Mi regalo fiori."]],e:"«a lei» = {ihr}."}
 ]);
 XX("l20",[
  {t:"ord",q:"«Posso provare questa giacca?»",w:["kann","ich","diese","Jacke","anprobieren"],x:["probieren"],a:["Kann ich diese Jacke anprobieren?"]},
@@ -4531,7 +4550,7 @@ XX("l20",[
  {t:"gap",s:"Das ist ein ＿ Kleid!",o:["schönes","schöne","schöner"],it:"È un bel vestito!",e:"Neutro dopo {ein}: {-es}."},
  {t:"err",s:"Ich nehme die rot Jacke.",bad:3,fix:"Ich nehme die rote Jacke.",it:"Vuoi dire «Prendo la giacca rossa».",e:"Davanti al nome l'aggettivo prende la terminazione: {rote}."},
  {t:"err",s:"Die Hose ist zu kleine.",bad:4,fix:"Die Hose ist zu klein.",it:"Vuoi dire «I pantaloni sono troppo piccoli».",e:"Dopo {sein} nessuna terminazione."},
- {t:"rep",ask:"Welche Größe haben Sie?",who:"la commessa",o:[["Größe 38.","La 38."],["Achtunddreißig Euro.","Trentotto euro."],["Sie passt mir gut.","Mi va bene."]],e:"Ti chiede la taglia."}
+ {t:"rep",ask:"Welche Größe haben Sie?",tr:"Che taglia porta?",who:"la commessa",o:[["Größe 38.","La 38."],["Achtunddreißig Euro.","Trentotto euro."],["Sie passt mir gut.","Mi va bene."]],e:"Ti chiede la taglia."}
 ]);
 XX("l21",[
  {t:"ord",q:"«Imparo il tedesco perché voglio lavorare a Vienna.»",w:["ich","lerne","Deutsch","weil","ich","in","Wien","arbeiten","will"],x:["möchte"],a:["Ich lerne Deutsch, weil ich in Wien arbeiten will."]},
@@ -4539,7 +4558,7 @@ XX("l21",[
  {t:"gap",s:"Ich glaube, ＿ das eine gute Idee ist.",o:["dass","das","weil"],it:"Credo che sia una buona idea.",e:"«che» congiunzione = {dass}, con due {s}."},
  {t:"err",s:"Ich bleibe zu Hause, weil ich bin krank.",bad:6,fix:"Ich bleibe zu Hause, weil ich krank bin.",it:"Vuoi dire «Resto a casa perché sono malato».",e:"Dopo {weil} il verbo va in fondo."},
  {t:"err",s:"Ich komme nach zwei Jahren zurück: das ist mein Plan.",bad:2,fix:"Ich komme in zwei Jahren zurück: das ist mein Plan.",it:"Vuoi dire «Torno tra due anni: è il mio piano».",e:"«tra» nel futuro = {in}."},
- {t:"rep",ask:"Was machst du nächstes Jahr?",o:[["Ich gehe nach Österreich.","Vado in Austria."],["Ich bin nach Österreich gegangen.","Sono andato in Austria."],["Ich war in Österreich.","Ero in Austria."]],e:"Domanda sul futuro: presente o {werden}."}
+ {t:"rep",ask:"Was machst du nächstes Jahr?",tr:"Che cosa fai l'anno prossimo?",o:[["Ich gehe nach Österreich.","Vado in Austria."],["Ich bin nach Österreich gegangen.","Sono andato in Austria."],["Ich war in Österreich.","Ero in Austria."]],e:"Domanda sul futuro: presente o {werden}."}
 ]);
 XX("l22",[
  {t:"ord",q:"«Mi fa male la testa.»",w:["mir","tut","der","Kopf","weh"],x:["ich"],a:["Mir tut der Kopf weh."]},
@@ -4547,7 +4566,7 @@ XX("l22",[
  {t:"gap",s:"Ich habe seit drei ＿ Halsschmerzen.",o:["Tagen","Tage","Tag"],it:"Ho mal di gola da tre giorni.",e:"{seit} + dativo plurale: {Tagen}."},
  {t:"err",s:"Ich habe Kopf weh.",bad:2,fix:"Mir tut der Kopf weh.",it:"Vuoi dire «Mi fa male la testa».",e:"{Mir tut der Kopf weh} o {Ich habe Kopfschmerzen}."},
  {t:"err",s:"Du sollst mehr schlafen, das ist nur ein Rat.",bad:1,fix:"Du solltest mehr schlafen, das ist nur ein Rat.",it:"Vuoi dire «Dovresti dormire di più, è solo un consiglio».",e:"Consiglio: {solltest}."},
- {t:"rep",ask:"Ich bin so müde.",o:[["Du solltest mehr schlafen.","Dovresti dormire di più."],["Du solltest müde sein.","Dovresti essere stanco."],["Gute Besserung!","Buona guarigione!"]],e:"Un consiglio: {Du solltest…}"}
+ {t:"rep",ask:"Ich bin so müde.",tr:"Sono così stanco.",o:[["Du solltest mehr schlafen.","Dovresti dormire di più."],["Du solltest müde sein.","Dovresti essere stanco."],["Gute Besserung!","Buona guarigione!"]],e:"Un consiglio: {Du solltest…}"}
 ]);
 XX("l23",[
  {t:"ord",q:"«Mi mancano i miei genitori.»",w:["ich","vermisse","meine","Eltern"],x:["mir"],a:["Ich vermisse meine Eltern."]},
@@ -5095,7 +5114,7 @@ var LANG={code:"de",name:"tedesco",Name:"Tedesco",tts:"de-DE",ttsBest:/^de[-_]de
   voiceNote:"Piper, voci «Thorsten» ed «Eva»",
   acc:["ä","ö","ü","ß","Ä","Ö","Ü"],nearMsg:"Attenzione alle maiuscole e alle dieresi (ä, ö, ü).",caseMatters:true,genders:true,dlg:"Dialog",hello:"Hallo!",
   groups:["irr","mod","reg","sep","pro"],streak:"Tage in Folge",cmp:["Germania","Deutschland"],
-  stepn:{rec:["Parole di prima","Wörter von vorher","i-loop"],dlg:["Dialogo","Dialog","i-ear"],voc:["Parole","Wortschatz","i-cards"],rule:["Grammatica","Grammatik","i-bulb"],rev:["Ripasso","Wiederholung","i-loop"],snd:["Pronuncia","Aussprache","i-wave"],cult:["Cultura","Kultur","i-moka"],test:["Verifica","Test","i-check"]},
+  stepn:{rec:["Parole e frasi di prima","Wörter und Sätze von vorher","i-loop"],dlg:["Dialogo","Dialog","i-ear"],voc:["Parole","Wortschatz","i-cards"],rule:["Grammatica","Grammatik","i-bulb"],rev:["Ripasso","Wiederholung","i-loop"],snd:["Pronuncia","Aussprache","i-wave"],cult:["Cultura","Kultur","i-moka"],test:["Verifica","Test","i-check"]},
   cjNote:function(v,t){if(t==="pf")return " Ausiliare: "+(v.aux==="sein"?"sein":"haben")+"; participio: "+ppOf(v)+".";
     if(t==="pr"&&v.sep)return " Verbo separabile: il prefisso «"+v.sep+"» va in fondo alla frase (ich "+prForms(v)[0].p+" … ).";
     if(t==="pr"&&v.vc)return " Cambia la vocale con du ed er / sie / es: "+prForms(v)[1].p+", "+prForms(v)[2].p+".";return ""}};
@@ -5753,7 +5772,7 @@ function openStep(id,key,opt){opt=opt||{};var U=UNITS[uIdx(id)],steps=stepsOf(id
       else $$(".dialog[data-dlg]",s).forEach(function(d){var n=document.createElement("div");n.className="dialog";n.setAttribute("data-dlg",d.getAttribute("data-dlg"));box.appendChild(n);renderDialog(n)});
       var h=document.createElement("p");h.className="st-hint";h.textContent="Ascolta qualche volta: quanto capisci senza traduzione? Poi fai il quiz.";box.insertBefore(h,box.firstChild)},go:"Al quiz"});
     var dq=dlgQuiz(id,4);if(dq.length)pages.push(quizPage(dq,"Ascolta le frasi del dialogo e scegli il significato."))}
-  else if(st.k==="rec"){var rw=recWords(id),li=LESSONS.findIndex(function(L){return L.id===id});pages.push(quizPage(vocQuiz(rw,rw.length,W.filter(function(w){return w[3]<=li})),"Parole delle lezioni precedenti: te le ricordi ancora? Tornano quelle che stai per dimenticare.",null,SRSMK))}
+  else if(st.k==="rec"){var rw=recWords(id),li=LESSONS.findIndex(function(L){return L.id===id});pages.push(quizPage(vocQuiz(rw,rw.length,W.filter(function(w){return w[3]<=li})),"Parole delle lezioni precedenti: te le ricordi ancora? Tornano quelle che stai per dimenticare.",null,SRSMK));var rph=recPhrases(id);if(rph.length)pages.push(quizPage(rph,recT()[1]))}
   else if(st.k==="voc"){
     pages.push({draw:function(box){box.innerHTML='<p class="st-hint">Premi ▶ su ogni parola e ripetila ad alta voce. Impara i nomi con l\'articolo.</p>';var w=document.createElement("div");w.className="words";w.setAttribute("data-voc",id);box.appendChild(w);renderWords(w)},go:"Al quiz"});
     pages.push(quizPage(vocQuiz(lessonWords(id),6),"Ti ricordi queste parole?",null,SRSMK))}
@@ -5854,8 +5873,8 @@ var ZH=C.speak==="zh",UI=C.speak; /* UI: the learner's language (it, zh, es, hi,
 var LL={ja:"ja",zh:"zh-CN",it:"it"}[C.learn]||C.learn;
 var S={
 it:{locale:"it-IT",tabs:["Oggi","Corso","Esame","Cultura","Strumenti"],hi:["Buongiorno","Buon pomeriggio","Buonasera"],
-  steps:{rec:"Parole di prima",dlg:"Dialogo",voc:"Parole",rule:"Grammatica",rev:"Ripasso",snd:"Suoni e scrittura",cult:"Cultura",test:"Verifica",write:"Scrivere a mano",scene:"Scena animata"},
-  stepSub:{scene:"Facoltativa · il dialogo animato, poi lo reciti tu",write:"Facoltativa · scrivi a mano le parole nuove",rec:function(n){return n+" parole delle lezioni precedenti"},dlg:"Ascolta, leggi, recita",voc:function(n){return n+" parole nuove"},snd:"Ascolta e ripeti",cult:function(n){return n===1?"1 scheda":n+" schede"},test:function(n){return n+" domande · aggiorna la padronanza"}},
+  steps:{rec:"Parole e frasi di prima",dlg:"Dialogo",voc:"Parole",rule:"Grammatica",rev:"Ripasso",snd:"Suoni e scrittura",cult:"Cultura",test:"Verifica",write:"Scrivere a mano",scene:"Scena animata"},
+  stepSub:{scene:"Facoltativa · il dialogo animato, poi lo reciti tu",write:"Facoltativa · scrivi a mano le parole nuove",rec:function(n,m){return n+" parole"+(m?" e "+m+" frasi":"")+" delle lezioni precedenti"},dlg:"Ascolta, leggi, recita",voc:function(n){return n+" parole nuove"},snd:"Ascolta e ripeti",cult:function(n){return n===1?"1 scheda":n+" schede"},test:function(n){return n+" domande · aggiorna la padronanza"}},
   lesson:function(n){return "Lezione "+n},review:"Ripasso",min:"min",left:function(m){return "circa "+m+" min rimasti"},
   forToday:"Per oggi",forTodaySub:function(m){return "Il tuo tempo: "+m+" min"},resume:"Riprendi",go:"Vai",
   next:"Prossimo passo",reviewT:"Ripasso parole",reviewS:function(n,m){return n+(n===1?" parola":" parole")+" da ripassare oggi · circa "+m+" min"},reviewNone:"Niente da ripassare oggi: ogni parola torna quando stai per dimenticarla.",
@@ -5880,8 +5899,8 @@ it:{locale:"it-IT",tabs:["Oggi","Corso","Esame","Cultura","Strumenti"],hi:["Buon
   offT:"Senza connessione",offPages:"Le lezioni sono già salvate su questo dispositivo.",offBtn:function(mb){return "Scarica l'audio del corso ("+mb+" MB)"},offBusy:function(a,b){return "Scaricamento… "+a+" di "+b}
   ,offDone:"Fatto: lezioni e audio funzionano anche senza connessione.",offErr:"Download interrotto: riprova con una connessione stabile.",offVoice:"La voce è quella del tuo dispositivo: funziona anche senza connessione.",voiceT:"Voce cinese",voiceAuto:"Automatica",voiceTip:"Su iPhone la voce più naturale è una voce cinese «Premium» o «Ottimizzata»: si scarica gratis da Impostazioni › Accessibilità › Contenuto letto › Voci › Cinese (Cina continentale). Poi sceglila qui.",theme:"Tema",themes:["Auto","Chiaro","Scuro"],redoPlan:"Rifai il piano",changeCourse:"Cambia corso o lingua",reset:"Cancella tutto e ricomincia",resetQ:"Cancellare piano e progressi salvati in questo dispositivo?",close:"Chiudi",back:"Indietro"},
 es:{locale:"es-ES",tabs:["Hoy","Curso","Examen","Cultura","Herramientas"],hi:["Buenos días","Buenas tardes","Buenas noches"],
-  steps:{rec:"Palabras de antes",dlg:"Diálogo",voc:"Palabras",rule:"Gramática",rev:"Repaso",snd:"Pronunciación",cult:"Cultura",test:"Prueba",write:"Escribir a mano",scene:"Escena animada"},
-  stepSub:{scene:"Opcional · el diálogo animado, luego lo actúas tú",write:"Opcional · escribe a mano las palabras nuevas",rec:function(n){return n+" palabras de lecciones anteriores"},dlg:"Escucha, lee, actúa",voc:function(n){return n+" palabras nuevas"},snd:"Escucha y repite",cult:function(n){return n===1?"1 ficha":n+" fichas"},test:function(n){return n+" preguntas · actualiza tu dominio"}},
+  steps:{rec:"Palabras y frases de antes",dlg:"Diálogo",voc:"Palabras",rule:"Gramática",rev:"Repaso",snd:"Pronunciación",cult:"Cultura",test:"Prueba",write:"Escribir a mano",scene:"Escena animada"},
+  stepSub:{scene:"Opcional · el diálogo animado, luego lo actúas tú",write:"Opcional · escribe a mano las palabras nuevas",rec:function(n,m){return n+" palabras"+(m?" y "+m+" frases":"")+" de lecciones anteriores"},dlg:"Escucha, lee, actúa",voc:function(n){return n+" palabras nuevas"},snd:"Escucha y repite",cult:function(n){return n===1?"1 ficha":n+" fichas"},test:function(n){return n+" preguntas · actualiza tu dominio"}},
   lesson:function(n){return "Lección "+n},review:"Repaso",min:"min",left:function(m){return "quedan unos "+m+" min"},
   forToday:"Para hoy",forTodaySub:function(m){return "Tu tiempo: "+m+" min"},resume:"Continuar",go:"Ir",
   next:"Siguiente paso",reviewT:"Repaso de palabras",reviewS:function(n,m){return n+(n===1?" palabra":" palabras")+" para repasar hoy · unos "+m+" min"},reviewNone:"Nada que repasar hoy: cada palabra vuelve cuando estás a punto de olvidarla.",
@@ -5904,8 +5923,8 @@ es:{locale:"es-ES",tabs:["Hoy","Curso","Examen","Cultura","Herramientas"],hi:["B
   offT:"Sin conexión",offPages:"Las lecciones ya están guardadas en este dispositivo.",offBtn:function(mb){return "Descargar el audio del curso ("+mb+" MB)"},offBusy:function(a,b){return "Descargando… "+a+" de "+b}
   ,offDone:"Listo: lecciones y audio funcionan también sin conexión.",offErr:"Descarga interrumpida: vuelve a intentarlo con una conexión estable.",offVoice:"La voz es la de tu dispositivo: funciona también sin conexión.",voiceT:"Voz",voiceAuto:"Automática",voiceTip:"",theme:"Tema",themes:["Auto","Claro","Oscuro"],redoPlan:"Rehacer el plan",changeCourse:"Cambiar de curso o de idioma",reset:"Borrar todo y empezar de nuevo",resetQ:"¿Borrar el plan y el progreso guardados en este dispositivo?",close:"Cerrar",back:"Atrás"},
 hi:{locale:"hi-IN",tabs:["आज","कोर्स","परीक्षा","संस्कृति","साधन"],hi:["सुप्रभात","नमस्ते","शुभ संध्या"],
-  steps:{rec:"पिछले शब्द",dlg:"संवाद",voc:"शब्द",rule:"व्याकरण",rev:"दोहराव",snd:"उच्चारण",cult:"संस्कृति",test:"जाँच",write:"हाथ से लिखना",scene:"एनिमेटेड दृश्य"},
-  stepSub:{scene:"वैकल्पिक · एनिमेटेड संवाद, फिर आप अभिनय करें",write:"वैकल्पिक · नए शब्द हाथ से लिखें",rec:function(n){return "पिछले पाठों के "+n+" शब्द"},dlg:"सुनें, पढ़ें, बोलें",voc:function(n){return n+" नए शब्द"},snd:"सुनें और दोहराएँ",cult:function(n){return n===1?"1 कार्ड":n+" कार्ड"},test:function(n){return n+" सवाल · आपकी पकड़ अपडेट होती है"}},
+  steps:{rec:"पिछले शब्द और वाक्य",dlg:"संवाद",voc:"शब्द",rule:"व्याकरण",rev:"दोहराव",snd:"उच्चारण",cult:"संस्कृति",test:"जाँच",write:"हाथ से लिखना",scene:"एनिमेटेड दृश्य"},
+  stepSub:{scene:"वैकल्पिक · एनिमेटेड संवाद, फिर आप अभिनय करें",write:"वैकल्पिक · नए शब्द हाथ से लिखें",rec:function(n,m){return "पिछले पाठों के "+n+" शब्द"+(m?" और "+m+" वाक्य":"")},dlg:"सुनें, पढ़ें, बोलें",voc:function(n){return n+" नए शब्द"},snd:"सुनें और दोहराएँ",cult:function(n){return n===1?"1 कार्ड":n+" कार्ड"},test:function(n){return n+" सवाल · आपकी पकड़ अपडेट होती है"}},
   lesson:function(n){return "पाठ "+n},review:"दोहराव",min:"मिनट",left:function(m){return "लगभग "+m+" मिनट बाक़ी"},
   forToday:"आज के लिए",forTodaySub:function(m){return "आपका समय: "+m+" मिनट"},resume:"जारी रखें",go:"चलें",
   next:"अगला चरण",reviewT:"शब्दों का दोहराव",reviewS:function(n,m){return "आज दोहराने के लिए "+n+" शब्द · लगभग "+m+" मिनट"},reviewNone:"आज दोहराने को कुछ नहीं: हर शब्द तभी लौटता है जब आप उसे भूलने वाले होते हैं।",
@@ -5928,8 +5947,8 @@ hi:{locale:"hi-IN",tabs:["आज","कोर्स","परीक्षा","स
   offT:"बिना इंटरनेट",offPages:"पाठ पहले से इस डिवाइस पर सहेजे हुए हैं।",offBtn:function(mb){return "कोर्स का ऑडियो डाउनलोड करें ("+mb+" MB)"},offBusy:function(a,b){return "डाउनलोड हो रहा है… "+b+" में से "+a}
   ,offDone:"तैयार: पाठ और ऑडियो बिना इंटरनेट के भी चलते हैं, समुद्र में भी।",offErr:"डाउनलोड रुक गया: अच्छे कनेक्शन के साथ फिर से कोशिश करें।",offVoice:"आवाज़ आपके डिवाइस की है: यह बिना इंटरनेट के भी चलती है।",voiceT:"आवाज़",voiceAuto:"अपने-आप",voiceTip:"",theme:"थीम",themes:["अपने-आप","हल्की","गहरी"],redoPlan:"योजना फिर से बनाएँ",changeCourse:"कोर्स या भाषा बदलें",reset:"सब मिटाकर फिर से शुरू करें",resetQ:"इस डिवाइस पर सहेजी गई योजना और प्रगति मिटा दें?",close:"बंद करें",back:"पीछे"},
 tl:{locale:"fil-PH",tabs:["Ngayon","Kurso","Pagsusulit","Kultura","Kasangkapan"],hi:["Magandang umaga","Magandang hapon","Magandang gabi"],
-  steps:{rec:"Mga salita noon",dlg:"Usapan",voc:"Mga salita",rule:"Gramatika",rev:"Balik-aral",snd:"Bigkas",cult:"Kultura",test:"Pagsubok",write:"Isulat sa kamay",scene:"Animadong eksena"},
-  stepSub:{scene:"Opsiyonal · ang usapan bilang animasyon, saka ka gumanap",write:"Opsiyonal · isulat sa kamay ang mga bagong salita",rec:function(n){return n+" salita mula sa mga naunang aralin"},dlg:"Makinig, magbasa, gumanap",voc:function(n){return n+" bagong salita"},snd:"Makinig at ulitin",cult:function(n){return n===1?"1 kard":n+" kard"},test:function(n){return n+" tanong · ina-update ang husay mo"}},
+  steps:{rec:"Mga salita at pangungusap noon",dlg:"Usapan",voc:"Mga salita",rule:"Gramatika",rev:"Balik-aral",snd:"Bigkas",cult:"Kultura",test:"Pagsubok",write:"Isulat sa kamay",scene:"Animadong eksena"},
+  stepSub:{scene:"Opsiyonal · ang usapan bilang animasyon, saka ka gumanap",write:"Opsiyonal · isulat sa kamay ang mga bagong salita",rec:function(n,m){return n+" salita"+(m?" at "+m+" na pangungusap":"")+" mula sa mga naunang aralin"},dlg:"Makinig, magbasa, gumanap",voc:function(n){return n+" bagong salita"},snd:"Makinig at ulitin",cult:function(n){return n===1?"1 kard":n+" kard"},test:function(n){return n+" tanong · ina-update ang husay mo"}},
   lesson:function(n){return "Aralin "+n},review:"Balik-aral",min:"min",left:function(m){return "mga "+m+" min pa"},
   forToday:"Para ngayon",forTodaySub:function(m){return "Ang oras mo: "+m+" min"},resume:"Magpatuloy",go:"Tara",
   next:"Susunod na hakbang",reviewT:"Balik-aral ng mga salita",reviewS:function(n,m){return n+" salitang babalikan ngayon · mga "+m+" min"},reviewNone:"Walang babalikan ngayon: bumabalik ang bawat salita kapag malapit mo na itong makalimutan.",
@@ -5952,8 +5971,8 @@ tl:{locale:"fil-PH",tabs:["Ngayon","Kurso","Pagsusulit","Kultura","Kasangkapan"]
   offT:"Offline",offPages:"Naka-save na sa device na ito ang mga aralin.",offBtn:function(mb){return "I-download ang audio ng kurso ("+mb+" MB)"},offBusy:function(a,b){return "Nagda-download… "+a+" sa "+b}
   ,offDone:"Handa na: gumagana ang mga aralin at audio kahit offline, kahit nasa laot.",offErr:"Naputol ang download: subukan muli kapag maayos ang koneksyon.",offVoice:"Boses ng device mo ito: gumagana rin kahit offline.",voiceT:"Boses",voiceAuto:"Awtomatiko",voiceTip:"",theme:"Tema",themes:["Awtomatiko","Maliwanag","Madilim"],redoPlan:"Gawin muli ang plano",changeCourse:"Palitan ang kurso o wika",reset:"Burahin lahat at magsimula muli",resetQ:"Burahin ang plano at progresong naka-save sa device na ito?",close:"Isara",back:"Bumalik"},
 zh:{locale:"zh-CN",tabs:["今天","课程","考试","文化","工具"],hi:["早上好","下午好","晚上好"],
-  steps:{rec:"复习旧词",dlg:"对话",voc:"单词",rule:"语法",rev:"复习",snd:"发音",cult:"文化",test:"小测验",write:"手写单词",scene:"动画对话"},
-  stepSub:{scene:"可选 · 看对话动画，再自己演一个角色",write:"可选 · 用 Apple Pencil 手写本课的新单词",rec:function(n){return "前几课的 "+n+" 个单词"},dlg:"听、读、跟着说",voc:function(n){return n+" 个新单词"},snd:"听和跟读",cult:function(n){return n+" 张卡片"},test:function(n){return n+" 道题 · 更新掌握度"}},
+  steps:{rec:"复习旧词和句子",dlg:"对话",voc:"单词",rule:"语法",rev:"复习",snd:"发音",cult:"文化",test:"小测验",write:"手写单词",scene:"动画对话"},
+  stepSub:{scene:"可选 · 看对话动画，再自己演一个角色",write:"可选 · 用 Apple Pencil 手写本课的新单词",rec:function(n,m){return "前几课的 "+n+" 个单词"+(m?"和 "+m+" 个句子":"")},dlg:"听、读、跟着说",voc:function(n){return n+" 个新单词"},snd:"听和跟读",cult:function(n){return n+" 张卡片"},test:function(n){return n+" 道题 · 更新掌握度"}},
   lesson:function(n){return "第 "+n+" 课"},review:"复习",min:"分钟",left:function(m){return "还剩约 "+m+" 分钟"},
   forToday:"今天",forTodaySub:function(m){return "你的时间："+m+" 分钟"},resume:"继续",go:"开始",
   next:"下一步",reviewT:"复习单词",reviewS:function(n,m){return "今天要复习 "+n+" 个单词 · 约 "+m+" 分钟"},reviewNone:"今天没有要复习的单词：每个词都会在你快要忘记时回来。",
@@ -6004,7 +6023,7 @@ function kick(U){var lv=(WORLDS[U.w-1]||{}).level||"";return (U.kind==="lesson"?
 function stepMinutes(id,st){
   if(st.k==="dlg")return 6;
   if(st.k==="voc")return Math.max(4,Math.round(lessonWords(id).length*0.4));
-  if(st.k==="rec")return 3;
+  if(st.k==="rec")return 5;
   if(st.k==="rule"||st.k==="rev"){var t=0;st.n.forEach(function(n){t+=tlen(n)});return Math.max(4,Math.min(15,Math.round(t/260)+(st.k==="rule"&&st.i===st.of-1?3:0)))}
   if(st.k==="snd")return 5;
   if(st.k==="write")return 6;
@@ -6022,7 +6041,7 @@ function canDo(id){var s=sec(id),cd=s&&q("ul.cando",s);if(!cd)return [];
 function stepSub(id,st){var d=S.stepSub[st.k];
   if(st.k==="write"||st.k==="scene")return d||"";
   if(st.k==="voc")return d(lessonWords(id).length);
-  if(st.k==="rec")return d(recWords(id).length);
+  if(st.k==="rec")return d(recWords(id).length,typeof recPhrases==="function"?recPhrases(id).length:0);
   if(st.k==="cult")return d((CULT[id]||[]).length);
   if(st.k==="test")return d(exSplit(id).t.length);
   if(st.k==="rule"||st.k==="rev"){var hd=null;st.n.some(function(n){if(n.matches&&n.matches("h3")){hd=n;return true}var x=n.querySelector&&n.querySelector("h3");if(x){hd=x;return true}return false});
@@ -6826,7 +6845,7 @@ function exExtra(q,it,i,mark){
   /* ---- answer in the dialogue ---- */
   if(T==="rep"){
     exHead(q,i,'<span class="qtag ear-t">'+SPK+esc(S.rep)+'</span>',esc(S.repQ));
-    var bub=document.createElement("div");bub.className="xbub";bub.innerHTML=(it.who?'<small>'+esc(it.who)+'</small>':'')+exSay(it.ask);q.appendChild(bub);
+    var bub=document.createElement("div");bub.className="xbub";bub.innerHTML=(it.who?'<small>'+esc(it.who)+'</small>':'')+exSay(it.ask)+(it.tr?'<span class="xbub-tr">'+esc(it.tr)+'</span>':'');   /* the line in the learner's language, always shown */q.appendChild(bub);
     var pa2=document.createElement("div");pa2.className="acts xhide";var lb2=exBtn("btn lsp",SPK+" "+esc(S.again));lb2.onclick=function(){speak(it.ask)};pa2.appendChild(lb2);q.appendChild(pa2);
     var op=document.createElement("div");op.className="xopts";q.appendChild(op);var fb5=exFb(q);
     var ord3=shuffle(it.o.map(function(_,k){return k}));

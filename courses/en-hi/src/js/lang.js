@@ -5,7 +5,7 @@ var LANG={code:"en",name:"अंग्रेज़ी",Name:"अंग्रे�
   voiceNote:"Kokoro, आवाज़ें «Emma» और «George» (ब्रिटिश अंग्रेज़ी)",
   acc:[],nearMsg:"वर्तनी (spelling) पर ध्यान दें।",caseMatters:false,genders:false,dlg:"Dialogue",hello:"Hello!",
   groups:["irr","reg"],streak:"days in a row",cmp:["ब्रिटेन","United Kingdom"],
-  stepn:{rec:["पिछले शब्द","Words from before","i-loop"],dlg:["संवाद","Dialogue","i-ear"],voc:["शब्द","Vocabulary","i-cards"],rule:["व्याकरण","Grammar","i-bulb"],rev:["दोहराव","Review","i-loop"],snd:["उच्चारण","Pronunciation","i-wave"],cult:["संस्कृति","Culture","i-moka"],test:["जाँच","Check","i-check"]},
+  stepn:{rec:["पिछले शब्द और वाक्य","Words and phrases from before","i-loop"],dlg:["संवाद","Dialogue","i-ear"],voc:["शब्द","Vocabulary","i-cards"],rule:["व्याकरण","Grammar","i-bulb"],rev:["दोहराव","Review","i-loop"],snd:["उच्चारण","Pronunciation","i-wave"],cult:["संस्कृति","Culture","i-moka"],test:["जाँच","Check","i-check"]},
   cjNote:function(v,t){if(t==="ps"||t==="pp"){return " तीन रूप: "+v.i+" – "+psOf(v)+" – "+ppOf(v)+"।"}if(t==="pr")return " he / she / it के साथ -s लगता है: "+s3(v)+"।";if(t==="pg"&&v.stv)return " «"+v.i+"» स्थिति बताने वाली क्रिया है: आम तौर पर present continuous में नहीं आती। कहते हैं I "+(v.i==="be"?"am":v.i)+", न कि I am "+ingOf(v)+"।";return ""}};
 
 /* ---------- meanings of tapped words ----------

@@ -411,6 +411,7 @@ html.mp-exam body{padding-bottom:0}
 .xbigw{font-size:22px}
 .xbub{align-self:flex-start;max-width:92%;padding:10px 14px;border-radius:20px 20px 20px 6px;background:var(--sheet);box-shadow:0 0 0 2px var(--line2,var(--line))}
 .xbub small{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:2px}
+.xbub-tr{display:block;margin-top:4px;font-size:15px;line-height:1.35;color:var(--muted)}
 .xopts{display:grid;gap:8px}
 .xopt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-height:52px;padding:10px 14px;border-radius:16px;border:2px solid var(--line2,var(--line));background:var(--sheet);color:var(--ink);font:inherit;font-size:18px;text-align:left;cursor:pointer}
 .xopt:hover:not(:disabled){border-color:var(--ink)}

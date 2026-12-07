@@ -135,7 +135,7 @@ function openStep(id,key,opt){opt=opt||{};var U=UNITS[uIdx(id)],steps=stepsOf(id
       else $$(".dialog[data-dlg]",s).forEach(function(d){var n=document.createElement("div");n.className="dialog";n.setAttribute("data-dlg",d.getAttribute("data-dlg"));box.appendChild(n);renderDialog(n)});
       var h=document.createElement("p");h.className="st-hint";h.textContent="Ascolta qualche volta: quanto capisci senza traduzione? Poi fai il quiz.";box.insertBefore(h,box.firstChild)},go:"Al quiz"});
     var dq=dlgQuiz(id,4);if(dq.length)pages.push(quizPage(dq,"Ascolta le frasi del dialogo e scegli il significato."))}
-  else if(st.k==="rec"){var rw=recWords(id),li=LESSONS.findIndex(function(L){return L.id===id});pages.push(quizPage(vocQuiz(rw,rw.length,W.filter(function(w){return w[3]<=li})),"Parole delle lezioni precedenti: te le ricordi ancora? Tornano quelle che stai per dimenticare.",null,SRSMK))}
+  else if(st.k==="rec"){var rw=recWords(id),li=LESSONS.findIndex(function(L){return L.id===id});pages.push(quizPage(vocQuiz(rw,rw.length,W.filter(function(w){return w[3]<=li})),"Parole delle lezioni precedenti: te le ricordi ancora? Tornano quelle che stai per dimenticare.",null,SRSMK));var rph=recPhrases(id);if(rph.length)pages.push(quizPage(rph,recT()[1]))}
   else if(st.k==="voc"){
     pages.push({draw:function(box){box.innerHTML='<p class="st-hint">Premi ▶ su ogni parola e ripetila ad alta voce. Impara i nomi con l\'articolo.</p>';var w=document.createElement("div");w.className="words";w.setAttribute("data-voc",id);box.appendChild(w);renderWords(w)},go:"Al quiz"});
     pages.push(quizPage(vocQuiz(lessonWords(id),6),"Ti ricordi queste parole?",null,SRSMK))}

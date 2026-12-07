@@ -5,7 +5,7 @@ var LANG={code:"de",name:"tedesco",Name:"Tedesco",tts:"de-DE",ttsBest:/^de[-_]de
   voiceNote:"Piper, voci «Thorsten» ed «Eva»",
   acc:["ä","ö","ü","ß","Ä","Ö","Ü"],nearMsg:"Attenzione alle maiuscole e alle dieresi (ä, ö, ü).",caseMatters:true,genders:true,dlg:"Dialog",hello:"Hallo!",
   groups:["irr","mod","reg","sep","pro"],streak:"Tage in Folge",cmp:["Germania","Deutschland"],
-  stepn:{rec:["Parole di prima","Wörter von vorher","i-loop"],dlg:["Dialogo","Dialog","i-ear"],voc:["Parole","Wortschatz","i-cards"],rule:["Grammatica","Grammatik","i-bulb"],rev:["Ripasso","Wiederholung","i-loop"],snd:["Pronuncia","Aussprache","i-wave"],cult:["Cultura","Kultur","i-moka"],test:["Verifica","Test","i-check"]},
+  stepn:{rec:["Parole e frasi di prima","Wörter und Sätze von vorher","i-loop"],dlg:["Dialogo","Dialog","i-ear"],voc:["Parole","Wortschatz","i-cards"],rule:["Grammatica","Grammatik","i-bulb"],rev:["Ripasso","Wiederholung","i-loop"],snd:["Pronuncia","Aussprache","i-wave"],cult:["Cultura","Kultur","i-moka"],test:["Verifica","Test","i-check"]},
   cjNote:function(v,t){if(t==="pf")return " Ausiliare: "+(v.aux==="sein"?"sein":"haben")+"; participio: "+ppOf(v)+".";
     if(t==="pr"&&v.sep)return " Verbo separabile: il prefisso «"+v.sep+"» va in fondo alla frase (ich "+prForms(v)[0].p+" … ).";
     if(t==="pr"&&v.vc)return " Cambia la vocale con du ed er / sie / es: "+prForms(v)[1].p+", "+prForms(v)[2].p+".";return ""}};

@@ -74,6 +74,25 @@ var SRS=(function(){
 function SRSMK(i,ok,it){if(it&&it.w)SRS.grade(it.w[0],ok)}
 function SRSREV(i,ok,it){if(it&&it.w)SRS.grade(it.w[0],ok,1)}
 if(/[?&]audit=1/.test(location.search))window.MPSRS=SRS;
+/* ---------- recap of earlier lessons: sentences too, not only words ----------
+   The «words from before» step adds a page of sentences from 1, 2, 4 and 8 lessons back: dialogue lines to understand
+   by ear (choose the meaning) and the sentence exercises of those lessons (answer, reorder, complete, find the error). */
+var REC_T={zh:["听，选择意思：","前几课的句子：还听得懂、还会用吗？"],es:["Escucha y elige el significado:","Frases de lecciones anteriores: ¿todavía las entiendes y las usas?"],
+  hi:["सुनें और अर्थ चुनें:","पिछले पाठों के वाक्य: क्या आप अब भी समझते और बोलते हैं?"],fil:["Makinig at piliin ang kahulugan:","Mga pangungusap mula sa mga naunang aralin: naiintindihan at nagagamit mo pa ba?"],
+  it:["Ascolta e scegli il significato:","Frasi delle lezioni precedenti: le capisci e le sai ancora usare?"]};
+function recT(){var l=(document.documentElement.lang||"it").split("-")[0];return REC_T[l]||REC_T.it}
+function recPhrases(id,n){n=n||4;if(typeof LESSONS==="undefined"||typeof dlgLines!=="function")return [];
+  var li=-1;LESSONS.forEach(function(L,k){if(L.id===id)li=k});if(li<1)return [];
+  var near=[],pool=[],drills=[],seen={};
+  for(var k=1;k<=li;k++){var L=LESSONS[li-k],close=k===1||k===2||k===4||k===8;
+    dlgLines(L.id).forEach(function(l){if(!l[0]||!l[1]||seen[l[0]]||seen[l[1]])return;seen[l[0]]=seen[l[1]]=1;pool.push(l);
+      if(close&&String(l[0]).replace(/\[[^\]]*\]|\s/g,"").length>=8)near.push(l)});
+    if(close)(EX[L.id]||[]).forEach(function(x){if(/^(rep|ord|gap|err)$/.test(x.t||""))drills.push(x)})}
+  var out=[],nd=Math.min(drills.length,Math.floor(n/2)),nl=Math.min(near.length,n-nd);
+  pickN(near,nl).forEach(function(l){var o=pickN(pool.filter(function(x){return x[1]!==l[1]}).map(function(x){return x[1]}),2);
+    if(o.length===2)out.push({q:recT()[0],au:l[0],o:[l[1]].concat(o),e:""})});
+  return out.concat(pickN(drills,Math.min(drills.length,n-out.length)))}
+if(/[?&]audit=1/.test(location.search))window.MPREC=function(id,open){var r=recPhrases(id);if(open&&r.length)runStage({title:"recap",pages:[quizPage(r,recT()[1])]});return r.map(function(x){return x.t||("au:"+x.au+" = "+x.o[0])})};
 /* ---------- words in context: an example sentence for each word (src/wordex.js → EXW) ----------
    In word quizzes every second word that has an example becomes a fill-in-the-blank on its sentence: the word is
    recalled inside a sentence, not only as a translation. The word list shows the sentence under the word. */

@@ -20,7 +20,7 @@ function tick(){var t=dayKey(0);P.days[t]=(P.days[t]||0)+1;var ks=Object.keys(P.
 CULT=CULT||{};Object.keys(CULT).forEach(function(id){CULT[id].forEach(function(c){(c.w||[]).forEach(function(w){var k=w[0].toLowerCase();if(!DICT[k])DICT[k]=w[1]})})});
 
 /* ---------- contenuto delle tappe, preso dalle lezioni del libro ---------- */
-var STEPN={rec:["पिछले शब्द","Parole di prima","i-loop"],dlg:["संवाद","Dialogo","i-ear"],voc:["शब्द","Parole","i-cards"],rule:["व्याकरण","Grammatica","i-bulb"],rev:["दोहराव","Ripasso","i-loop"],snd:["उच्चारण","Pronuncia","i-wave"],cult:["संस्कृति","Cultura","i-moka"],test:["जाँच","Verifica","i-check"]};
+var STEPN={rec:["पिछले शब्द और वाक्य","Parole e frasi di prima","i-loop"],dlg:["संवाद","Dialogo","i-ear"],voc:["शब्द","Parole","i-cards"],rule:["व्याकरण","Grammatica","i-bulb"],rev:["दोहराव","Ripasso","i-loop"],snd:["उच्चारण","Pronuncia","i-wave"],cult:["संस्कृति","Cultura","i-moka"],test:["जाँच","Verifica","i-check"]};
 function sec(id){return document.getElementById(id)}
 function readingNodes(id){var s=sec(id),rd=$("#reading",s);if(!rd||$(".dialog",s))return [];
   return Array.prototype.filter.call(s.children,function(c){return c===rd||c.contains($("#rdplay",s))||(c.matches("ul.plain")&&c.nextElementSibling&&c.nextElementSibling.contains($("#rdplay",s)))})}
@@ -135,7 +135,7 @@ function openStep(id,key,opt){opt=opt||{};var U=UNITS[uIdx(id)],steps=stepsOf(id
       else $$(".dialog[data-dlg]",s).forEach(function(d){var n=document.createElement("div");n.className="dialog";n.setAttribute("data-dlg",d.getAttribute("data-dlg"));box.appendChild(n);renderDialog(n)});
       var h=document.createElement("p");h.className="st-hint";h.textContent="कई बार सुनें: बिना अनुवाद के आप कितना समझते हैं? फिर सवालों के जवाब दें।";box.insertBefore(h,box.firstChild)},go:"सवालों पर चलें"});
     var dq=dlgQuiz(id,4);if(dq.length)pages.push(quizPage(dq,"संवाद के वाक्य सुनें और अर्थ चुनें।"))}
-  else if(st.k==="rec"){var rw=recWords(id),li=LESSONS.findIndex(function(L){return L.id===id});pages.push(quizPage(vocQuiz(rw,rw.length,W.filter(function(w){return w[3]<=li})),"पिछले पाठों के शब्द: क्या आपको अब भी याद हैं? वही लौटते हैं जिन्हें आप भूलने वाले हैं।",null,SRSMK))}
+  else if(st.k==="rec"){var rw=recWords(id),li=LESSONS.findIndex(function(L){return L.id===id});pages.push(quizPage(vocQuiz(rw,rw.length,W.filter(function(w){return w[3]<=li})),"पिछले पाठों के शब्द: क्या आपको अब भी याद हैं? वही लौटते हैं जिन्हें आप भूलने वाले हैं।",null,SRSMK));var rph=recPhrases(id);if(rph.length)pages.push(quizPage(rph,recT()[1]))}
   else if(st.k==="voc"){
     pages.push({draw:function(box){box.innerHTML='<p class="st-hint">हर शब्द पर ▶ दबाएँ और उसे ज़ोर से दोहराएँ। संज्ञाएँ article के साथ सीखें।</p>';var w=document.createElement("div");w.className="words";w.setAttribute("data-voc",id);box.appendChild(w);renderWords(w)},go:"सवालों पर चलें"});
     pages.push(quizPage(vocQuiz(lessonWords(id),6),"क्या आपको ये शब्द याद हैं?",null,SRSMK))}

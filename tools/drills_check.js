@@ -29,7 +29,7 @@ Object.keys(ctx.EX).forEach(id=>ctx.EX[id].forEach((it,i)=>{n++;by[it.t]=(by[it.
     if(!(it.o&&it.o.length>=3))fail(id,i,'needs 3 options');if(new Set(it.o).size!==it.o.length)fail(id,i,'repeated option');all.push(it.s.replace('＿',it.o[0]))}
   else if(it.t==='err'){const T=String(it.s).split(/\s+/);if(!(it.bad>=0&&it.bad<T.length))fail(id,i,'bad index out of range');
     else if(PU.test(IT?T[it.bad]:surf(T[it.bad])))fail(id,i,'bad index is punctuation');if(!it.fix||it.fix===it.s)fail(id,i,'no fix');all.push(it.s,it.fix)}
-  else if(it.t==='rep'){if(!(it.o&&it.o.length>=3&&it.o.every(o=>o.length===2)))fail(id,i,'options must be [text, translation] ×3');all.push(it.ask,...(it.o||[]).map(o=>o[0]))}
+  else if(it.t==='rep'){if(!(it.o&&it.o.length>=3&&it.o.every(o=>o.length===2)))fail(id,i,'options must be [text, translation] ×3');if(!it.tr)fail(id,i,'needs tr: the line in the learner\'s language');all.push(it.ask,...(it.o||[]).map(o=>o[0]))}
   else if(it.t==='chr'){if(!(it.p&&it.p.length>=2))fail(id,i,'needs 2+ pieces');const ps=new Set((it.p||[]).map(p=>p[0]));(it.d||[]).forEach(d=>{if(ps.has(d[0]))fail(id,i,'distractor equals a piece: '+d[0])})}
   else if(it.t==='tone'){if(!/^[㐀-鿿]\[[^\]\-]+\]$/.test(it.s||''))fail(id,i,'tone wants one character with its pinyin')}
   else fail(id,i,'unknown type '+it.t);

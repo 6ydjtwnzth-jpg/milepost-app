@@ -113,7 +113,7 @@ function exExtra(q,it,i,mark){
   /* ---- answer in the dialogue ---- */
   if(T==="rep"){
     exHead(q,i,'<span class="qtag ear-t">'+SPK+esc(S.rep)+'</span>',esc(S.repQ));
-    var bub=document.createElement("div");bub.className="xbub";bub.innerHTML=(it.who?'<small>'+esc(it.who)+'</small>':'')+exSay(it.ask);q.appendChild(bub);
+    var bub=document.createElement("div");bub.className="xbub";bub.innerHTML=(it.who?'<small>'+esc(it.who)+'</small>':'')+exSay(it.ask)+(it.tr?'<span class="xbub-tr">'+esc(it.tr)+'</span>':'');   /* the line in the learner's language, always shown */q.appendChild(bub);
     var pa2=document.createElement("div");pa2.className="acts xhide";var lb2=exBtn("btn lsp",SPK+" "+esc(S.again));lb2.onclick=function(){speak(it.ask)};pa2.appendChild(lb2);q.appendChild(pa2);
     var op=document.createElement("div");op.className="xopts";q.appendChild(op);var fb5=exFb(q);
     var ord3=shuffle(it.o.map(function(_,k){return k}));

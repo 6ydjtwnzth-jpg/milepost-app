@@ -3002,6 +3002,25 @@ var SRS=(function(){
 function SRSMK(i,ok,it){if(it&&it.w)SRS.grade(it.w[0],ok)}
 function SRSREV(i,ok,it){if(it&&it.w)SRS.grade(it.w[0],ok,1)}
 if(/[?&]audit=1/.test(location.search))window.MPSRS=SRS;
+/* ---------- recap of earlier lessons: sentences too, not only words ----------
+   The «words from before» step adds a page of sentences from 1, 2, 4 and 8 lessons back: dialogue lines to understand
+   by ear (choose the meaning) and the sentence exercises of those lessons (answer, reorder, complete, find the error). */
+var REC_T={zh:["听，选择意思：","前几课的句子：还听得懂、还会用吗？"],es:["Escucha y elige el significado:","Frases de lecciones anteriores: ¿todavía las entiendes y las usas?"],
+  hi:["सुनें और अर्थ चुनें:","पिछले पाठों के वाक्य: क्या आप अब भी समझते और बोलते हैं?"],fil:["Makinig at piliin ang kahulugan:","Mga pangungusap mula sa mga naunang aralin: naiintindihan at nagagamit mo pa ba?"],
+  it:["Ascolta e scegli il significato:","Frasi delle lezioni precedenti: le capisci e le sai ancora usare?"]};
+function recT(){var l=(document.documentElement.lang||"it").split("-")[0];return REC_T[l]||REC_T.it}
+function recPhrases(id,n){n=n||4;if(typeof LESSONS==="undefined"||typeof dlgLines!=="function")return [];
+  var li=-1;LESSONS.forEach(function(L,k){if(L.id===id)li=k});if(li<1)return [];
+  var near=[],pool=[],drills=[],seen={};
+  for(var k=1;k<=li;k++){var L=LESSONS[li-k],close=k===1||k===2||k===4||k===8;
+    dlgLines(L.id).forEach(function(l){if(!l[0]||!l[1]||seen[l[0]]||seen[l[1]])return;seen[l[0]]=seen[l[1]]=1;pool.push(l);
+      if(close&&String(l[0]).replace(/\[[^\]]*\]|\s/g,"").length>=8)near.push(l)});
+    if(close)(EX[L.id]||[]).forEach(function(x){if(/^(rep|ord|gap|err)$/.test(x.t||""))drills.push(x)})}
+  var out=[],nd=Math.min(drills.length,Math.floor(n/2)),nl=Math.min(near.length,n-nd);
+  pickN(near,nl).forEach(function(l){var o=pickN(pool.filter(function(x){return x[1]!==l[1]}).map(function(x){return x[1]}),2);
+    if(o.length===2)out.push({q:recT()[0],au:l[0],o:[l[1]].concat(o),e:""})});
+  return out.concat(pickN(drills,Math.min(drills.length,n-out.length)))}
+if(/[?&]audit=1/.test(location.search))window.MPREC=function(id,open){var r=recPhrases(id);if(open&&r.length)runStage({title:"recap",pages:[quizPage(r,recT()[1])]});return r.map(function(x){return x.t||("au:"+x.au+" = "+x.o[0])})};
 /* ---------- words in context: an example sentence for each word (src/wordex.js → EXW) ----------
    In word quizzes every second word that has an example becomes a fill-in-the-blank on its sentence: the word is
    recalled inside a sentence, not only as a translation. The word list shows the sentence under the word. */
@@ -4258,8 +4277,8 @@ var READS=[
    «err» uses mistakes that Italian speakers really make. Checked by tools/drills_check.js. */
 function XX(id,a){EX[id]=(EX[id]||[]).concat(a)}
 XX("l1",[
- {t:"rep",ask:"Thank you!",who:"un'amica",o:[["You're welcome!","Prego!"],["Hello!","Ciao!"],["Sorry!","Scusa!"]],e:"A {thank you} si risponde {you're welcome}."},
- {t:"rep",ask:"Good morning!",who:"il commesso, alle 9",o:[["Good morning!","Buongiorno!"],["Good night!","Buonanotte!"],["Goodbye!","Arrivederci!"]],e:"Si risponde con lo stesso saluto."},
+ {t:"rep",ask:"Thank you!",tr:"Grazie!",who:"un'amica",o:[["You're welcome!","Prego!"],["Hello!","Ciao!"],["Sorry!","Scusa!"]],e:"A {thank you} si risponde {you're welcome}."},
+ {t:"rep",ask:"Good morning!",tr:"Buongiorno!",who:"il commesso, alle 9",o:[["Good morning!","Buongiorno!"],["Good night!","Buonanotte!"],["Goodbye!","Arrivederci!"]],e:"Si risponde con lo stesso saluto."},
  {t:"gap",s:"A coffee, ＿ !",o:["please","sorry","welcome"],it:"Un caffè, per favore!",e:"{please} = per favore."},
  {t:"ord",q:"«Grazie, arrivederci!»",w:["thank","you","goodbye"],x:["please"],a:["Thank you, goodbye!"]}
 ]);
@@ -4269,14 +4288,14 @@ XX("l2",[
  {t:"gap",s:"We ＿ students.",o:["are","is","am"],it:"Siamo studenti.",e:"{we are}, {you are}, {they are}."},
  {t:"err",s:"Is from Milan.",bad:0,fix:"She's from Milan.",it:"Vuoi dire «(Lei) è di Milano».",e:"In italiano il soggetto si può togliere; in inglese no: {She's from Milan}."},
  {t:"err",s:"I'm italian.",bad:1,fix:"I'm Italian.",it:"Vuoi dire «Sono italiano».",e:"Le nazionalità si scrivono con la maiuscola: {Italian}."},
- {t:"rep",ask:"Hi! I'm Emma. What's your name?",o:[["My name's Luca.","Mi chiamo Luca."],["I'm from London.","Sono di Londra."],["Nice to meet you too.","Piacere mio."]],e:"Ti chiede il nome: {My name's…}"}
+ {t:"rep",ask:"Hi! I'm Emma. What's your name?",tr:"Ciao! Sono Emma. Come ti chiami?",o:[["My name's Luca.","Mi chiamo Luca."],["I'm from London.","Sono di Londra."],["Nice to meet you too.","Piacere mio."]],e:"Ti chiede il nome: {My name's…}"}
 ]);
 XX("l3",[
  {t:"ord",q:"«Sei uno studente?»",w:["are","you","a","student"],x:["do"],a:["Are you a student?"]},
  {t:"ord",ear:1,q:"«Bene, grazie. E tu?»",w:["fine","thanks","and","you"],x:["me"],a:["Fine, thanks. And you?"]},
  {t:"gap",s:"Is she Irish? — Yes, she ＿ .",o:["is","she's","does"],it:"È irlandese? — Sì.",e:"Risposta breve affermativa senza contrazione: {Yes, she is}."},
  {t:"err",s:"I have twenty years.",bad:1,fix:"I'm twenty.",it:"Vuoi dire «Ho vent'anni».",e:"L'età si dice con {be}: {I'm twenty} (o {I'm twenty years old})."},
- {t:"rep",ask:"How are you?",who:"una collega, la mattina",o:[["Fine, thanks. And you?","Bene, grazie. E tu?"],["I'm twenty.","Ho vent'anni."],["Yes, I am.","Sì."]],e:"Risposta breve e domanda ricambiata."}
+ {t:"rep",ask:"How are you?",tr:"Come stai?",who:"una collega, la mattina",o:[["Fine, thanks. And you?","Bene, grazie. E tu?"],["I'm twenty.","Ho vent'anni."],["Yes, I am.","Sì."]],e:"Risposta breve e domanda ricambiata."}
 ]);
 XX("l4",[
  {t:"ord",q:"«Nella mia stanza c'è un letto.»",w:["there's","a","bed","in","my","room"],x:["it's"],a:["There's a bed in my room.","In my room there's a bed."]},
@@ -4284,7 +4303,7 @@ XX("l4",[
  {t:"gap",s:"There ＿ two chairs.",o:["are","is","have"],it:"Ci sono due sedie.",e:"«ci sono» = {there are}."},
  {t:"err",s:"Two news books.",bad:1,fix:"Two new books.",it:"Vuoi dire «Due libri nuovi».",e:"Gli aggettivi non prendono la -s: {new books}."},
  {t:"err",s:"The people is nice.",bad:2,fix:"The people are nice.",it:"Vuoi dire «Le persone sono simpatiche».",e:"{people} è plurale: {people are}."},
- {t:"rep",ask:"Is there a TV in your room?",o:[["No, there isn't.","No, non c'è."],["No, it isn't.","No, non è."],["No, I'm not.","No, non sono."]],e:"Si risponde con {there}: {Yes, there is} / {No, there isn't}."}
+ {t:"rep",ask:"Is there a TV in your room?",tr:"C'è una TV in camera tua?",o:[["No, there isn't.","No, non c'è."],["No, it isn't.","No, non è."],["No, I'm not.","No, non sono."]],e:"Si risponde con {there}: {Yes, there is} / {No, there isn't}."}
 ]);
 XX("l5",[
  {t:"ord",q:"«Ho due fratelli.»",w:["I've","got","two","brothers"],x:["have"],a:["I've got two brothers."]},
@@ -4292,14 +4311,14 @@ XX("l5",[
  {t:"gap",s:"Anna and ＿ brother.",o:["her","his","she"],it:"Anna e suo fratello.",e:"Il possessore è Anna: {her}."},
  {t:"err",s:"Paul and her wife.",bad:2,fix:"Paul and his wife.",it:"Vuoi dire «Paul e sua moglie».",e:"Il possessore è un uomo: {his}, anche se la moglie è una donna."},
  {t:"err",s:"The sister of Marco is a teacher.",bad:2,fix:"Marco's sister is a teacher.",it:"Vuoi dire «La sorella di Marco è un'insegnante».",e:"Per il possesso: {Marco's sister}."},
- {t:"rep",ask:"Have you got any children?",o:[["Yes, I have. Two daughters.","Sì. Due figlie."],["Yes, I've got.","Sì, ho."],["Yes, I am.","Sì, sono."]],e:"Risposta breve: {Yes, I have} / {No, I haven't}."}
+ {t:"rep",ask:"Have you got any children?",tr:"Hai figli?",o:[["Yes, I have. Two daughters.","Sì. Due figlie."],["Yes, I've got.","Sì, ho."],["Yes, I am.","Sì, sono."]],e:"Risposta breve: {Yes, I have} / {No, I haven't}."}
 ]);
 XX("l6",[
  {t:"ord",q:"«Sono le sei e mezza.»",w:["it's","half","past","six"],x:["are"],a:["It's half past six."]},
  {t:"ord",ear:1,q:"«Ci vediamo venerdì alle otto!»",w:["see","you","on","Friday","at","eight"],x:["in"],a:["See you on Friday at eight!"]},
  {t:"gap",s:"The museum is closed ＿ Mondays.",o:["on","in","at"],it:"Il museo è chiuso il lunedì.",e:"Con i giorni: {on}."},
  {t:"err",s:"It's seven and half.",bad:2,fix:"It's half past seven.",it:"Vuoi dire «Sono le sette e mezza».",e:"In inglese: {half past seven}."},
- {t:"rep",ask:"Excuse me, what time is it?",o:[["It's quarter to ten.","Sono le dieci meno un quarto."],["It's Monday.","È lunedì."],["They are ten.","Sono dieci."]],e:"Per l'ora: {It's…}"}
+ {t:"rep",ask:"Excuse me, what time is it?",tr:"Scusa, che ore sono?",o:[["It's quarter to ten.","Sono le dieci meno un quarto."],["It's Monday.","È lunedì."],["They are ten.","Sono dieci."]],e:"Per l'ora: {It's…}"}
 ]);
 XX("l7",[
  {t:"ord",q:"«Lavora in un ospedale.» (lei)",w:["she","works","in","a","hospital"],x:["work"],a:["She works in a hospital."]},
@@ -4307,14 +4326,14 @@ XX("l7",[
  {t:"gap",s:"He ＿ English at a school.",o:["teaches","teach","teachs"],it:"Insegna inglese in una scuola.",e:"Con {he}: {teaches}."},
  {t:"err",s:"She doesn't speaks French.",bad:2,fix:"She doesn't speak French.",it:"Vuoi dire «Non parla francese».",e:"Dopo {doesn't} il verbo è senza -s."},
  {t:"err",s:"I'm nurse.",bad:1,fix:"I'm a nurse.",it:"Vuoi dire «Sono infermiere».",e:"Con le professioni ci vuole {a} / {an}."},
- {t:"rep",ask:"What do you do?",o:[["I'm an engineer.","Sono ingegnere."],["I'm watching TV.","Sto guardando la TV."],["I do my homework.","Faccio i compiti."]],e:"{What do you do?} chiede il lavoro."}
+ {t:"rep",ask:"What do you do?",tr:"Che lavoro fai?",o:[["I'm an engineer.","Sono ingegnere."],["I'm watching TV.","Sto guardando la TV."],["I do my homework.","Faccio i compiti."]],e:"{What do you do?} chiede il lavoro."}
 ]);
 XX("l8",[
  {t:"ord",q:"«Posso avere un cappuccino, per favore?»",w:["can","I","have","a","cappuccino","please"],x:["want"],a:["Can I have a cappuccino, please?"]},
  {t:"ord",ear:1,q:"«Posso pagare con la carta?»",w:["can","I","pay","by","card"],x:["with"],a:["Can I pay by card?"]},
  {t:"gap",s:"How much ＿ it?",o:["is","costs","are"],it:"Quanto costa?",e:"{How much is it?} / {How much are they?}"},
  {t:"err",s:"I want a coffee.",bad:1,fix:"Can I have a coffee, please?",it:"Al bar, al cameriere.",e:"{I want} suona brusco: {Can I have…, please?}"},
- {t:"rep",ask:"Anything else?",who:"la barista",o:[["No, that's all, thanks.","No, è tutto, grazie."],["Yes, I'm fine.","Sì, sto bene."],["You're welcome.","Prego."]],e:"{That's all} = è tutto."}
+ {t:"rep",ask:"Anything else?",tr:"Altro?",who:"la barista",o:[["No, that's all, thanks.","No, è tutto, grazie."],["Yes, I'm fine.","Sì, sto bene."],["You're welcome.","Prego."]],e:"{That's all} = è tutto."}
 ]);
 XX("r1",[
  {t:"err",s:"My brother have got a car.",bad:2,fix:"My brother has got a car.",it:"Vuoi dire «Mio fratello ha una macchina».",e:"Con {he}: {has got}."},
@@ -4326,7 +4345,7 @@ XX("l9",[
  {t:"gap",s:"＿ your brother work in a bank?",o:["Does","Do","Is"],it:"Tuo fratello lavora in una banca?",e:"Con {he}: {Does…?}"},
  {t:"err",s:"Where you live?",bad:1,fix:"Where do you live?",it:"Vuoi dire «Dove abiti?».",e:"Ci vuole l'aiutante: {Where do you live?}"},
  {t:"err",s:"Does she likes music?",bad:2,fix:"Does she like music?",it:"Vuoi dire «Le piace la musica?».",e:"Dopo {does} il verbo è senza -s."},
- {t:"rep",ask:"Do you like tea?",o:[["Yes, I do.","Sì."],["Yes, I like.","Sì, mi piace."],["Yes, I am.","Sì, sono."]],e:"Si ripete l'aiutante: {Yes, I do}."}
+ {t:"rep",ask:"Do you like tea?",tr:"Ti piace il tè?",o:[["Yes, I do.","Sì."],["Yes, I like.","Sì, mi piace."],["Yes, I am.","Sì, sono."]],e:"Si ripete l'aiutante: {Yes, I do}."}
 ]);
 XX("l10",[
  {t:"ord",q:"«Di solito mi alzo alle sette.»",w:["I","usually","get","up","at","seven"],x:["in"],a:["I usually get up at seven."]},
@@ -4334,7 +4353,7 @@ XX("l10",[
  {t:"gap",s:"We have dinner ＿ eight o'clock.",o:["at","in","on"],it:"Ceniamo alle otto.",e:"Con le ore: {at}."},
  {t:"err",s:"I go always to work by bus.",bad:2,fix:"I always go to work by bus.",it:"Vuoi dire «Vado sempre al lavoro in autobus».",e:"L'avverbio va prima del verbo: {I always go}."},
  {t:"err",s:"I make breakfast at seven.",bad:1,fix:"I have breakfast at seven.",it:"Vuoi dire «Faccio colazione alle sette».",e:"«Fare colazione» = {have breakfast}."},
- {t:"rep",ask:"How often do you go to the gym?",o:[["Twice a week.","Due volte alla settimana."],["At seven o'clock.","Alle sette."],["By bus.","In autobus."]],e:"{How often?} chiede la frequenza."}
+ {t:"rep",ask:"How often do you go to the gym?",tr:"Quanto spesso vai in palestra?",o:[["Twice a week.","Due volte alla settimana."],["At seven o'clock.","Alle sette."],["By bus.","In autobus."]],e:"{How often?} chiede la frequenza."}
 ]);
 XX("l11",[
  {t:"ord",q:"«Mi piace leggere.»",w:["I","like","reading"],x:["read"],a:["I like reading."]},
@@ -4342,7 +4361,7 @@ XX("l11",[
  {t:"gap",s:"They go ＿ in the park.",o:["running","run","to run"],it:"Vanno a correre nel parco.",e:"{go} + attività in {-ing}."},
  {t:"err",s:"She cans swim.",bad:1,fix:"She can swim.",it:"Vuoi dire «Sa nuotare».",e:"{can} non prende la -s."},
  {t:"err",s:"I like swim in the sea.",bad:2,fix:"I like swimming in the sea.",it:"Vuoi dire «Mi piace nuotare nel mare».",e:"Dopo {like} la forma in {-ing}."},
- {t:"rep",ask:"Can you play tennis?",o:[["Yes, I can, but not very well.","Sì, ma non molto bene."],["Yes, I do.","Sì."],["Yes, I like.","Sì, mi piace."]],e:"Con {can}: {Yes, I can} / {No, I can't}."}
+ {t:"rep",ask:"Can you play tennis?",tr:"Sai giocare a tennis?",o:[["Yes, I can, but not very well.","Sì, ma non molto bene."],["Yes, I do.","Sì."],["Yes, I like.","Sì, mi piace."]],e:"Con {can}: {Yes, I can} / {No, I can't}."}
 ]);
 XX("l12",[
  {t:"ord",q:"«Che cosa stai facendo?»",w:["what","are","you","doing"],x:["do"],a:["What are you doing?"]},
@@ -4350,14 +4369,14 @@ XX("l12",[
  {t:"gap",s:"Look! It's ＿ .",o:["raining","rains","rain"],it:"Guarda! Piove.",e:"Adesso: {It's raining}."},
  {t:"err",s:"What do you do now?",bad:1,fix:"What are you doing now?",it:"Vuoi dire «Che cosa stai facendo adesso?».",e:"Per adesso: {present continuous}."},
  {t:"err",s:"I'm knowing the answer.",bad:1,fix:"I know the answer.",it:"Vuoi dire «So la risposta».",e:"{know} è un verbo di stato: niente {-ing}."},
- {t:"rep",ask:"What's the weather like?",o:[["It's sunny and warm.","C'è il sole e fa caldo."],["It's a coat.","È un cappotto."],["I like it.","Mi piace."]],e:"Il tempo con {it}: {It's sunny}."}
+ {t:"rep",ask:"What's the weather like?",tr:"Che tempo fa?",o:[["It's sunny and warm.","C'è il sole e fa caldo."],["It's a coat.","È un cappotto."],["I like it.","Mi piace."]],e:"Il tempo con {it}: {It's sunny}."}
 ]);
 XX("l13",[
  {t:"ord",q:"«Mi scusi, come arrivo alla stazione?»",w:["excuse","me","how","do","I","get","to","the","station"],x:["arrive"],a:["Excuse me, how do I get to the station?"]},
  {t:"ord",ear:1,q:"«Giri a sinistra al ponte.»",w:["turn","left","at","the","bridge"],x:["on"],a:["Turn left at the bridge."]},
  {t:"gap",s:"The bank is ＿ the café and the church.",o:["between","opposite","next"],it:"La banca è tra il bar e la chiesa.",e:"«tra» = {between}."},
  {t:"err",s:"The hotel is in front of the station, on the other side of the road.",bad:3,fix:"The hotel is opposite the station, on the other side of the road.",it:"Vuoi dire «L'albergo è di fronte alla stazione, dall'altra parte della strada».",e:"Dall'altra parte: {opposite}."},
- {t:"rep",ask:"Excuse me, is there a chemist's near here?",o:[["Yes, there's one next to the bank.","Sì, ce n'è una accanto alla banca."],["Yes, it's a chemist's.","Sì, è una farmacia."],["No, I'm not.","No, non sono."]],e:"{there's one} = ce n'è uno / una."}
+ {t:"rep",ask:"Excuse me, is there a chemist's near here?",tr:"Scusi, c'è una farmacia qui vicino?",o:[["Yes, there's one next to the bank.","Sì, ce n'è una accanto alla banca."],["Yes, it's a chemist's.","Sì, è una farmacia."],["No, I'm not.","No, non sono."]],e:"{there's one} = ce n'è uno / una."}
 ]);
 XX("l14",[
  {t:"ord",q:"«Ci servono dei pomodori.»",w:["we","need","some","tomatoes"],x:["any"],a:["We need some tomatoes."]},
@@ -4365,7 +4384,7 @@ XX("l14",[
  {t:"gap",s:"How ＿ apples do you want?",o:["many","much","more"],it:"Quante mele vuoi?",e:"Numerabili: {how many}."},
  {t:"err",s:"Can I have some informations?",bad:4,fix:"Can I have some information?",it:"Vuoi dire «Posso avere delle informazioni?».",e:"{information} non ha plurale."},
  {t:"err",s:"I don't want some dessert.",bad:3,fix:"I don't want any dessert.",it:"Vuoi dire «Non voglio il dolce».",e:"Nelle negazioni: {any}."},
- {t:"rep",ask:"Are you ready to order?",who:"il cameriere",o:[["Yes, I'll have the fish, please.","Sì, prendo il pesce, per favore."],["Yes, I'm ready to go.","Sì, sono pronto ad andare."],["No, I don't eat.","No, non mangio."]],e:"Per ordinare: {I'll have…}"}
+ {t:"rep",ask:"Are you ready to order?",tr:"Siete pronti per ordinare?",who:"il cameriere",o:[["Yes, I'll have the fish, please.","Sì, prendo il pesce, per favore."],["Yes, I'm ready to go.","Sì, sono pronto ad andare."],["No, I don't eat.","No, non mangio."]],e:"Per ordinare: {I'll have…}"}
 ]);
 XX("r2",[
  {t:"err",s:"I usually walk, but today I take the bus.",bad:6,fix:"I usually walk, but today I'm taking the bus.",it:"Vuoi dire «Di solito vado a piedi, ma oggi prendo l'autobus».",e:"Oggi, adesso: {present continuous}."},
@@ -4377,7 +4396,7 @@ XX("l15",[
  {t:"gap",s:"They ＿ tired.",o:["were","was","are been"],it:"Erano stanchi.",e:"{they were}."},
  {t:"err",s:"I visited London the last week.",bad:3,fix:"I visited London last week.",it:"Vuoi dire «Sono stato a Londra la settimana scorsa».",e:"{last week} senza articolo."},
  {t:"err",s:"We moved to Leeds ago two years.",bad:4,fix:"We moved to Leeds two years ago.",it:"Vuoi dire «Ci siamo trasferiti a Leeds due anni fa».",e:"{ago} va dopo il periodo."},
- {t:"rep",ask:"Where were you on Saturday?",o:[["I was at my sister's.","Ero da mia sorella."],["I'm at home.","Sono a casa."],["I go to the cinema.","Vado al cinema."]],e:"Al passato: {I was…}"}
+ {t:"rep",ask:"Where were you on Saturday?",tr:"Dov'eri sabato?",o:[["I was at my sister's.","Ero da mia sorella."],["I'm at home.","Sono a casa."],["I go to the cinema.","Vado al cinema."]],e:"Al passato: {I was…}"}
 ]);
 XX("l16",[
  {t:"ord",q:"«Hai fatto una bella vacanza?»",w:["did","you","have","a","good","holiday"],x:["had"],a:["Did you have a good holiday?"]},
@@ -4385,7 +4404,7 @@ XX("l16",[
  {t:"gap",s:"We ＿ to Ireland in August.",o:["went","goed","gone"],it:"Ad agosto siamo andati in Irlanda.",e:"{go} → {went}."},
  {t:"err",s:"Did you saw the castle?",bad:2,fix:"Did you see the castle?",it:"Vuoi dire «Hai visto il castello?».",e:"Dopo {did} la forma base: {see}."},
  {t:"err",s:"My birthday is on the three of May.",bad:5,fix:"My birthday is on the third of May.",it:"Vuoi dire «Il mio compleanno è il 3 maggio».",e:"Le date vogliono l'ordinale: {third}."},
- {t:"rep",ask:"What did you see in Dublin?",o:[["We saw the castle and a lot of pubs.","Abbiamo visto il castello e tanti pub."],["We see the castle.","Vediamo il castello."],["Yes, we did.","Sì."]],e:"Si risponde al passato: {We saw…}"}
+ {t:"rep",ask:"What did you see in Dublin?",tr:"Che cosa avete visto a Dublino?",o:[["We saw the castle and a lot of pubs.","Abbiamo visto il castello e tanti pub."],["We see the castle.","Vediamo il castello."],["Yes, we did.","Sì."]],e:"Si risponde al passato: {We saw…}"}
 ]);
 XX("l17",[
  {t:"ord",q:"«Sono nato a Napoli.»",w:["I","was","born","in","Naples"],x:["am"],a:["I was born in Naples."]},
@@ -4393,14 +4412,14 @@ XX("l17",[
  {t:"gap",s:"I ＿ read when I was four.",o:["could","can","used"],it:"Sapevo leggere a quattro anni.",e:"Passato di {can}: {could}."},
  {t:"err",s:"I'm born in 1990.",bad:0,fix:"I was born in 1990.",it:"Vuoi dire «Sono nato nel 1990».",e:"«nascere» è al passato: {I was born}."},
  {t:"err",s:"I use to get up at seven every day.",bad:1,fix:"I usually get up at seven every day.",it:"Parli di un'abitudine di oggi.",e:"{used to} è solo passato; per oggi {usually}."},
- {t:"rep",ask:"Did you use to play football?",o:[["Yes, I did. Every Sunday.","Sì. Ogni domenica."],["Yes, I use.","Sì, uso."],["Yes, I play now.","Sì, gioco adesso."]],e:"Risposta breve: {Yes, I did} / {No, I didn't}."}
+ {t:"rep",ask:"Did you use to play football?",tr:"Giocavi a calcio?",o:[["Yes, I did. Every Sunday.","Sì. Ogni domenica."],["Yes, I use.","Sì, uso."],["Yes, I play now.","Sì, gioco adesso."]],e:"Risposta breve: {Yes, I did} / {No, I didn't}."}
 ]);
 XX("l18",[
  {t:"ord",q:"«Pioveva.»",w:["it","was","raining"],x:["rained"],a:["It was raining."]},
  {t:"ord",ear:1,q:"«Stava leggendo quando sono arrivato.»",w:["she","was","reading","when","I","arrived"],x:["arriving"],a:["She was reading when I arrived."]},
  {t:"gap",s:"While we ＿ dinner, the phone rang.",o:["were having","had","have"],it:"Mentre cenavamo, ha squillato il telefono.",e:"L'azione lunga: {past continuous}."},
  {t:"err",s:"When I walked in the park, I was seeing an old friend.",bad:8,fix:"When I was walking in the park, I saw an old friend.",it:"Vuoi dire «Mentre camminavo nel parco, ho visto un vecchio amico».",e:"Sfondo al {past continuous}, fatto al {past simple}."},
- {t:"rep",ask:"What happened to your arm?",o:[["I fell off my bike.","Sono caduto dalla bici."],["I'm falling.","Sto cadendo."],["It happens.","Succede."]],e:"Un fatto finito: {past simple}."}
+ {t:"rep",ask:"What happened to your arm?",tr:"Che cosa è successo al tuo braccio?",o:[["I fell off my bike.","Sono caduto dalla bici."],["I'm falling.","Sto cadendo."],["It happens.","Succede."]],e:"Un fatto finito: {past simple}."}
 ]);
 XX("l19",[
  {t:"ord",q:"«Londra è più grande di Edimburgo.»",w:["London","is","bigger","than","Edinburgh"],x:["more"],a:["London is bigger than Edinburgh."]},
@@ -4408,7 +4427,7 @@ XX("l19",[
  {t:"gap",s:"My English is ＿ than last year.",o:["better","gooder","more good"],it:"Il mio inglese è migliore dell'anno scorso.",e:"{good} → {better}."},
  {t:"err",s:"Rome is more hot than London.",bad:2,fix:"Rome is hotter than London.",it:"Vuoi dire «Roma è più calda di Londra».",e:"Aggettivo corto: {hotter}, non {more hot}."},
  {t:"err",s:"The train is cheaper that the plane.",bad:4,fix:"The train is cheaper than the plane.",it:"Vuoi dire «Il treno costa meno dell'aereo».",e:"«di» nei confronti = {than}."},
- {t:"rep",ask:"Is your flat as big as mine?",o:[["No, it isn't as big as yours.","No, non è grande come il tuo."],["Yes, it's the bigger.","Sì, è il più grande."],["No, it's more small.","No, è più piccolo."]],e:"{not as… as} = meno… di."}
+ {t:"rep",ask:"Is your flat as big as mine?",tr:"Il tuo appartamento è grande come il mio?",o:[["No, it isn't as big as yours.","No, non è grande come il tuo."],["Yes, it's the bigger.","Sì, è il più grande."],["No, it's more small.","No, è più piccolo."]],e:"{not as… as} = meno… di."}
 ]);
 XX("l20",[
  {t:"ord",q:"«Sei mai stato in Scozia?»",w:["have","you","ever","been","to","Scotland"],x:["in"],a:["Have you ever been to Scotland?"]},
@@ -4416,7 +4435,7 @@ XX("l20",[
  {t:"gap",s:"She's worked here ＿ 2021.",o:["since","for","from"],it:"Lavora qui dal 2021.",e:"Punto di partenza: {since}."},
  {t:"err",s:"I have been in London last year.",bad:1,fix:"I went to London last year.",it:"Vuoi dire «Sono stato a Londra l'anno scorso».",e:"Con {last year} si usa il {past simple}."},
  {t:"err",s:"I live here since three years.",bad:1,fix:"I've lived here for three years.",it:"Vuoi dire «Abito qui da tre anni».",e:"Fino ad adesso: {present perfect} + {for}."},
- {t:"rep",ask:"Have you finished yet?",o:[["Not yet.","Non ancora."],["No, I didn't.","No, non l'ho fatto."],["Yes, yesterday.","Sì, ieri."]],e:"{yet} nelle domande; risposta {Not yet} o {Yes, I have}."}
+ {t:"rep",ask:"Have you finished yet?",tr:"Hai già finito?",o:[["Not yet.","Non ancora."],["No, I didn't.","No, non l'ho fatto."],["Yes, yesterday.","Sì, ieri."]],e:"{yet} nelle domande; risposta {Not yet} o {Yes, I have}."}
 ]);
 XX("l21",[
  {t:"ord",q:"«Che cosa farai quest'estate?»",w:["what","are","you","going","to","do","this","summer"],x:["will"],a:["What are you going to do this summer?"]},
@@ -4424,7 +4443,7 @@ XX("l21",[
  {t:"gap",s:"The bags are heavy. — I ＿ help you!",o:["'ll","'m going","help"],it:"Le borse sono pesanti. — Ti aiuto io!",e:"Offerta sul momento: {I'll}."},
  {t:"err",s:"If it will rain, we'll stay at home.",bad:2,fix:"If it rains, we'll stay at home.",it:"Vuoi dire «Se piove, restiamo a casa».",e:"Dopo {if} il presente."},
  {t:"err",s:"Tomorrow I go to the dentist at ten.",bad:2,fix:"Tomorrow I'm going to the dentist at ten.",it:"Hai già l'appuntamento.",e:"Appuntamento fissato: {present continuous}."},
- {t:"rep",ask:"What are you doing tomorrow evening?",o:[["I'm meeting Tom at the cinema.","Vedo Tom al cinema."],["I meet Tom yesterday.","Ho visto Tom ieri."],["I'm liking films.","Mi piacciono i film."]],e:"Programma fissato: {I'm meeting…}"}
+ {t:"rep",ask:"What are you doing tomorrow evening?",tr:"Che cosa fai domani sera?",o:[["I'm meeting Tom at the cinema.","Vedo Tom al cinema."],["I meet Tom yesterday.","Ho visto Tom ieri."],["I'm liking films.","Mi piacciono i film."]],e:"Programma fissato: {I'm meeting…}"}
 ]);
 XX("l22",[
  {t:"ord",q:"«Dovresti stare a letto.»",w:["you","should","stay","in","bed"],x:["to"],a:["You should stay in bed."]},
@@ -4432,14 +4451,14 @@ XX("l22",[
  {t:"gap",s:"You ＿ smoke here. It's forbidden.",o:["mustn't","don't have to","shouldn't to"],it:"Qui è vietato fumare.",e:"Divieto: {mustn't}."},
  {t:"err",s:"You don't have to smoke in the hospital.",bad:1,fix:"You mustn't smoke in the hospital.",it:"Vuoi dire «In ospedale è vietato fumare».",e:"Divieto: {mustn't}. {don't have to} = non è necessario."},
  {t:"err",s:"Yesterday I must go to the doctor.",bad:2,fix:"Yesterday I had to go to the doctor.",it:"Vuoi dire «Ieri sono dovuto andare dal medico».",e:"Al passato: {had to}."},
- {t:"rep",ask:"What's the matter?",who:"il medico",o:[["I've got a headache.","Ho mal di testa."],["It's a cold day.","È una giornata fredda."],["I'm a nurse.","Sono infermiere."]],e:"Si risponde con il disturbo: {I've got…}"}
+ {t:"rep",ask:"What's the matter?",tr:"Che cosa c'è che non va?",who:"il medico",o:[["I've got a headache.","Ho mal di testa."],["It's a cold day.","È una giornata fredda."],["I'm a nurse.","Sono infermiere."]],e:"Si risponde con il disturbo: {I've got…}"}
 ]);
 XX("l23",[
  {t:"ord",q:"«È l'amica che mi ha aiutato.»",w:["she's","the","friend","who","helped","me"],x:["which"],a:["She's the friend who helped me."]},
  {t:"ord",ear:1,q:"«Mi manca la mia famiglia.»",w:["I","miss","my","family"],x:["me"],a:["I miss my family."]},
  {t:"gap",s:"This is the town ＿ I was born.",o:["where","which","who"],it:"Questa è la città dove sono nato.",e:"Per i luoghi: {where}."},
  {t:"err",s:"A company who makes video games.",bad:2,fix:"A company that makes video games.",it:"Vuoi dire «Un'azienda che fa videogiochi».",e:"Per le cose: {that} o {which}, non {who}."},
- {t:"rep",ask:"Do you miss Italy?",o:[["Yes, I miss my family a lot.","Sì, mi manca molto la mia famiglia."],["Yes, Italy misses me.","Sì, l'Italia mi manca."],["No, I'm not missing.","No, non manco."]],e:"Chi sente la mancanza è il soggetto: {I miss…}"}
+ {t:"rep",ask:"Do you miss Italy?",tr:"Ti manca l'Italia?",o:[["Yes, I miss my family a lot.","Sì, mi manca molto la mia famiglia."],["Yes, Italy misses me.","Sì, l'Italia mi manca."],["No, I'm not missing.","No, non manco."]],e:"Chi sente la mancanza è il soggetto: {I miss…}"}
 ]);
 XX("r3",[
  {t:"err",s:"I've seen that film yesterday.",bad:1,fix:"I saw that film yesterday.",it:"Vuoi dire «Ho visto quel film ieri».",e:"Con {yesterday}: {past simple}."},
@@ -4723,7 +4742,7 @@ var LANG={code:"en",name:"inglese",Name:"Inglese",tts:"en-GB",ttsBest:/^en[-_]gb
   voiceNote:"Kokoro, voci «Emma» e «George» (inglese britannico)",
   acc:[],nearMsg:"Attenzione all'ortografia.",caseMatters:false,genders:false,dlg:"Dialogue",hello:"Hello!",
   groups:["irr","reg"],streak:"days in a row",cmp:["Regno Unito","United Kingdom"],
-  stepn:{rec:["Parole di prima","Words from before","i-loop"],dlg:["Dialogo","Dialogue","i-ear"],voc:["Parole","Vocabulary","i-cards"],rule:["Grammatica","Grammar","i-bulb"],rev:["Ripasso","Review","i-loop"],snd:["Pronuncia","Pronunciation","i-wave"],cult:["Cultura","Culture","i-moka"],test:["Verifica","Check","i-check"]},
+  stepn:{rec:["Parole e frasi di prima","Words and phrases from before","i-loop"],dlg:["Dialogo","Dialogue","i-ear"],voc:["Parole","Vocabulary","i-cards"],rule:["Grammatica","Grammar","i-bulb"],rev:["Ripasso","Review","i-loop"],snd:["Pronuncia","Pronunciation","i-wave"],cult:["Cultura","Culture","i-moka"],test:["Verifica","Check","i-check"]},
   cjNote:function(v,t){if(t==="ps"||t==="pp"){return " Paradigma: "+v.i+" – "+psOf(v)+" – "+ppOf(v)+"."}if(t==="pr")return " Alla 3ª persona singolare si aggiunge -s: "+s3(v)+".";if(t==="pg"&&v.stv)return " «"+v.i+"» è un verbo di stato: di solito non si usa al present continuous. Si dice I "+(v.i==="be"?"am":v.i)+", non I am "+ingOf(v)+".";return ""}};
 
 /* ---------- meanings of tapped words ----------
@@ -5370,7 +5389,7 @@ function openStep(id,key,opt){opt=opt||{};var U=UNITS[uIdx(id)],steps=stepsOf(id
       else $$(".dialog[data-dlg]",s).forEach(function(d){var n=document.createElement("div");n.className="dialog";n.setAttribute("data-dlg",d.getAttribute("data-dlg"));box.appendChild(n);renderDialog(n)});
       var h=document.createElement("p");h.className="st-hint";h.textContent="Ascolta qualche volta: quanto capisci senza traduzione? Poi fai il quiz.";box.insertBefore(h,box.firstChild)},go:"Al quiz"});
     var dq=dlgQuiz(id,4);if(dq.length)pages.push(quizPage(dq,"Ascolta le frasi del dialogo e scegli il significato."))}
-  else if(st.k==="rec"){var rw=recWords(id),li=LESSONS.findIndex(function(L){return L.id===id});pages.push(quizPage(vocQuiz(rw,rw.length,W.filter(function(w){return w[3]<=li})),"Parole delle lezioni precedenti: te le ricordi ancora? Tornano quelle che stai per dimenticare.",null,SRSMK))}
+  else if(st.k==="rec"){var rw=recWords(id),li=LESSONS.findIndex(function(L){return L.id===id});pages.push(quizPage(vocQuiz(rw,rw.length,W.filter(function(w){return w[3]<=li})),"Parole delle lezioni precedenti: te le ricordi ancora? Tornano quelle che stai per dimenticare.",null,SRSMK));var rph=recPhrases(id);if(rph.length)pages.push(quizPage(rph,recT()[1]))}
   else if(st.k==="voc"){
     pages.push({draw:function(box){box.innerHTML='<p class="st-hint">Premi ▶ su ogni parola e ripetila ad alta voce. Impara i nomi con l\'articolo.</p>';var w=document.createElement("div");w.className="words";w.setAttribute("data-voc",id);box.appendChild(w);renderWords(w)},go:"Al quiz"});
     pages.push(quizPage(vocQuiz(lessonWords(id),6),"Ti ricordi queste parole?",null,SRSMK))}
@@ -5471,8 +5490,8 @@ var ZH=C.speak==="zh",UI=C.speak; /* UI: the learner's language (it, zh, es, hi,
 var LL={ja:"ja",zh:"zh-CN",it:"it"}[C.learn]||C.learn;
 var S={
 it:{locale:"it-IT",tabs:["Oggi","Corso","Esame","Cultura","Strumenti"],hi:["Buongiorno","Buon pomeriggio","Buonasera"],
-  steps:{rec:"Parole di prima",dlg:"Dialogo",voc:"Parole",rule:"Grammatica",rev:"Ripasso",snd:"Suoni e scrittura",cult:"Cultura",test:"Verifica",write:"Scrivere a mano",scene:"Scena animata"},
-  stepSub:{scene:"Facoltativa · il dialogo animato, poi lo reciti tu",write:"Facoltativa · scrivi a mano le parole nuove",rec:function(n){return n+" parole delle lezioni precedenti"},dlg:"Ascolta, leggi, recita",voc:function(n){return n+" parole nuove"},snd:"Ascolta e ripeti",cult:function(n){return n===1?"1 scheda":n+" schede"},test:function(n){return n+" domande · aggiorna la padronanza"}},
+  steps:{rec:"Parole e frasi di prima",dlg:"Dialogo",voc:"Parole",rule:"Grammatica",rev:"Ripasso",snd:"Suoni e scrittura",cult:"Cultura",test:"Verifica",write:"Scrivere a mano",scene:"Scena animata"},
+  stepSub:{scene:"Facoltativa · il dialogo animato, poi lo reciti tu",write:"Facoltativa · scrivi a mano le parole nuove",rec:function(n,m){return n+" parole"+(m?" e "+m+" frasi":"")+" delle lezioni precedenti"},dlg:"Ascolta, leggi, recita",voc:function(n){return n+" parole nuove"},snd:"Ascolta e ripeti",cult:function(n){return n===1?"1 scheda":n+" schede"},test:function(n){return n+" domande · aggiorna la padronanza"}},
   lesson:function(n){return "Lezione "+n},review:"Ripasso",min:"min",left:function(m){return "circa "+m+" min rimasti"},
   forToday:"Per oggi",forTodaySub:function(m){return "Il tuo tempo: "+m+" min"},resume:"Riprendi",go:"Vai",
   next:"Prossimo passo",reviewT:"Ripasso parole",reviewS:function(n,m){return n+(n===1?" parola":" parole")+" da ripassare oggi · circa "+m+" min"},reviewNone:"Niente da ripassare oggi: ogni parola torna quando stai per dimenticarla.",
@@ -5497,8 +5516,8 @@ it:{locale:"it-IT",tabs:["Oggi","Corso","Esame","Cultura","Strumenti"],hi:["Buon
   offT:"Senza connessione",offPages:"Le lezioni sono già salvate su questo dispositivo.",offBtn:function(mb){return "Scarica l'audio del corso ("+mb+" MB)"},offBusy:function(a,b){return "Scaricamento… "+a+" di "+b}
   ,offDone:"Fatto: lezioni e audio funzionano anche senza connessione.",offErr:"Download interrotto: riprova con una connessione stabile.",offVoice:"La voce è quella del tuo dispositivo: funziona anche senza connessione.",voiceT:"Voce cinese",voiceAuto:"Automatica",voiceTip:"Su iPhone la voce più naturale è una voce cinese «Premium» o «Ottimizzata»: si scarica gratis da Impostazioni › Accessibilità › Contenuto letto › Voci › Cinese (Cina continentale). Poi sceglila qui.",theme:"Tema",themes:["Auto","Chiaro","Scuro"],redoPlan:"Rifai il piano",changeCourse:"Cambia corso o lingua",reset:"Cancella tutto e ricomincia",resetQ:"Cancellare piano e progressi salvati in questo dispositivo?",close:"Chiudi",back:"Indietro"},
 es:{locale:"es-ES",tabs:["Hoy","Curso","Examen","Cultura","Herramientas"],hi:["Buenos días","Buenas tardes","Buenas noches"],
-  steps:{rec:"Palabras de antes",dlg:"Diálogo",voc:"Palabras",rule:"Gramática",rev:"Repaso",snd:"Pronunciación",cult:"Cultura",test:"Prueba",write:"Escribir a mano",scene:"Escena animada"},
-  stepSub:{scene:"Opcional · el diálogo animado, luego lo actúas tú",write:"Opcional · escribe a mano las palabras nuevas",rec:function(n){return n+" palabras de lecciones anteriores"},dlg:"Escucha, lee, actúa",voc:function(n){return n+" palabras nuevas"},snd:"Escucha y repite",cult:function(n){return n===1?"1 ficha":n+" fichas"},test:function(n){return n+" preguntas · actualiza tu dominio"}},
+  steps:{rec:"Palabras y frases de antes",dlg:"Diálogo",voc:"Palabras",rule:"Gramática",rev:"Repaso",snd:"Pronunciación",cult:"Cultura",test:"Prueba",write:"Escribir a mano",scene:"Escena animada"},
+  stepSub:{scene:"Opcional · el diálogo animado, luego lo actúas tú",write:"Opcional · escribe a mano las palabras nuevas",rec:function(n,m){return n+" palabras"+(m?" y "+m+" frases":"")+" de lecciones anteriores"},dlg:"Escucha, lee, actúa",voc:function(n){return n+" palabras nuevas"},snd:"Escucha y repite",cult:function(n){return n===1?"1 ficha":n+" fichas"},test:function(n){return n+" preguntas · actualiza tu dominio"}},
   lesson:function(n){return "Lección "+n},review:"Repaso",min:"min",left:function(m){return "quedan unos "+m+" min"},
   forToday:"Para hoy",forTodaySub:function(m){return "Tu tiempo: "+m+" min"},resume:"Continuar",go:"Ir",
   next:"Siguiente paso",reviewT:"Repaso de palabras",reviewS:function(n,m){return n+(n===1?" palabra":" palabras")+" para repasar hoy · unos "+m+" min"},reviewNone:"Nada que repasar hoy: cada palabra vuelve cuando estás a punto de olvidarla.",
@@ -5521,8 +5540,8 @@ es:{locale:"es-ES",tabs:["Hoy","Curso","Examen","Cultura","Herramientas"],hi:["B
   offT:"Sin conexión",offPages:"Las lecciones ya están guardadas en este dispositivo.",offBtn:function(mb){return "Descargar el audio del curso ("+mb+" MB)"},offBusy:function(a,b){return "Descargando… "+a+" de "+b}
   ,offDone:"Listo: lecciones y audio funcionan también sin conexión.",offErr:"Descarga interrumpida: vuelve a intentarlo con una conexión estable.",offVoice:"La voz es la de tu dispositivo: funciona también sin conexión.",voiceT:"Voz",voiceAuto:"Automática",voiceTip:"",theme:"Tema",themes:["Auto","Claro","Oscuro"],redoPlan:"Rehacer el plan",changeCourse:"Cambiar de curso o de idioma",reset:"Borrar todo y empezar de nuevo",resetQ:"¿Borrar el plan y el progreso guardados en este dispositivo?",close:"Cerrar",back:"Atrás"},
 hi:{locale:"hi-IN",tabs:["आज","कोर्स","परीक्षा","संस्कृति","साधन"],hi:["सुप्रभात","नमस्ते","शुभ संध्या"],
-  steps:{rec:"पिछले शब्द",dlg:"संवाद",voc:"शब्द",rule:"व्याकरण",rev:"दोहराव",snd:"उच्चारण",cult:"संस्कृति",test:"जाँच",write:"हाथ से लिखना",scene:"एनिमेटेड दृश्य"},
-  stepSub:{scene:"वैकल्पिक · एनिमेटेड संवाद, फिर आप अभिनय करें",write:"वैकल्पिक · नए शब्द हाथ से लिखें",rec:function(n){return "पिछले पाठों के "+n+" शब्द"},dlg:"सुनें, पढ़ें, बोलें",voc:function(n){return n+" नए शब्द"},snd:"सुनें और दोहराएँ",cult:function(n){return n===1?"1 कार्ड":n+" कार्ड"},test:function(n){return n+" सवाल · आपकी पकड़ अपडेट होती है"}},
+  steps:{rec:"पिछले शब्द और वाक्य",dlg:"संवाद",voc:"शब्द",rule:"व्याकरण",rev:"दोहराव",snd:"उच्चारण",cult:"संस्कृति",test:"जाँच",write:"हाथ से लिखना",scene:"एनिमेटेड दृश्य"},
+  stepSub:{scene:"वैकल्पिक · एनिमेटेड संवाद, फिर आप अभिनय करें",write:"वैकल्पिक · नए शब्द हाथ से लिखें",rec:function(n,m){return "पिछले पाठों के "+n+" शब्द"+(m?" और "+m+" वाक्य":"")},dlg:"सुनें, पढ़ें, बोलें",voc:function(n){return n+" नए शब्द"},snd:"सुनें और दोहराएँ",cult:function(n){return n===1?"1 कार्ड":n+" कार्ड"},test:function(n){return n+" सवाल · आपकी पकड़ अपडेट होती है"}},
   lesson:function(n){return "पाठ "+n},review:"दोहराव",min:"मिनट",left:function(m){return "लगभग "+m+" मिनट बाक़ी"},
   forToday:"आज के लिए",forTodaySub:function(m){return "आपका समय: "+m+" मिनट"},resume:"जारी रखें",go:"चलें",
   next:"अगला चरण",reviewT:"शब्दों का दोहराव",reviewS:function(n,m){return "आज दोहराने के लिए "+n+" शब्द · लगभग "+m+" मिनट"},reviewNone:"आज दोहराने को कुछ नहीं: हर शब्द तभी लौटता है जब आप उसे भूलने वाले होते हैं।",
@@ -5545,8 +5564,8 @@ hi:{locale:"hi-IN",tabs:["आज","कोर्स","परीक्षा","स
   offT:"बिना इंटरनेट",offPages:"पाठ पहले से इस डिवाइस पर सहेजे हुए हैं।",offBtn:function(mb){return "कोर्स का ऑडियो डाउनलोड करें ("+mb+" MB)"},offBusy:function(a,b){return "डाउनलोड हो रहा है… "+b+" में से "+a}
   ,offDone:"तैयार: पाठ और ऑडियो बिना इंटरनेट के भी चलते हैं, समुद्र में भी।",offErr:"डाउनलोड रुक गया: अच्छे कनेक्शन के साथ फिर से कोशिश करें।",offVoice:"आवाज़ आपके डिवाइस की है: यह बिना इंटरनेट के भी चलती है।",voiceT:"आवाज़",voiceAuto:"अपने-आप",voiceTip:"",theme:"थीम",themes:["अपने-आप","हल्की","गहरी"],redoPlan:"योजना फिर से बनाएँ",changeCourse:"कोर्स या भाषा बदलें",reset:"सब मिटाकर फिर से शुरू करें",resetQ:"इस डिवाइस पर सहेजी गई योजना और प्रगति मिटा दें?",close:"बंद करें",back:"पीछे"},
 tl:{locale:"fil-PH",tabs:["Ngayon","Kurso","Pagsusulit","Kultura","Kasangkapan"],hi:["Magandang umaga","Magandang hapon","Magandang gabi"],
-  steps:{rec:"Mga salita noon",dlg:"Usapan",voc:"Mga salita",rule:"Gramatika",rev:"Balik-aral",snd:"Bigkas",cult:"Kultura",test:"Pagsubok",write:"Isulat sa kamay",scene:"Animadong eksena"},
-  stepSub:{scene:"Opsiyonal · ang usapan bilang animasyon, saka ka gumanap",write:"Opsiyonal · isulat sa kamay ang mga bagong salita",rec:function(n){return n+" salita mula sa mga naunang aralin"},dlg:"Makinig, magbasa, gumanap",voc:function(n){return n+" bagong salita"},snd:"Makinig at ulitin",cult:function(n){return n===1?"1 kard":n+" kard"},test:function(n){return n+" tanong · ina-update ang husay mo"}},
+  steps:{rec:"Mga salita at pangungusap noon",dlg:"Usapan",voc:"Mga salita",rule:"Gramatika",rev:"Balik-aral",snd:"Bigkas",cult:"Kultura",test:"Pagsubok",write:"Isulat sa kamay",scene:"Animadong eksena"},
+  stepSub:{scene:"Opsiyonal · ang usapan bilang animasyon, saka ka gumanap",write:"Opsiyonal · isulat sa kamay ang mga bagong salita",rec:function(n,m){return n+" salita"+(m?" at "+m+" na pangungusap":"")+" mula sa mga naunang aralin"},dlg:"Makinig, magbasa, gumanap",voc:function(n){return n+" bagong salita"},snd:"Makinig at ulitin",cult:function(n){return n===1?"1 kard":n+" kard"},test:function(n){return n+" tanong · ina-update ang husay mo"}},
   lesson:function(n){return "Aralin "+n},review:"Balik-aral",min:"min",left:function(m){return "mga "+m+" min pa"},
   forToday:"Para ngayon",forTodaySub:function(m){return "Ang oras mo: "+m+" min"},resume:"Magpatuloy",go:"Tara",
   next:"Susunod na hakbang",reviewT:"Balik-aral ng mga salita",reviewS:function(n,m){return n+" salitang babalikan ngayon · mga "+m+" min"},reviewNone:"Walang babalikan ngayon: bumabalik ang bawat salita kapag malapit mo na itong makalimutan.",
@@ -5569,8 +5588,8 @@ tl:{locale:"fil-PH",tabs:["Ngayon","Kurso","Pagsusulit","Kultura","Kasangkapan"]
   offT:"Offline",offPages:"Naka-save na sa device na ito ang mga aralin.",offBtn:function(mb){return "I-download ang audio ng kurso ("+mb+" MB)"},offBusy:function(a,b){return "Nagda-download… "+a+" sa "+b}
   ,offDone:"Handa na: gumagana ang mga aralin at audio kahit offline, kahit nasa laot.",offErr:"Naputol ang download: subukan muli kapag maayos ang koneksyon.",offVoice:"Boses ng device mo ito: gumagana rin kahit offline.",voiceT:"Boses",voiceAuto:"Awtomatiko",voiceTip:"",theme:"Tema",themes:["Awtomatiko","Maliwanag","Madilim"],redoPlan:"Gawin muli ang plano",changeCourse:"Palitan ang kurso o wika",reset:"Burahin lahat at magsimula muli",resetQ:"Burahin ang plano at progresong naka-save sa device na ito?",close:"Isara",back:"Bumalik"},
 zh:{locale:"zh-CN",tabs:["今天","课程","考试","文化","工具"],hi:["早上好","下午好","晚上好"],
-  steps:{rec:"复习旧词",dlg:"对话",voc:"单词",rule:"语法",rev:"复习",snd:"发音",cult:"文化",test:"小测验",write:"手写单词",scene:"动画对话"},
-  stepSub:{scene:"可选 · 看对话动画，再自己演一个角色",write:"可选 · 用 Apple Pencil 手写本课的新单词",rec:function(n){return "前几课的 "+n+" 个单词"},dlg:"听、读、跟着说",voc:function(n){return n+" 个新单词"},snd:"听和跟读",cult:function(n){return n+" 张卡片"},test:function(n){return n+" 道题 · 更新掌握度"}},
+  steps:{rec:"复习旧词和句子",dlg:"对话",voc:"单词",rule:"语法",rev:"复习",snd:"发音",cult:"文化",test:"小测验",write:"手写单词",scene:"动画对话"},
+  stepSub:{scene:"可选 · 看对话动画，再自己演一个角色",write:"可选 · 用 Apple Pencil 手写本课的新单词",rec:function(n,m){return "前几课的 "+n+" 个单词"+(m?"和 "+m+" 个句子":"")},dlg:"听、读、跟着说",voc:function(n){return n+" 个新单词"},snd:"听和跟读",cult:function(n){return n+" 张卡片"},test:function(n){return n+" 道题 · 更新掌握度"}},
   lesson:function(n){return "第 "+n+" 课"},review:"复习",min:"分钟",left:function(m){return "还剩约 "+m+" 分钟"},
   forToday:"今天",forTodaySub:function(m){return "你的时间："+m+" 分钟"},resume:"继续",go:"开始",
   next:"下一步",reviewT:"复习单词",reviewS:function(n,m){return "今天要复习 "+n+" 个单词 · 约 "+m+" 分钟"},reviewNone:"今天没有要复习的单词：每个词都会在你快要忘记时回来。",
@@ -5621,7 +5640,7 @@ function kick(U){var lv=(WORLDS[U.w-1]||{}).level||"";return (U.kind==="lesson"?
 function stepMinutes(id,st){
   if(st.k==="dlg")return 6;
   if(st.k==="voc")return Math.max(4,Math.round(lessonWords(id).length*0.4));
-  if(st.k==="rec")return 3;
+  if(st.k==="rec")return 5;
   if(st.k==="rule"||st.k==="rev"){var t=0;st.n.forEach(function(n){t+=tlen(n)});return Math.max(4,Math.min(15,Math.round(t/260)+(st.k==="rule"&&st.i===st.of-1?3:0)))}
   if(st.k==="snd")return 5;
   if(st.k==="write")return 6;
@@ -5639,7 +5658,7 @@ function canDo(id){var s=sec(id),cd=s&&q("ul.cando",s);if(!cd)return [];
 function stepSub(id,st){var d=S.stepSub[st.k];
   if(st.k==="write"||st.k==="scene")return d||"";
   if(st.k==="voc")return d(lessonWords(id).length);
-  if(st.k==="rec")return d(recWords(id).length);
+  if(st.k==="rec")return d(recWords(id).length,typeof recPhrases==="function"?recPhrases(id).length:0);
   if(st.k==="cult")return d((CULT[id]||[]).length);
   if(st.k==="test")return d(exSplit(id).t.length);
   if(st.k==="rule"||st.k==="rev"){var hd=null;st.n.some(function(n){if(n.matches&&n.matches("h3")){hd=n;return true}var x=n.querySelector&&n.querySelector("h3");if(x){hd=x;return true}return false});
@@ -6443,7 +6462,7 @@ function exExtra(q,it,i,mark){
   /* ---- answer in the dialogue ---- */
   if(T==="rep"){
     exHead(q,i,'<span class="qtag ear-t">'+SPK+esc(S.rep)+'</span>',esc(S.repQ));
-    var bub=document.createElement("div");bub.className="xbub";bub.innerHTML=(it.who?'<small>'+esc(it.who)+'</small>':'')+exSay(it.ask);q.appendChild(bub);
+    var bub=document.createElement("div");bub.className="xbub";bub.innerHTML=(it.who?'<small>'+esc(it.who)+'</small>':'')+exSay(it.ask)+(it.tr?'<span class="xbub-tr">'+esc(it.tr)+'</span>':'');   /* the line in the learner's language, always shown */q.appendChild(bub);
     var pa2=document.createElement("div");pa2.className="acts xhide";var lb2=exBtn("btn lsp",SPK+" "+esc(S.again));lb2.onclick=function(){speak(it.ask)};pa2.appendChild(lb2);q.appendChild(pa2);
     var op=document.createElement("div");op.className="xopts";q.appendChild(op);var fb5=exFb(q);
     var ord3=shuffle(it.o.map(function(_,k){return k}));

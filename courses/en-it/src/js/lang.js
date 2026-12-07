@@ -5,7 +5,7 @@ var LANG={code:"en",name:"inglese",Name:"Inglese",tts:"en-GB",ttsBest:/^en[-_]gb
   voiceNote:"Kokoro, voci «Emma» e «George» (inglese britannico)",
   acc:[],nearMsg:"Attenzione all'ortografia.",caseMatters:false,genders:false,dlg:"Dialogue",hello:"Hello!",
   groups:["irr","reg"],streak:"days in a row",cmp:["Regno Unito","United Kingdom"],
-  stepn:{rec:["Parole di prima","Words from before","i-loop"],dlg:["Dialogo","Dialogue","i-ear"],voc:["Parole","Vocabulary","i-cards"],rule:["Grammatica","Grammar","i-bulb"],rev:["Ripasso","Review","i-loop"],snd:["Pronuncia","Pronunciation","i-wave"],cult:["Cultura","Culture","i-moka"],test:["Verifica","Check","i-check"]},
+  stepn:{rec:["Parole e frasi di prima","Words and phrases from before","i-loop"],dlg:["Dialogo","Dialogue","i-ear"],voc:["Parole","Vocabulary","i-cards"],rule:["Grammatica","Grammar","i-bulb"],rev:["Ripasso","Review","i-loop"],snd:["Pronuncia","Pronunciation","i-wave"],cult:["Cultura","Culture","i-moka"],test:["Verifica","Check","i-check"]},
   cjNote:function(v,t){if(t==="ps"||t==="pp"){return " Paradigma: "+v.i+" – "+psOf(v)+" – "+ppOf(v)+"."}if(t==="pr")return " Alla 3ª persona singolare si aggiunge -s: "+s3(v)+".";if(t==="pg"&&v.stv)return " «"+v.i+"» è un verbo di stato: di solito non si usa al present continuous. Si dice I "+(v.i==="be"?"am":v.i)+", non I am "+ingOf(v)+".";return ""}};
 
 /* ---------- meanings of tapped words ----------

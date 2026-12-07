@@ -2956,6 +2956,25 @@ var SRS=(function(){
 function SRSMK(i,ok,it){if(it&&it.w)SRS.grade(it.w[0],ok)}
 function SRSREV(i,ok,it){if(it&&it.w)SRS.grade(it.w[0],ok,1)}
 if(/[?&]audit=1/.test(location.search))window.MPSRS=SRS;
+/* ---------- recap of earlier lessons: sentences too, not only words ----------
+   The «words from before» step adds a page of sentences from 1, 2, 4 and 8 lessons back: dialogue lines to understand
+   by ear (choose the meaning) and the sentence exercises of those lessons (answer, reorder, complete, find the error). */
+var REC_T={zh:["听，选择意思：","前几课的句子：还听得懂、还会用吗？"],es:["Escucha y elige el significado:","Frases de lecciones anteriores: ¿todavía las entiendes y las usas?"],
+  hi:["सुनें और अर्थ चुनें:","पिछले पाठों के वाक्य: क्या आप अब भी समझते और बोलते हैं?"],fil:["Makinig at piliin ang kahulugan:","Mga pangungusap mula sa mga naunang aralin: naiintindihan at nagagamit mo pa ba?"],
+  it:["Ascolta e scegli il significato:","Frasi delle lezioni precedenti: le capisci e le sai ancora usare?"]};
+function recT(){var l=(document.documentElement.lang||"it").split("-")[0];return REC_T[l]||REC_T.it}
+function recPhrases(id,n){n=n||4;if(typeof LESSONS==="undefined"||typeof dlgLines!=="function")return [];
+  var li=-1;LESSONS.forEach(function(L,k){if(L.id===id)li=k});if(li<1)return [];
+  var near=[],pool=[],drills=[],seen={};
+  for(var k=1;k<=li;k++){var L=LESSONS[li-k],close=k===1||k===2||k===4||k===8;
+    dlgLines(L.id).forEach(function(l){if(!l[0]||!l[1]||seen[l[0]]||seen[l[1]])return;seen[l[0]]=seen[l[1]]=1;pool.push(l);
+      if(close&&String(l[0]).replace(/\[[^\]]*\]|\s/g,"").length>=8)near.push(l)});
+    if(close)(EX[L.id]||[]).forEach(function(x){if(/^(rep|ord|gap|err)$/.test(x.t||""))drills.push(x)})}
+  var out=[],nd=Math.min(drills.length,Math.floor(n/2)),nl=Math.min(near.length,n-nd);
+  pickN(near,nl).forEach(function(l){var o=pickN(pool.filter(function(x){return x[1]!==l[1]}).map(function(x){return x[1]}),2);
+    if(o.length===2)out.push({q:recT()[0],au:l[0],o:[l[1]].concat(o),e:""})});
+  return out.concat(pickN(drills,Math.min(drills.length,n-out.length)))}
+if(/[?&]audit=1/.test(location.search))window.MPREC=function(id,open){var r=recPhrases(id);if(open&&r.length)runStage({title:"recap",pages:[quizPage(r,recT()[1])]});return r.map(function(x){return x.t||("au:"+x.au+" = "+x.o[0])})};
 /* ---------- words in context: an example sentence for each word (src/wordex.js → EXW) ----------
    In word quizzes every second word that has an example becomes a fill-in-the-blank on its sentence: the word is
    recalled inside a sentence, not only as a translation. The word list shows the sentence under the word. */
@@ -4832,8 +4851,8 @@ var READS=[
 /* Milepost exercises (generated from newc/board_it/drills.py): ord, gap, err, rep. Formats in shell/exercises.js. */
 function XX(id,a){EX[id]=(EX[id]||[]).concat(a)}
 XX("l1",[
- {t:"rep",ask:"Grazie!",who:"isang kasamahan",o:[["Prego!", "Walang anuman!"], ["Ciao!", "Hi!"], ["Scusi!", "Paumanhin!"]],e:"Sagot sa {Grazie}: {Prego}."},
- {t:"rep",ask:"Buongiorno! Benvenuto a bordo!",who:"isang opisyal sa barko",o:[["Buongiorno! Grazie!", "Magandang umaga po! Salamat!"], ["Buonanotte!", "Magandang gabi (paalam)!"], ["Prego!", "Walang anuman!"]],e:"Bati ang sagot sa bati."},
+ {t:"rep",ask:"Grazie!",tr:"Salamat!",who:"isang kasamahan",o:[["Prego!", "Walang anuman!"], ["Ciao!", "Hi!"], ["Scusi!", "Paumanhin!"]],e:"Sagot sa {Grazie}: {Prego}."},
+ {t:"rep",ask:"Buongiorno! Benvenuto a bordo!",tr:"Magandang umaga! Maligayang pagdating sa barko!",who:"isang opisyal sa barko",o:[["Buongiorno! Grazie!", "Magandang umaga po! Salamat!"], ["Buonanotte!", "Magandang gabi (paalam)!"], ["Prego!", "Walang anuman!"]],e:"Bati ang sagot sa bati."},
  {t:"gap",s:"Il passaporto, per ＿.",o:["favore", "grazie", "prego"],it:"Ang pasaporte, pakiusap.",e:"{per favore} = pakiusap."},
  {t:"err",s:"Ciao, comandante! Buongiorno!",bad:0,fix:"Buongiorno, comandante!",it:"Binabati mo ang kapitan sa umaga.",e:"Sa opisyal: {buongiorno}, hindi {ciao}."},
  {t:"ord",ear:1,q:"«Magandang umaga po, ginang.»",w:["Buongiorno,", "signora."],x:["Ciao"],a:["Buongiorno, signora."]}
@@ -4843,10 +4862,10 @@ XX("l2",[
  {t:"gap",s:"Joy è ＿.",o:["filippina", "filippino", "filippine"],it:"Pilipina si Joy.",e:"Babae: {-a}."},
  {t:"gap",s:"Noi ＿ colleghi.",o:["siamo", "sono", "è"],it:"Magkasamahan kami.",e:"{noi siamo}."},
  {t:"err",s:"Joy è cameriere.",bad:2,fix:"Joy è cameriera.",it:"Waitress si Joy.",e:"Babae: {cameriera}."},
- {t:"rep",ask:"Come ti chiami?",who:"isang bagong kasamahan",o:[["Mi chiamo Joy.", "Ako si Joy."], ["Sono di Cebu.", "Taga-Cebu ako."], ["Sto bene.", "Mabuti ako."]],e:"Pangalan: {Mi chiamo…}"}
+ {t:"rep",ask:"Come ti chiami?",tr:"Ano ang pangalan mo?",who:"isang bagong kasamahan",o:[["Mi chiamo Joy.", "Ako si Joy."], ["Sono di Cebu.", "Taga-Cebu ako."], ["Sto bene.", "Mabuti ako."]],e:"Pangalan: {Mi chiamo…}"}
 ]);
 XX("l3",[
- {t:"rep",ask:"Scusi, come si chiama?",who:"isang pasahero",o:[["Mi chiamo Ravi, signora.", "Ako po si Ravi, ginang."], ["Ciao!", "Hi!"], ["Sono diciotto.", "Labing-walo ako."]],e:"Sabihin ang pangalan, kasama ang {signora}."},
+ {t:"rep",ask:"Scusi, come si chiama?",tr:"Paumanhin po, ano po ang pangalan ninyo?",who:"isang pasahero",o:[["Mi chiamo Ravi, signora.", "Ako po si Ravi, ginang."], ["Ciao!", "Hi!"], ["Sono diciotto.", "Labing-walo ako."]],e:"Sabihin ang pangalan, kasama ang {signora}."},
  {t:"gap",s:"Signora, Lei ＿ di Genova?",o:["è", "sei", "sono"],it:"Ginang, taga-Genova po ba kayo?",e:"{Lei} + {è}."},
  {t:"err",s:"Signora, tu sei italiana?",bad:1,fix:"Signora, Lei è italiana?",it:"Nagtatanong ka sa pasahero.",e:"Sa pasahero: {Lei}."},
  {t:"err",s:"Sei di Cebu ba?",bad:3,fix:"Sei di Cebu?",it:"Nagtatanong ka sa kasamahan.",e:"Walang «ba» sa Italyano: tono lang."},
@@ -4863,11 +4882,11 @@ XX("l5",[
  {t:"gap",s:"Ho trentadue ＿.",o:["anni", "anno", "ani"],it:"Tatlumpu't dalawang taon ako.",e:"Maramihan, may dobleng {nn}."},
  {t:"err",s:"Sono ventinove anni.",bad:0,fix:"Ho ventinove anni.",it:"Sinasabi mo ang edad mo.",e:"Edad: {avere}."},
  {t:"err",s:"Il mio padre è a Kochi.",bad:0,fix:"Mio padre è a Kochi.",it:"Si Ravi, tungkol sa tatay niya.",e:"Isang kapamilya: walang artikulo."},
- {t:"rep",ask:"Hai figli?",who:"si Joy",o:[["Sì, ho un figlio.", "Oo, may anak akong lalaki."], ["Sì, sono un figlio.", "Oo, anak ako."], ["Ho trent'anni.", "Trenta anyos ako."]],e:"{avere}: {ho un figlio}."},
+ {t:"rep",ask:"Hai figli?",tr:"May anak ka ba?",who:"si Joy",o:[["Sì, ho un figlio.", "Oo, may anak akong lalaki."], ["Sì, sono un figlio.", "Oo, anak ako."], ["Ho trent'anni.", "Trenta anyos ako."]],e:"{avere}: {ho un figlio}."},
  {t:"ord",q:"«Dalawampu't dalawang taon ang kapatid kong babae.»",w:["Mia", "sorella", "ha", "ventidue", "anni."],x:["è"],a:["Mia sorella ha ventidue anni."]}
 ]);
 XX("l6",[
- {t:"rep",ask:"Come stai?",who:"isang kasamahan",o:[["Non sto bene. Ho il mal di mare.", "Hindi maganda. Nahihilo ako sa dagat."], ["Ho trent'anni.", "Trenta anyos ako."], ["Sono di Kochi.", "Taga-Kochi ako."]],e:"{Come stai?} = kumusta."},
+ {t:"rep",ask:"Come stai?",tr:"Kumusta ka?",who:"isang kasamahan",o:[["Non sto bene. Ho il mal di mare.", "Hindi maganda. Nahihilo ako sa dagat."], ["Ho trent'anni.", "Trenta anyos ako."], ["Sono di Kochi.", "Taga-Kochi ako."]],e:"{Come stai?} = kumusta."},
  {t:"gap",s:"Ho ＿: c'è un panino?",o:["fame", "sete", "sonno"],it:"Gutom ako: may sandwich ba?",e:"Pagkain → {fame}."},
  {t:"err",s:"Sono fame.",bad:0,fix:"Ho fame.",it:"Gusto mong kumain.",e:"Gutom: {avere}."},
  {t:"err",s:"Joy è stanco.",bad:2,fix:"Joy è stanca.",it:"Pagod si Joy.",e:"Babae: {stanca}."},
@@ -4876,11 +4895,11 @@ XX("l6",[
 XX("l7",[
  {t:"err",s:"Io lavorare al ristorante.",bad:1,fix:"Io lavoro al ristorante.",it:"Sinasabi ni Joy ang trabaho niya.",e:"Binabanghay ang pandiwa: {lavoro}."},
  {t:"gap",s:"Ravi ＿ le cabine.",o:["pulisce", "pulia", "pulire"],it:"Naglilinis si Ravi ng mga kabina.",e:"{pulire} → {pulisce}."},
- {t:"rep",ask:"Che lavoro fai?",who:"si Giulia",o:[["Sono cameriera.", "Waitress ako."], ["Sto bene.", "Mabuti ako."], ["Ho fame.", "Gutom ako."]],e:"Trabaho: {Sono…}"},
+ {t:"rep",ask:"Che lavoro fai?",tr:"Ano ang trabaho mo?",who:"si Giulia",o:[["Sono cameriera.", "Waitress ako."], ["Sto bene.", "Mabuti ako."], ["Ho fame.", "Gutom ako."]],e:"Trabaho: {Sono…}"},
  {t:"ord",ear:1,q:"«Nag-i-Italyano kami sa barko.»",w:["Parliamo", "italiano", "a", "bordo."],x:["parlo"],a:["Parliamo italiano a bordo."]}
 ]);
 XX("l8",[
- {t:"rep",ask:"Buonasera! Cosa desidera?",who:"waiter sa bar",o:[["Vorrei un caffè, per favore.", "Isang kape, pakiusap."], ["Voglio caffè!", "Kape!"], ["Ecco a Lei.", "Heto po."]],e:"Magalang: {vorrei} + {per favore}."},
+ {t:"rep",ask:"Buonasera! Cosa desidera?",tr:"Magandang gabi po! Ano po ang gusto ninyo?",who:"waiter sa bar",o:[["Vorrei un caffè, per favore.", "Isang kape, pakiusap."], ["Voglio caffè!", "Kape!"], ["Ecco a Lei.", "Heto po."]],e:"Magalang: {vorrei} + {per favore}."},
  {t:"gap",s:"Quanto ＿ i panini?",o:["costano", "costa", "costi"],it:"Magkano ang mga sandwich?",e:"Maramihan: {costano}."},
  {t:"err",s:"Sono sette euros.",bad:2,fix:"Sono sette euro.",it:"Sinasabi mo ang presyo.",e:"Hindi nagbabago ang {euro}."},
  {t:"err",s:"Due cappuccino, per favore.",bad:1,fix:"Due cappuccini, per favore.",it:"Umoorder ka ng dalawang cappuccino.",e:"Maramihan: {cappuccini}."},
@@ -4890,50 +4909,50 @@ XX("l9",[
  {t:"err",s:"Come costa il caffè?",bad:0,fix:"Quanto costa il caffè?",it:"Nagtatanong ka ng presyo.",e:"Presyo: {quanto} («magkano»), hindi {come}."},
  {t:"gap",s:"＿ è il tuo capo?",o:["Chi", "Che", "Dove"],it:"Sino ang boss mo?",e:"Tao: {chi}."},
  {t:"gap",s:"＿ bottiglie vuole?",o:["Quante", "Quanti", "Quanto"],it:"Ilang bote ang gusto ninyo?",e:"{bottiglie}: pambabae, maramihan."},
- {t:"rep",ask:"Perché studi italiano?",who:"isang opisyal na Italyano",o:[["Perché lavoro su una nave italiana.", "Kasi nagtatrabaho ako sa barkong Italyano."], ["Al ponte due.", "Sa deck dos."], ["Alle sei.", "Alas-sais."]],e:"{perché} = kasi."},
+ {t:"rep",ask:"Perché studi italiano?",tr:"Bakit ka nag-aaral ng Italyano?",who:"isang opisyal na Italyano",o:[["Perché lavoro su una nave italiana.", "Kasi nagtatrabaho ako sa barkong Italyano."], ["Al ponte due.", "Sa deck dos."], ["Alle sei.", "Alas-sais."]],e:"{perché} = kasi."},
  {t:"ord",q:"«Saan nagtatrabaho si Joy?»",w:["Dove", "lavora", "Joy?"],x:["è"],a:["Dove lavora Joy?"]}
 ]);
 XX("l10",[
  {t:"gap",s:"Il turno comincia ＿ sei.",o:["alle", "le", "a"],it:"Nagsisimula ang shift nang alas-sais.",e:"«alas-…» = {alle}."},
  {t:"err",s:"Sveglio alle cinque.",bad:0,fix:"Mi sveglio alle cinque.",it:"Ikinukuwento ni Ravi ang umaga niya.",e:"Repleksibo: {mi sveglio}."},
  {t:"err",s:"Sono le una.",bad:0,fix:"È l'una.",it:"Ala-una na.",e:"Ala-una: {È l'una}."},
- {t:"rep",ask:"Che ore sono?",who:"si Joy",o:[["Sono le undici e mezza.", "Alas-onse y medya."], ["Giovedì.", "Huwebes."], ["Al ponte tre.", "Sa deck tres."]],e:"Oras: {Sono le…}"},
+ {t:"rep",ask:"Che ore sono?",tr:"Anong oras na?",who:"si Joy",o:[["Sono le undici e mezza.", "Alas-onse y medya."], ["Giovedì.", "Huwebes."], ["Al ponte tre.", "Sa deck tres."]],e:"Oras: {Sono le…}"},
  {t:"ord",ear:1,q:"«Nagtatrabaho ako mula alas-otso hanggang alas-kuwatro.»",w:["Lavoro", "dalle", "otto", "alle", "quattro."],x:["le"],a:["Lavoro dalle otto alle quattro."]}
 ]);
 XX("l11",[
  {t:"gap",s:"Mi ＿ i film d'azione.",o:["piacciono", "piace", "piaccio"],it:"Gusto ko ang mga action na pelikula.",e:"Maramihan: {piacciono}."},
  {t:"err",s:"Io piaccio il calcio.",bad:1,fix:"Mi piace il calcio.",it:"Sinasabi mo ang gusto mo.",e:"{mi piace}, hindi {io piaccio}."},
  {t:"err",s:"Canto mai al karaoke.",bad:0,fix:"Non canto mai al karaoke.",it:"Hindi kumakanta si Paolo.",e:"{non} … {mai}."},
- {t:"rep",ask:"Andiamo al cinema stasera?",who:"si Joy",o:[["Sì, volentieri!", "Oo, gusto ko!"], ["Ho trent'anni.", "Trenta anyos ako."], ["Due euro.", "Dalawang euro."]],e:"{volentieri} = gusto ko, sige."},
+ {t:"rep",ask:"Andiamo al cinema stasera?",tr:"Manood tayo ng sine mamayang gabi?",who:"si Joy",o:[["Sì, volentieri!", "Oo, gusto ko!"], ["Ho trent'anni.", "Trenta anyos ako."], ["Due euro.", "Dalawang euro."]],e:"{volentieri} = gusto ko, sige."},
  {t:"ord",q:"«Madalas akong tumawag sa bahay.»",w:["Telefono", "spesso", "a", "casa."],x:["mai"],a:["Telefono spesso a casa."]}
 ]);
 XX("l12",[
  {t:"gap",s:"La farmacia è vicino ＿ stazione.",o:["alla", "a la", "al"],it:"Malapit sa istasyon ang botika.",e:"{a} + {la} = {alla}."},
  {t:"err",s:"Vado alla Genova.",bad:1,fix:"Vado a Genova.",it:"Pupunta ka sa lungsod.",e:"Lungsod: {a}, walang artikulo."},
- {t:"rep",ask:"Scusi, c'è una farmacia qui vicino?",who:"isang pasahero",o:[["Sì, in via Roma, a destra.", "Oo, sa Via Roma, sa kanan."], ["Sì, sono le tre.", "Oo, alas-tres na."], ["No, ho fame.", "Hindi, gutom ako."]],e:"Sabihin ang lugar at direksyon."},
+ {t:"rep",ask:"Scusi, c'è una farmacia qui vicino?",tr:"Paumanhin po, may botika po ba malapit dito?",who:"isang pasahero",o:[["Sì, in via Roma, a destra.", "Oo, sa Via Roma, sa kanan."], ["Sì, sono le tre.", "Oo, alas-tres na."], ["No, ho fame.", "Hindi, gutom ako."]],e:"Sabihin ang lugar at direksyon."},
  {t:"ord",ear:1,q:"«Dumiretso kayo at lumiko sa kaliwa.»",w:["Vada", "dritto", "e", "giri", "a", "sinistra."],x:["destra."],a:["Vada dritto e giri a sinistra."]}
 ]);
 XX("l13",[
  {t:"gap",s:"Posso ＿ l'ascensore?",o:["prendere", "prendo", "preso"],it:"Puwede ba akong sumakay sa elevator?",e:"{posso} + pawatas."},
  {t:"err",s:"Devo lavoro alle dieci.",bad:1,fix:"Devo lavorare alle dieci.",it:"Sinasabi ni Mark ang shift niya.",e:"{devo} + pawatas."},
  {t:"err",s:"Voglio un caffè.",bad:0,fix:"Vorrei un caffè.",it:"Umoorder ka sa bar na Italyano.",e:"Magalang: {vorrei}."},
- {t:"rep",ask:"Si può fumare in cabina?",who:"isang bagong kasamahan",o:[["No, è vietato.", "Hindi, bawal."], ["Sì, alle nove.", "Oo, alas-nuwebe."], ["Al ponte due.", "Sa deck dos."]],e:"{vietato} = bawal."},
+ {t:"rep",ask:"Si può fumare in cabina?",tr:"Puwede bang manigarilyo sa kabina?",who:"isang bagong kasamahan",o:[["No, è vietato.", "Hindi, bawal."], ["Sì, alle nove.", "Oo, alas-nuwebe."], ["Al ponte due.", "Sa deck dos."]],e:"{vietato} = bawal."},
  {t:"ord",q:"«Kapag tumunog ang alarma, kailangang pumunta sa muster station.»",w:["Quando", "suona", "l'allarme,", "dobbiamo", "andare", "al", "punto", "di", "raccolta."],x:["posso"],a:["Quando suona l'allarme, dobbiamo andare al punto di raccolta."]}
 ]);
 XX("l14",[
  {t:"gap",s:"Vorrei ＿ pane, per favore.",o:["del", "della", "dei"],it:"Gusto ko ng tinapay, pakiusap.",e:"Panlalaki ang {pane}: {del}."},
  {t:"err",s:"Prendo due ne.",bad:2,fix:"Ne prendo due.",it:"Kukuha ka ng dalawang mansanas.",e:"{ne} bago ang pandiwa."},
  {t:"err",s:"Signora, Lei è allergico?",bad:3,fix:"Signora, Lei è allergica?",it:"Nagtatanong ka sa babaeng pasahero.",e:"Babae: {allergica}."},
- {t:"rep",ask:"Cosa prende come primo?",who:"si Joy, waitress",o:[["Gli spaghetti al pomodoro.", "Spaghetti na may kamatis."], ["Il pesce.", "Isda."], ["Il tiramisù.", "Tiramisù."]],e:"{primo}: pasta, risotto, sopas."},
+ {t:"rep",ask:"Cosa prende come primo?",tr:"Ano po ang kukunin ninyo bilang unang putahe?",who:"si Joy, waitress",o:[["Gli spaghetti al pomodoro.", "Spaghetti na may kamatis."], ["Il pesce.", "Isda."], ["Il tiramisù.", "Tiramisù."]],e:"{primo}: pasta, risotto, sopas."},
  {t:"ord",ear:1,q:"«Wala bang gluten ang putaheng ito?»",w:["Questo", "piatto", "è", "senza", "glutine?"],x:["con"],a:["Questo piatto è senza glutine?"]}
 ]);
 XX("r1",[
- {t:"rep",ask:"Di dove sei?",who:"isang bagong kasamahan",o:[["Sono di Kochi, in India.", "Taga-Kochi ako, sa India."], ["Sono cameriere.", "Waiter ako."], ["Ho ventinove anni.", "Dalawampu't siyam na taon ako."]],e:"{Di dove sei?} = taga-saan ka?"},
+ {t:"rep",ask:"Di dove sei?",tr:"Taga-saan ka?",who:"isang bagong kasamahan",o:[["Sono di Kochi, in India.", "Taga-Kochi ako, sa India."], ["Sono cameriere.", "Waiter ako."], ["Ho ventinove anni.", "Dalawampu't siyam na taon ako."]],e:"{Di dove sei?} = taga-saan ka?"},
  {t:"gap",s:"La mia ＿ è piccola.",o:["cabina", "letto", "armadio"],it:"Maliit ang kabina ko.",e:"{piccola}: pambabae."},
  {t:"err",s:"Ho un fratello e due sorella.",bad:5,fix:"Ho un fratello e due sorelle.",it:"Ikinukuwento mo ang pamilya.",e:"Maramihan: {sorelle}."}
 ]);
 XX("r2",[
- {t:"rep",ask:"A che ora finisci il turno?",who:"isang kasamahan",o:[["Alle due.", "Alas-dos."], ["In mensa.", "Sa mess."], ["Con Joy.", "Kasama si Joy."]],e:"Oras: {alle…}"},
+ {t:"rep",ask:"A che ora finisci il turno?",tr:"Anong oras matatapos ang shift mo?",who:"isang kasamahan",o:[["Alle due.", "Alas-dos."], ["In mensa.", "Sa mess."], ["Con Joy.", "Kasama si Joy."]],e:"Oras: {alle…}"},
  {t:"gap",s:"Mi piace ＿ musica.",o:["la", "il", "lo"],it:"Gusto ko ang musika.",e:"Pambabae ang {musica}."},
  {t:"err",s:"Vado in Genova domani.",bad:1,fix:"Vado a Genova domani.",it:"Sinasabi mo ang plano.",e:"Lungsod: {a}."}
 ]);
@@ -4941,26 +4960,26 @@ XX("l15",[
  {t:"gap",s:"Ieri ＿ visto un film.",o:["ho", "sono", "avevo"],it:"Nanood ako ng pelikula kahapon.",e:"{vedere} → {avere}."},
  {t:"err",s:"Io mangiato la paella.",bad:1,fix:"Io ho mangiato la paella.",it:"Ikinukuwento ni Ravi ang araw niya.",e:"Huwag kalimutan ang {avere}."},
  {t:"err",s:"Ho prenduto la chiave.",bad:1,fix:"Ho preso la chiave.",it:"Kinuha mo ang susi.",e:"{prendere} → {preso}."},
- {t:"rep",ask:"Cosa hai fatto ieri?",who:"si Joy",o:[["Ho visitato Barcellona.", "Namasyal ako sa Barcelona."], ["Visito Barcellona domani.", "Mamamasyal ako bukas."], ["Sono stanco.", "Pagod ako."]],e:"Nakaraan: {passato prossimo}."},
+ {t:"rep",ask:"Cosa hai fatto ieri?",tr:"Ano ang ginawa mo kahapon?",who:"si Joy",o:[["Ho visitato Barcellona.", "Namasyal ako sa Barcelona."], ["Visito Barcellona domani.", "Mamamasyal ako bukas."], ["Sono stanco.", "Pagod ako."]],e:"Nakaraan: {passato prossimo}."},
  {t:"ord",ear:1,q:"«Marami akong kinuhang litrato.»",w:["Ho", "fatto", "tante", "foto."],x:["sono"],a:["Ho fatto tante foto."]}
 ]);
 XX("l16",[
  {t:"gap",s:"Joy è ＿ a Palma.",o:["andata", "andato", "andati"],it:"Pumunta si Joy sa Palma.",e:"{essere} + babae: {andata}."},
  {t:"err",s:"Ho andato a Napoli.",bad:0,fix:"Sono andato a Napoli.",it:"Ikinukuwento mo ang pasyal.",e:"{andare} → {essere}."},
  {t:"err",s:"Oggi è molto caldo.",bad:1,fix:"Oggi fa molto caldo.",it:"Inilalarawan mo ang panahon.",e:"Panahon: {fa caldo}."},
- {t:"rep",ask:"Che tempo fa?",who:"isang pasahero",o:[["C'è il sole, ma c'è vento.", "Maaraw, pero mahangin."], ["Sono le tre.", "Alas-tres na."], ["Il quindici maggio.", "Mayo 15."]],e:"Panahon: {c'è il sole}…"},
+ {t:"rep",ask:"Che tempo fa?",tr:"Ano ang lagay ng panahon?",who:"isang pasahero",o:[["C'è il sole, ma c'è vento.", "Maaraw, pero mahangin."], ["Sono le tre.", "Alas-tres na."], ["Il quindici maggio.", "Mayo 15."]],e:"Panahon: {c'è il sole}…"},
  {t:"ord",q:"«Bumalik kami nang alas-sais.»",w:["Siamo", "tornati", "alle", "sei."],x:["abbiamo"],a:["Siamo tornati alle sei."]}
 ]);
 XX("l17",[
  {t:"gap",s:"Quando ＿ piccolo, abitavo a Kochi.",o:["ero", "sono stato", "sono"],it:"Noong bata ako, nakatira ako sa Kochi.",e:"Paglalarawan: {ero}."},
  {t:"err",s:"Da piccolo ho giocato sempre in spiaggia.",bad:2,fix:"Da piccolo giocavo sempre in spiaggia.",it:"Nakagawian noong bata.",e:"Nakagawian: {imperfetto}."},
- {t:"rep",ask:"Cosa facevi da bambino?",who:"si Joy",o:[["Andavo a scuola e nuotavo.", "Pumapasok ako sa paaralan at lumalangoy."], ["Andrò a scuola.", "Papasok ako sa paaralan."], ["Ho nuotato ieri.", "Lumangoy ako kahapon."]],e:"Nakagawian → {imperfetto}."},
+ {t:"rep",ask:"Cosa facevi da bambino?",tr:"Ano ang ginagawa mo noong bata ka?",who:"si Joy",o:[["Andavo a scuola e nuotavo.", "Pumapasok ako sa paaralan at lumalangoy."], ["Andrò a scuola.", "Papasok ako sa paaralan."], ["Ho nuotato ieri.", "Lumangoy ako kahapon."]],e:"Nakagawian → {imperfetto}."},
  {t:"ord",ear:1,q:"«Nakatira kami malapit sa dagat.»",w:["Abitavamo", "vicino", "al", "mare."],x:["abitiamo"],a:["Abitavamo vicino al mare."]}
 ]);
 XX("l18",[
  {t:"gap",s:"Dormivo quando ＿ l'allarme.",o:["è suonato", "suonava", "suona"],it:"Natutulog ako nang tumunog ang alarma.",e:"Pangyayari: {passato prossimo}."},
  {t:"err",s:"È stata notte e ha piovuto forte.",bad:0,fix:"Era notte e pioveva forte.",it:"Tagpo ng kuwento.",e:"Tagpo: {imperfetto}."},
- {t:"rep",ask:"Hai mai visto una tempesta?",who:"si Mark",o:[["Sì, una volta, l'anno scorso.", "Oo, minsan, noong isang taon."], ["Sì, domani.", "Oo, bukas."], ["Ho paura.", "Natatakot ako."]],e:"{Hai mai…?} = nakapag-… ka na ba?"},
+ {t:"rep",ask:"Hai mai visto una tempesta?",tr:"Nakakita ka na ba ng bagyo?",who:"si Mark",o:[["Sì, una volta, l'anno scorso.", "Oo, minsan, noong isang taon."], ["Sì, domani.", "Oo, bukas."], ["Ho paura.", "Natatakot ako."]],e:"{Hai mai…?} = nakapag-… ka na ba?"},
  {t:"ord",q:"«Habang naghihintay kami, tinulungan namin ang mga pasahero.»",w:["Mentre", "aspettavamo,", "abbiamo", "aiutato", "i", "passeggeri."],x:["siamo"],a:["Mentre aspettavamo, abbiamo aiutato i passeggeri."]}
 ]);
 XX("l19",[
@@ -4973,31 +4992,31 @@ XX("l20",[
  {t:"gap",s:"La giacca? ＿ prendo!",o:["La", "Lo", "Le"],it:"Ang jacket? Kukunin ko!",e:"Pambabae ang {giacca}: {la}."},
  {t:"err",s:"Prendo la!",bad:1,fix:"La prendo!",it:"Bibilhin mo ang jacket.",e:"{la} bago ang pandiwa."},
  {t:"err",s:"Sono lavorando, scusa.",bad:0,fix:"Sto lavorando, scusa.",it:"Nagtatrabaho ka ngayon mismo.",e:"{stare} + {-ando}."},
- {t:"rep",ask:"Paga con la carta o in contanti?",who:"sa tindahan",o:[["Con la carta, grazie.", "Card po, salamat."], ["La taglia M.", "Size M."], ["Sto cercando una giacca.", "Naghahanap ako ng jacket."]],e:"Bayad: {con la carta} / {in contanti}."},
+ {t:"rep",ask:"Paga con la carta o in contanti?",tr:"Card po ba o cash ang bayad ninyo?",who:"sa tindahan",o:[["Con la carta, grazie.", "Card po, salamat."], ["La taglia M.", "Size M."], ["Sto cercando una giacca.", "Naghahanap ako ng jacket."]],e:"Bayad: {con la carta} / {in contanti}."},
  {t:"ord",ear:1,q:"«Binili ko ito (jacket) sa Naples.»",w:["L'ho", "comprata", "a", "Napoli."],x:["comprato"],a:["L'ho comprata a Napoli."]}
 ]);
 XX("l21",[
  {t:"gap",s:"Domani la nave ＿ alle sei.",o:["partirà", "partiva", "è partita"],it:"Bukas, aalis ang barko nang alas-sais.",e:"Hinaharap: {partirà}."},
  {t:"err",s:"Tornarò a casa a novembre.",bad:0,fix:"Tornerò a casa a novembre.",it:"Sinasabi ni Ravi ang plano niya.",e:"{-are} → {-erò}."},
  {t:"err",s:"Due mesi fa tornerò a Kochi.",bad:2,fix:"Tra due mesi tornerò a Kochi.",it:"Plano sa hinaharap.",e:"Hinaharap: {tra}; nakaraan ang {fa}."},
- {t:"rep",ask:"Cosa farai a casa?",who:"si Joy",o:[["Starò con la mia famiglia.", "Makakasama ko ang pamilya ko."], ["Sono stato a casa.", "Nasa bahay ako noon."], ["Stavo a casa.", "Nasa bahay ako dati."]],e:"Hinaharap → {futuro}."},
+ {t:"rep",ask:"Cosa farai a casa?",tr:"Ano ang gagawin mo sa bahay?",who:"si Joy",o:[["Starò con la mia famiglia.", "Makakasama ko ang pamilya ko."], ["Sono stato a casa.", "Nasa bahay ako noon."], ["Stavo a casa.", "Nasa bahay ako dati."]],e:"Hinaharap → {futuro}."},
  {t:"ord",q:"«Kung uulan bukas, mananatili ako sa kabina.»",w:["Se", "domani", "piove,", "resto", "in", "cabina."],x:["allora"],a:["Se domani piove, resto in cabina."]}
 ]);
 XX("l22",[
  {t:"gap",s:"Mi ＿ male i piedi.",o:["fanno", "fa", "ho"],it:"Masakit ang mga paa ko.",e:"Maramihan: {fanno}."},
  {t:"err",s:"Devi riposare un po', secondo me.",bad:0,fix:"Dovresti riposare un po', secondo me.",it:"Nagpapayo ka sa kasamahan.",e:"Payo: {dovresti}."},
- {t:"rep",ask:"Ha la febbre?",who:"ang doktora",o:[["No, ma mi fa male la testa.", "Wala, pero masakit ang ulo ko."], ["Sì, sono febbre.", "Oo, lagnat ako."], ["Due volte al giorno.", "Dalawang beses sa isang araw."]],e:"{mi fa male} = masakit."},
+ {t:"rep",ask:"Ha la febbre?",tr:"May lagnat po ba kayo?",who:"ang doktora",o:[["No, ma mi fa male la testa.", "Wala, pero masakit ang ulo ko."], ["Sì, sono febbre.", "Oo, lagnat ako."], ["Due volte al giorno.", "Dalawang beses sa isang araw."]],e:"{mi fa male} = masakit."},
  {t:"ord",ear:1,q:"«Puwede po bang ulitin ninyo?»",w:["Potrebbe", "ripetere,", "per", "favore?"],x:["può"],a:["Potrebbe ripetere, per favore?"]}
 ]);
 XX("l23",[
  {t:"gap",s:"Lavoro sulle navi ＿ cinque anni.",o:["da", "fa", "per"],it:"Limang taon na akong nagtatrabaho sa mga barko.",e:"Nagpapatuloy: {da}."},
  {t:"err",s:"Ho lavorato qui da cinque anni.",bad:0,fix:"Lavoro qui da cinque anni.",it:"Sa interview.",e:"{da} + kasalukuyan."},
  {t:"err",s:"Le persone incontro sono simpatiche.",bad:2,fix:"Le persone che incontro sono simpatiche.",it:"Ikinukuwento mo ang trabaho mo.",e:"Pagdugtungin gamit ang {che}."},
- {t:"rep",ask:"Da quanto tempo studia italiano?",who:"sa interview",o:[["Da un anno.", "Isang taon na."], ["Un anno fa.", "Isang taon na ang nakalipas."], ["Tra un anno.", "Pagkalipas ng isang taon."]],e:"{da quanto tempo} → {da…}."},
+ {t:"rep",ask:"Da quanto tempo studia italiano?",tr:"Gaano na po katagal kayong nag-aaral ng Italyano?",who:"sa interview",o:[["Da un anno.", "Isang taon na."], ["Un anno fa.", "Isang taon na ang nakalipas."], ["Tra un anno.", "Pagkalipas ng isang taon."]],e:"{da quanto tempo} → {da…}."},
  {t:"ord",ear:1,q:"«Gusto kong maging maître.»",w:["Mi", "piacerebbe", "diventare", "maître."],x:["piace"],a:["Mi piacerebbe diventare maître."]}
 ]);
 XX("r3",[
- {t:"rep",ask:"Mi parli un po' di Lei.",who:"sa interview",o:[["Mi chiamo Joy e lavoro sulle navi da sei anni.", "Ako si Joy at anim na taon na akong nagtatrabaho sa mga barko."], ["Lavoravo domani.", "Nagtatrabaho ako bukas noon."], ["Sì, grazie.", "Oo, salamat."]],e:"Ang kuwento mo: {da} + kasalukuyan."},
+ {t:"rep",ask:"Mi parli un po' di Lei.",tr:"Magkuwento po kayo nang kaunti tungkol sa sarili ninyo.",who:"sa interview",o:[["Mi chiamo Joy e lavoro sulle navi da sei anni.", "Ako si Joy at anim na taon na akong nagtatrabaho sa mga barko."], ["Lavoravo domani.", "Nagtatrabaho ako bukas noon."], ["Sì, grazie.", "Oo, salamat."]],e:"Ang kuwento mo: {da} + kasalukuyan."},
  {t:"gap",s:"Se avrò i soldi, ＿ un ristorante.",o:["aprirò", "aprivo", "ho aperto"],it:"Kung may pera ako, magbubukas ako ng restawran.",e:"{se} + hinaharap → hinaharap."},
  {t:"err",s:"Ieri sono andato in città e ho comprato un regalo per la mia madre.",bad:11,fix:"Ieri sono andato in città e ho comprato un regalo per mia madre.",it:"Ikinukuwento mo ang araw mo.",e:"Isang kapamilya: walang artikulo."}
 ]);
@@ -5709,7 +5728,7 @@ function tick(){var t=dayKey(0);P.days[t]=(P.days[t]||0)+1;var ks=Object.keys(P.
 CULT=CULT||{};Object.keys(CULT).forEach(function(id){CULT[id].forEach(function(c){(c.w||[]).forEach(function(w){var k=w[0].toLowerCase();if(!DICT[k])DICT[k]=w[1]})})});
 
 /* ---------- contenuto delle tappe, preso dalle lezioni del libro ---------- */
-var STEPN={rec:["Mga salita noon","Parole di prima","i-loop"],dlg:["Usapan","Dialogo","i-ear"],voc:["Mga salita","Parole","i-cards"],rule:["Gramatika","Grammatica","i-bulb"],rev:["Balik-aral","Ripasso","i-loop"],snd:["Bigkas","Pronuncia","i-wave"],cult:["Kultura","Cultura","i-moka"],test:["Pagsubok","Verifica","i-check"]};
+var STEPN={rec:["Mga salita at pangungusap noon","Parole e frasi di prima","i-loop"],dlg:["Usapan","Dialogo","i-ear"],voc:["Mga salita","Parole","i-cards"],rule:["Gramatika","Grammatica","i-bulb"],rev:["Balik-aral","Ripasso","i-loop"],snd:["Bigkas","Pronuncia","i-wave"],cult:["Kultura","Cultura","i-moka"],test:["Pagsubok","Verifica","i-check"]};
 function sec(id){return document.getElementById(id)}
 function readingNodes(id){var s=sec(id),rd=$("#reading",s);if(!rd||$(".dialog",s))return [];
   return Array.prototype.filter.call(s.children,function(c){return c===rd||c.contains($("#rdplay",s))||(c.matches("ul.plain")&&c.nextElementSibling&&c.nextElementSibling.contains($("#rdplay",s)))})}
@@ -5824,7 +5843,7 @@ function openStep(id,key,opt){opt=opt||{};var U=UNITS[uIdx(id)],steps=stepsOf(id
       else $$(".dialog[data-dlg]",s).forEach(function(d){var n=document.createElement("div");n.className="dialog";n.setAttribute("data-dlg",d.getAttribute("data-dlg"));box.appendChild(n);renderDialog(n)});
       var h=document.createElement("p");h.className="st-hint";h.textContent="Makinig nang ilang beses: gaano kalaki ang naiintindihan mo nang walang salin? Pagkatapos, sagutin ang mga tanong.";box.insertBefore(h,box.firstChild)},go:"Sa mga tanong"});
     var dq=dlgQuiz(id,4);if(dq.length)pages.push(quizPage(dq,"Pakinggan ang mga pangungusap ng usapan at piliin ang kahulugan."))}
-  else if(st.k==="rec"){var rw=recWords(id),li=LESSONS.findIndex(function(L){return L.id===id});pages.push(quizPage(vocQuiz(rw,rw.length,W.filter(function(w){return w[3]<=li})),"Mga salita mula sa mga naunang aralin: naaalala mo pa ba? Bumabalik ang mga malapit mo nang makalimutan.",null,SRSMK))}
+  else if(st.k==="rec"){var rw=recWords(id),li=LESSONS.findIndex(function(L){return L.id===id});pages.push(quizPage(vocQuiz(rw,rw.length,W.filter(function(w){return w[3]<=li})),"Mga salita mula sa mga naunang aralin: naaalala mo pa ba? Bumabalik ang mga malapit mo nang makalimutan.",null,SRSMK));var rph=recPhrases(id);if(rph.length)pages.push(quizPage(rph,recT()[1]))}
   else if(st.k==="voc"){
     pages.push({draw:function(box){box.innerHTML='<p class="st-hint">Pindutin ang ▶ sa bawat salita at ulitin ito nang malakas. Pag-aralan ang mga pangngalan kasama ang artikulo.</p>';var w=document.createElement("div");w.className="words";w.setAttribute("data-voc",id);box.appendChild(w);renderWords(w)},go:"Sa mga tanong"});
     pages.push(quizPage(vocQuiz(lessonWords(id),6),"Naaalala mo ba ang mga salitang ito?",null,SRSMK))}
@@ -5925,8 +5944,8 @@ var ZH=C.speak==="zh",UI=C.speak; /* UI: the learner's language (it, zh, es, hi,
 var LL={ja:"ja",zh:"zh-CN",it:"it"}[C.learn]||C.learn;
 var S={
 it:{locale:"it-IT",tabs:["Oggi","Corso","Esame","Cultura","Strumenti"],hi:["Buongiorno","Buon pomeriggio","Buonasera"],
-  steps:{rec:"Parole di prima",dlg:"Dialogo",voc:"Parole",rule:"Grammatica",rev:"Ripasso",snd:"Suoni e scrittura",cult:"Cultura",test:"Verifica",write:"Scrivere a mano",scene:"Scena animata"},
-  stepSub:{scene:"Facoltativa · il dialogo animato, poi lo reciti tu",write:"Facoltativa · scrivi a mano le parole nuove",rec:function(n){return n+" parole delle lezioni precedenti"},dlg:"Ascolta, leggi, recita",voc:function(n){return n+" parole nuove"},snd:"Ascolta e ripeti",cult:function(n){return n===1?"1 scheda":n+" schede"},test:function(n){return n+" domande · aggiorna la padronanza"}},
+  steps:{rec:"Parole e frasi di prima",dlg:"Dialogo",voc:"Parole",rule:"Grammatica",rev:"Ripasso",snd:"Suoni e scrittura",cult:"Cultura",test:"Verifica",write:"Scrivere a mano",scene:"Scena animata"},
+  stepSub:{scene:"Facoltativa · il dialogo animato, poi lo reciti tu",write:"Facoltativa · scrivi a mano le parole nuove",rec:function(n,m){return n+" parole"+(m?" e "+m+" frasi":"")+" delle lezioni precedenti"},dlg:"Ascolta, leggi, recita",voc:function(n){return n+" parole nuove"},snd:"Ascolta e ripeti",cult:function(n){return n===1?"1 scheda":n+" schede"},test:function(n){return n+" domande · aggiorna la padronanza"}},
   lesson:function(n){return "Lezione "+n},review:"Ripasso",min:"min",left:function(m){return "circa "+m+" min rimasti"},
   forToday:"Per oggi",forTodaySub:function(m){return "Il tuo tempo: "+m+" min"},resume:"Riprendi",go:"Vai",
   next:"Prossimo passo",reviewT:"Ripasso parole",reviewS:function(n,m){return n+(n===1?" parola":" parole")+" da ripassare oggi · circa "+m+" min"},reviewNone:"Niente da ripassare oggi: ogni parola torna quando stai per dimenticarla.",
@@ -5951,8 +5970,8 @@ it:{locale:"it-IT",tabs:["Oggi","Corso","Esame","Cultura","Strumenti"],hi:["Buon
   offT:"Senza connessione",offPages:"Le lezioni sono già salvate su questo dispositivo.",offBtn:function(mb){return "Scarica l'audio del corso ("+mb+" MB)"},offBusy:function(a,b){return "Scaricamento… "+a+" di "+b}
   ,offDone:"Fatto: lezioni e audio funzionano anche senza connessione.",offErr:"Download interrotto: riprova con una connessione stabile.",offVoice:"La voce è quella del tuo dispositivo: funziona anche senza connessione.",voiceT:"Voce cinese",voiceAuto:"Automatica",voiceTip:"Su iPhone la voce più naturale è una voce cinese «Premium» o «Ottimizzata»: si scarica gratis da Impostazioni › Accessibilità › Contenuto letto › Voci › Cinese (Cina continentale). Poi sceglila qui.",theme:"Tema",themes:["Auto","Chiaro","Scuro"],redoPlan:"Rifai il piano",changeCourse:"Cambia corso o lingua",reset:"Cancella tutto e ricomincia",resetQ:"Cancellare piano e progressi salvati in questo dispositivo?",close:"Chiudi",back:"Indietro"},
 es:{locale:"es-ES",tabs:["Hoy","Curso","Examen","Cultura","Herramientas"],hi:["Buenos días","Buenas tardes","Buenas noches"],
-  steps:{rec:"Palabras de antes",dlg:"Diálogo",voc:"Palabras",rule:"Gramática",rev:"Repaso",snd:"Pronunciación",cult:"Cultura",test:"Prueba",write:"Escribir a mano",scene:"Escena animada"},
-  stepSub:{scene:"Opcional · el diálogo animado, luego lo actúas tú",write:"Opcional · escribe a mano las palabras nuevas",rec:function(n){return n+" palabras de lecciones anteriores"},dlg:"Escucha, lee, actúa",voc:function(n){return n+" palabras nuevas"},snd:"Escucha y repite",cult:function(n){return n===1?"1 ficha":n+" fichas"},test:function(n){return n+" preguntas · actualiza tu dominio"}},
+  steps:{rec:"Palabras y frases de antes",dlg:"Diálogo",voc:"Palabras",rule:"Gramática",rev:"Repaso",snd:"Pronunciación",cult:"Cultura",test:"Prueba",write:"Escribir a mano",scene:"Escena animada"},
+  stepSub:{scene:"Opcional · el diálogo animado, luego lo actúas tú",write:"Opcional · escribe a mano las palabras nuevas",rec:function(n,m){return n+" palabras"+(m?" y "+m+" frases":"")+" de lecciones anteriores"},dlg:"Escucha, lee, actúa",voc:function(n){return n+" palabras nuevas"},snd:"Escucha y repite",cult:function(n){return n===1?"1 ficha":n+" fichas"},test:function(n){return n+" preguntas · actualiza tu dominio"}},
   lesson:function(n){return "Lección "+n},review:"Repaso",min:"min",left:function(m){return "quedan unos "+m+" min"},
   forToday:"Para hoy",forTodaySub:function(m){return "Tu tiempo: "+m+" min"},resume:"Continuar",go:"Ir",
   next:"Siguiente paso",reviewT:"Repaso de palabras",reviewS:function(n,m){return n+(n===1?" palabra":" palabras")+" para repasar hoy · unos "+m+" min"},reviewNone:"Nada que repasar hoy: cada palabra vuelve cuando estás a punto de olvidarla.",
@@ -5975,8 +5994,8 @@ es:{locale:"es-ES",tabs:["Hoy","Curso","Examen","Cultura","Herramientas"],hi:["B
   offT:"Sin conexión",offPages:"Las lecciones ya están guardadas en este dispositivo.",offBtn:function(mb){return "Descargar el audio del curso ("+mb+" MB)"},offBusy:function(a,b){return "Descargando… "+a+" de "+b}
   ,offDone:"Listo: lecciones y audio funcionan también sin conexión.",offErr:"Descarga interrumpida: vuelve a intentarlo con una conexión estable.",offVoice:"La voz es la de tu dispositivo: funciona también sin conexión.",voiceT:"Voz",voiceAuto:"Automática",voiceTip:"",theme:"Tema",themes:["Auto","Claro","Oscuro"],redoPlan:"Rehacer el plan",changeCourse:"Cambiar de curso o de idioma",reset:"Borrar todo y empezar de nuevo",resetQ:"¿Borrar el plan y el progreso guardados en este dispositivo?",close:"Cerrar",back:"Atrás"},
 hi:{locale:"hi-IN",tabs:["आज","कोर्स","परीक्षा","संस्कृति","साधन"],hi:["सुप्रभात","नमस्ते","शुभ संध्या"],
-  steps:{rec:"पिछले शब्द",dlg:"संवाद",voc:"शब्द",rule:"व्याकरण",rev:"दोहराव",snd:"उच्चारण",cult:"संस्कृति",test:"जाँच",write:"हाथ से लिखना",scene:"एनिमेटेड दृश्य"},
-  stepSub:{scene:"वैकल्पिक · एनिमेटेड संवाद, फिर आप अभिनय करें",write:"वैकल्पिक · नए शब्द हाथ से लिखें",rec:function(n){return "पिछले पाठों के "+n+" शब्द"},dlg:"सुनें, पढ़ें, बोलें",voc:function(n){return n+" नए शब्द"},snd:"सुनें और दोहराएँ",cult:function(n){return n===1?"1 कार्ड":n+" कार्ड"},test:function(n){return n+" सवाल · आपकी पकड़ अपडेट होती है"}},
+  steps:{rec:"पिछले शब्द और वाक्य",dlg:"संवाद",voc:"शब्द",rule:"व्याकरण",rev:"दोहराव",snd:"उच्चारण",cult:"संस्कृति",test:"जाँच",write:"हाथ से लिखना",scene:"एनिमेटेड दृश्य"},
+  stepSub:{scene:"वैकल्पिक · एनिमेटेड संवाद, फिर आप अभिनय करें",write:"वैकल्पिक · नए शब्द हाथ से लिखें",rec:function(n,m){return "पिछले पाठों के "+n+" शब्द"+(m?" और "+m+" वाक्य":"")},dlg:"सुनें, पढ़ें, बोलें",voc:function(n){return n+" नए शब्द"},snd:"सुनें और दोहराएँ",cult:function(n){return n===1?"1 कार्ड":n+" कार्ड"},test:function(n){return n+" सवाल · आपकी पकड़ अपडेट होती है"}},
   lesson:function(n){return "पाठ "+n},review:"दोहराव",min:"मिनट",left:function(m){return "लगभग "+m+" मिनट बाक़ी"},
   forToday:"आज के लिए",forTodaySub:function(m){return "आपका समय: "+m+" मिनट"},resume:"जारी रखें",go:"चलें",
   next:"अगला चरण",reviewT:"शब्दों का दोहराव",reviewS:function(n,m){return "आज दोहराने के लिए "+n+" शब्द · लगभग "+m+" मिनट"},reviewNone:"आज दोहराने को कुछ नहीं: हर शब्द तभी लौटता है जब आप उसे भूलने वाले होते हैं।",
@@ -5999,8 +6018,8 @@ hi:{locale:"hi-IN",tabs:["आज","कोर्स","परीक्षा","स
   offT:"बिना इंटरनेट",offPages:"पाठ पहले से इस डिवाइस पर सहेजे हुए हैं।",offBtn:function(mb){return "कोर्स का ऑडियो डाउनलोड करें ("+mb+" MB)"},offBusy:function(a,b){return "डाउनलोड हो रहा है… "+b+" में से "+a}
   ,offDone:"तैयार: पाठ और ऑडियो बिना इंटरनेट के भी चलते हैं, समुद्र में भी।",offErr:"डाउनलोड रुक गया: अच्छे कनेक्शन के साथ फिर से कोशिश करें।",offVoice:"आवाज़ आपके डिवाइस की है: यह बिना इंटरनेट के भी चलती है।",voiceT:"आवाज़",voiceAuto:"अपने-आप",voiceTip:"",theme:"थीम",themes:["अपने-आप","हल्की","गहरी"],redoPlan:"योजना फिर से बनाएँ",changeCourse:"कोर्स या भाषा बदलें",reset:"सब मिटाकर फिर से शुरू करें",resetQ:"इस डिवाइस पर सहेजी गई योजना और प्रगति मिटा दें?",close:"बंद करें",back:"पीछे"},
 tl:{locale:"fil-PH",tabs:["Ngayon","Kurso","Pagsusulit","Kultura","Kasangkapan"],hi:["Magandang umaga","Magandang hapon","Magandang gabi"],
-  steps:{rec:"Mga salita noon",dlg:"Usapan",voc:"Mga salita",rule:"Gramatika",rev:"Balik-aral",snd:"Bigkas",cult:"Kultura",test:"Pagsubok",write:"Isulat sa kamay",scene:"Animadong eksena"},
-  stepSub:{scene:"Opsiyonal · ang usapan bilang animasyon, saka ka gumanap",write:"Opsiyonal · isulat sa kamay ang mga bagong salita",rec:function(n){return n+" salita mula sa mga naunang aralin"},dlg:"Makinig, magbasa, gumanap",voc:function(n){return n+" bagong salita"},snd:"Makinig at ulitin",cult:function(n){return n===1?"1 kard":n+" kard"},test:function(n){return n+" tanong · ina-update ang husay mo"}},
+  steps:{rec:"Mga salita at pangungusap noon",dlg:"Usapan",voc:"Mga salita",rule:"Gramatika",rev:"Balik-aral",snd:"Bigkas",cult:"Kultura",test:"Pagsubok",write:"Isulat sa kamay",scene:"Animadong eksena"},
+  stepSub:{scene:"Opsiyonal · ang usapan bilang animasyon, saka ka gumanap",write:"Opsiyonal · isulat sa kamay ang mga bagong salita",rec:function(n,m){return n+" salita"+(m?" at "+m+" na pangungusap":"")+" mula sa mga naunang aralin"},dlg:"Makinig, magbasa, gumanap",voc:function(n){return n+" bagong salita"},snd:"Makinig at ulitin",cult:function(n){return n===1?"1 kard":n+" kard"},test:function(n){return n+" tanong · ina-update ang husay mo"}},
   lesson:function(n){return "Aralin "+n},review:"Balik-aral",min:"min",left:function(m){return "mga "+m+" min pa"},
   forToday:"Para ngayon",forTodaySub:function(m){return "Ang oras mo: "+m+" min"},resume:"Magpatuloy",go:"Tara",
   next:"Susunod na hakbang",reviewT:"Balik-aral ng mga salita",reviewS:function(n,m){return n+" salitang babalikan ngayon · mga "+m+" min"},reviewNone:"Walang babalikan ngayon: bumabalik ang bawat salita kapag malapit mo na itong makalimutan.",
@@ -6023,8 +6042,8 @@ tl:{locale:"fil-PH",tabs:["Ngayon","Kurso","Pagsusulit","Kultura","Kasangkapan"]
   offT:"Offline",offPages:"Naka-save na sa device na ito ang mga aralin.",offBtn:function(mb){return "I-download ang audio ng kurso ("+mb+" MB)"},offBusy:function(a,b){return "Nagda-download… "+a+" sa "+b}
   ,offDone:"Handa na: gumagana ang mga aralin at audio kahit offline, kahit nasa laot.",offErr:"Naputol ang download: subukan muli kapag maayos ang koneksyon.",offVoice:"Boses ng device mo ito: gumagana rin kahit offline.",voiceT:"Boses",voiceAuto:"Awtomatiko",voiceTip:"",theme:"Tema",themes:["Awtomatiko","Maliwanag","Madilim"],redoPlan:"Gawin muli ang plano",changeCourse:"Palitan ang kurso o wika",reset:"Burahin lahat at magsimula muli",resetQ:"Burahin ang plano at progresong naka-save sa device na ito?",close:"Isara",back:"Bumalik"},
 zh:{locale:"zh-CN",tabs:["今天","课程","考试","文化","工具"],hi:["早上好","下午好","晚上好"],
-  steps:{rec:"复习旧词",dlg:"对话",voc:"单词",rule:"语法",rev:"复习",snd:"发音",cult:"文化",test:"小测验",write:"手写单词",scene:"动画对话"},
-  stepSub:{scene:"可选 · 看对话动画，再自己演一个角色",write:"可选 · 用 Apple Pencil 手写本课的新单词",rec:function(n){return "前几课的 "+n+" 个单词"},dlg:"听、读、跟着说",voc:function(n){return n+" 个新单词"},snd:"听和跟读",cult:function(n){return n+" 张卡片"},test:function(n){return n+" 道题 · 更新掌握度"}},
+  steps:{rec:"复习旧词和句子",dlg:"对话",voc:"单词",rule:"语法",rev:"复习",snd:"发音",cult:"文化",test:"小测验",write:"手写单词",scene:"动画对话"},
+  stepSub:{scene:"可选 · 看对话动画，再自己演一个角色",write:"可选 · 用 Apple Pencil 手写本课的新单词",rec:function(n,m){return "前几课的 "+n+" 个单词"+(m?"和 "+m+" 个句子":"")},dlg:"听、读、跟着说",voc:function(n){return n+" 个新单词"},snd:"听和跟读",cult:function(n){return n+" 张卡片"},test:function(n){return n+" 道题 · 更新掌握度"}},
   lesson:function(n){return "第 "+n+" 课"},review:"复习",min:"分钟",left:function(m){return "还剩约 "+m+" 分钟"},
   forToday:"今天",forTodaySub:function(m){return "你的时间："+m+" 分钟"},resume:"继续",go:"开始",
   next:"下一步",reviewT:"复习单词",reviewS:function(n,m){return "今天要复习 "+n+" 个单词 · 约 "+m+" 分钟"},reviewNone:"今天没有要复习的单词：每个词都会在你快要忘记时回来。",
@@ -6075,7 +6094,7 @@ function kick(U){var lv=(WORLDS[U.w-1]||{}).level||"";return (U.kind==="lesson"?
 function stepMinutes(id,st){
   if(st.k==="dlg")return 6;
   if(st.k==="voc")return Math.max(4,Math.round(lessonWords(id).length*0.4));
-  if(st.k==="rec")return 3;
+  if(st.k==="rec")return 5;
   if(st.k==="rule"||st.k==="rev"){var t=0;st.n.forEach(function(n){t+=tlen(n)});return Math.max(4,Math.min(15,Math.round(t/260)+(st.k==="rule"&&st.i===st.of-1?3:0)))}
   if(st.k==="snd")return 5;
   if(st.k==="write")return 6;
@@ -6093,7 +6112,7 @@ function canDo(id){var s=sec(id),cd=s&&q("ul.cando",s);if(!cd)return [];
 function stepSub(id,st){var d=S.stepSub[st.k];
   if(st.k==="write"||st.k==="scene")return d||"";
   if(st.k==="voc")return d(lessonWords(id).length);
-  if(st.k==="rec")return d(recWords(id).length);
+  if(st.k==="rec")return d(recWords(id).length,typeof recPhrases==="function"?recPhrases(id).length:0);
   if(st.k==="cult")return d((CULT[id]||[]).length);
   if(st.k==="test")return d(exSplit(id).t.length);
   if(st.k==="rule"||st.k==="rev"){var hd=null;st.n.some(function(n){if(n.matches&&n.matches("h3")){hd=n;return true}var x=n.querySelector&&n.querySelector("h3");if(x){hd=x;return true}return false});
@@ -6897,7 +6916,7 @@ function exExtra(q,it,i,mark){
   /* ---- answer in the dialogue ---- */
   if(T==="rep"){
     exHead(q,i,'<span class="qtag ear-t">'+SPK+esc(S.rep)+'</span>',esc(S.repQ));
-    var bub=document.createElement("div");bub.className="xbub";bub.innerHTML=(it.who?'<small>'+esc(it.who)+'</small>':'')+exSay(it.ask);q.appendChild(bub);
+    var bub=document.createElement("div");bub.className="xbub";bub.innerHTML=(it.who?'<small>'+esc(it.who)+'</small>':'')+exSay(it.ask)+(it.tr?'<span class="xbub-tr">'+esc(it.tr)+'</span>':'');   /* the line in the learner's language, always shown */q.appendChild(bub);
     var pa2=document.createElement("div");pa2.className="acts xhide";var lb2=exBtn("btn lsp",SPK+" "+esc(S.again));lb2.onclick=function(){speak(it.ask)};pa2.appendChild(lb2);q.appendChild(pa2);
     var op=document.createElement("div");op.className="xopts";q.appendChild(op);var fb5=exFb(q);
     var ord3=shuffle(it.o.map(function(_,k){return k}));

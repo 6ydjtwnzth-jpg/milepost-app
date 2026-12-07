@@ -5,7 +5,7 @@ var LANG={code:"es",name:"spagnolo",Name:"Spagnolo",tts:"es-ES",ttsBest:/^es[-_]
   voiceNote:"Kokoro, voci «Dora» e «Alex»",
   acc:["á","é","í","ó","ú","ñ","ü","¿","¡"],nearMsg:"Attenzione agli accenti.",caseMatters:false,genders:true,dlg:"Diálogo",hello:"¡Hola!",
   groups:["irr","ar","er","ir","pro"],streak:"días seguidos",cmp:["Spagna","España"],
-  stepn:{rec:["Parole di prima","Palabras de antes","i-loop"],dlg:["Dialogo","Diálogo","i-ear"],voc:["Parole","Vocabulario","i-cards"],rule:["Grammatica","Gramática","i-bulb"],rev:["Ripasso","Repaso","i-loop"],snd:["Pronuncia","Pronunciación","i-wave"],cult:["Cultura","Cultura","i-moka"],test:["Verifica","Prueba","i-check"]},
+  stepn:{rec:["Parole e frasi di prima","Palabras y frases de antes","i-loop"],dlg:["Dialogo","Diálogo","i-ear"],voc:["Parole","Vocabulario","i-cards"],rule:["Grammatica","Gramática","i-bulb"],rev:["Ripasso","Repaso","i-loop"],snd:["Pronuncia","Pronunciación","i-wave"],cult:["Cultura","Cultura","i-moka"],test:["Verifica","Prueba","i-check"]},
   cjNote:function(v,t){if(t==="pf")return " Ausiliare: haber (sempre); participio: "+ppOf(v)+".";if(t==="pr"&&v.st)return " Cambia la vocale della radice ("+v.st+") con yo, tú, él ed ellos; nosotros e vosotros restano regolari.";if(t==="ge"&&v.nog)return " Con «"+v.i+"» estar + gerundio non si usa (o quasi mai): si dice "+prForms(v)[0].p+", non estoy "+gerOf(v)+".";if(t==="ge")return " Gerundio: "+gerOf(v)+".";return ""}};
 
 /* ---------- meanings of tapped words ---------- */

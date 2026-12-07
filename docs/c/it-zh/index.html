@@ -3124,6 +3124,25 @@ var SRS=(function(){
 function SRSMK(i,ok,it){if(it&&it.w)SRS.grade(it.w[0],ok)}
 function SRSREV(i,ok,it){if(it&&it.w)SRS.grade(it.w[0],ok,1)}
 if(/[?&]audit=1/.test(location.search))window.MPSRS=SRS;
+/* ---------- recap of earlier lessons: sentences too, not only words ----------
+   The «words from before» step adds a page of sentences from 1, 2, 4 and 8 lessons back: dialogue lines to understand
+   by ear (choose the meaning) and the sentence exercises of those lessons (answer, reorder, complete, find the error). */
+var REC_T={zh:["听，选择意思：","前几课的句子：还听得懂、还会用吗？"],es:["Escucha y elige el significado:","Frases de lecciones anteriores: ¿todavía las entiendes y las usas?"],
+  hi:["सुनें और अर्थ चुनें:","पिछले पाठों के वाक्य: क्या आप अब भी समझते और बोलते हैं?"],fil:["Makinig at piliin ang kahulugan:","Mga pangungusap mula sa mga naunang aralin: naiintindihan at nagagamit mo pa ba?"],
+  it:["Ascolta e scegli il significato:","Frasi delle lezioni precedenti: le capisci e le sai ancora usare?"]};
+function recT(){var l=(document.documentElement.lang||"it").split("-")[0];return REC_T[l]||REC_T.it}
+function recPhrases(id,n){n=n||4;if(typeof LESSONS==="undefined"||typeof dlgLines!=="function")return [];
+  var li=-1;LESSONS.forEach(function(L,k){if(L.id===id)li=k});if(li<1)return [];
+  var near=[],pool=[],drills=[],seen={};
+  for(var k=1;k<=li;k++){var L=LESSONS[li-k],close=k===1||k===2||k===4||k===8;
+    dlgLines(L.id).forEach(function(l){if(!l[0]||!l[1]||seen[l[0]]||seen[l[1]])return;seen[l[0]]=seen[l[1]]=1;pool.push(l);
+      if(close&&String(l[0]).replace(/\[[^\]]*\]|\s/g,"").length>=8)near.push(l)});
+    if(close)(EX[L.id]||[]).forEach(function(x){if(/^(rep|ord|gap|err)$/.test(x.t||""))drills.push(x)})}
+  var out=[],nd=Math.min(drills.length,Math.floor(n/2)),nl=Math.min(near.length,n-nd);
+  pickN(near,nl).forEach(function(l){var o=pickN(pool.filter(function(x){return x[1]!==l[1]}).map(function(x){return x[1]}),2);
+    if(o.length===2)out.push({q:recT()[0],au:l[0],o:[l[1]].concat(o),e:""})});
+  return out.concat(pickN(drills,Math.min(drills.length,n-out.length)))}
+if(/[?&]audit=1/.test(location.search))window.MPREC=function(id,open){var r=recPhrases(id);if(open&&r.length)runStage({title:"recap",pages:[quizPage(r,recT()[1])]});return r.map(function(x){return x.t||("au:"+x.au+" = "+x.o[0])})};
 /* ---------- words in context: an example sentence for each word (src/wordex.js → EXW) ----------
    In word quizzes every second word that has an example becomes a fill-in-the-blank on its sentence: the word is
    recalled inside a sentence, not only as a translation. The word list shows the sentence under the word. */
@@ -4411,8 +4430,8 @@ var READS=[
    «err» uses mistakes that Chinese speakers really make. Checked by tools/drills_check.js. */
 function XX(id,a){EX[id]=(EX[id]||[]).concat(a)}
 XX("l1",[
- {t:"rep",ask:"Grazie!",who:"一位朋友",o:[["Prego!","不客气！"],["Ciao!","你好！"],["Scusa!","对不起！"]],e:"别人说 Grazie，就回答 Prego。"},
- {t:"rep",ask:"Buonanotte!",who:"晚上，家人",o:[["Buonanotte!","晚安！"],["Buongiorno!","早上好！"],["Prego!","不客气！"]],e:"睡觉前说 buonanotte，对方也用 buonanotte 回答。"},
+ {t:"rep",ask:"Grazie!",tr:"谢谢！",who:"一位朋友",o:[["Prego!","不客气！"],["Ciao!","你好！"],["Scusa!","对不起！"]],e:"别人说 Grazie，就回答 Prego。"},
+ {t:"rep",ask:"Buonanotte!",tr:"晚安！",who:"晚上，家人",o:[["Buonanotte!","晚安！"],["Buongiorno!","早上好！"],["Prego!","不客气！"]],e:"睡觉前说 buonanotte，对方也用 buonanotte 回答。"},
  {t:"gap",s:"Un caffè, per ＿!",o:["favore","grazie","prego"],it:"请来一杯咖啡。",e:"per favore = 请。"}
 ]);
 XX("l2",[
@@ -4421,7 +4440,7 @@ XX("l2",[
  {t:"gap",s:"Come ti ＿?",o:["chiami","chiamo","chiama"],it:"你叫什么名字？",e:"「你」用 ti chiami，「我」用 mi chiamo。"},
  {t:"gap",s:"Io ＿ studente.",o:["sono","è","sei"],it:"我是学生。",e:"essere 的变位：io sono, tu sei, lui/lei è。"},
  {t:"err",s:"Io è cinese.",bad:1,fix:"Io sono cinese.",it:"你想说「我是中国人」。",e:"意大利语的动词要跟着人称变：io sono, tu sei, lui è。中文的「是」不变，所以很容易一直用同一个形式。"},
- {t:"rep",ask:"Ciao! Mi chiamo Marco. Come ti chiami?",o:[["Mi chiamo Li Wei.","我叫李薇。"],["Sono di Pechino.","我是北京人。"],["Piacere mio!","我也很高兴！"]],e:"Come ti chiami? 问的是名字。"}
+ {t:"rep",ask:"Ciao! Mi chiamo Marco. Come ti chiami?",tr:"你好！我叫 Marco。你叫什么名字？",o:[["Mi chiamo Li Wei.","我叫李薇。"],["Sono di Pechino.","我是北京人。"],["Piacere mio!","我也很高兴！"]],e:"Come ti chiami? 问的是名字。"}
 ]);
 XX("l3",[
  {t:"ord",q:"«早上好！您好吗？»",w:["buongiorno","come","sta"],x:["stai"],a:["Buongiorno! Come sta?"],e:"对长辈和陌生人用 Lei 的形式：come sta?"},
@@ -4429,7 +4448,7 @@ XX("l3",[
  {t:"gap",s:"Bene, grazie. E ＿?",o:["Lei","io","lui"],it:"很好，谢谢。您呢？",e:"对陌生人或长辈用 Lei（您），写的时候大写 L。"},
  {t:"gap",s:"Arrivederci, buona ＿!",o:["giornata","giorno","giornate"],it:"再见，祝您一天愉快！",e:"giornata 是阴性单数，所以是 buona giornata。"},
  {t:"err",s:"Buongiorno, professore! Come stai?",bad:3,fix:"Buongiorno, professore! Come sta?",it:"你在跟老师说话。",e:"对老师、陌生人要用 Lei 的形式：come sta?。come stai? 只对朋友和家人说。"},
- {t:"rep",ask:"Buongiorno! Come sta?",who:"一位女士",o:[["Bene, grazie. E Lei?","很好，谢谢。您呢？"],["Sono Paolo Rossi.","我是保罗·罗西。"],["Buona giornata!","祝您一天愉快！"]],e:"别人问 come sta，回答以后也问回去：E Lei?"}
+ {t:"rep",ask:"Buongiorno! Come sta?",tr:"早上好！您好吗？",who:"一位女士",o:[["Bene, grazie. E Lei?","很好，谢谢。您呢？"],["Sono Paolo Rossi.","我是保罗·罗西。"],["Buona giornata!","祝您一天愉快！"]],e:"别人问 come sta，回答以后也问回去：E Lei?"}
 ]);
 XX("l4",[
  {t:"ord",q:"«房间里有一张床。»",w:["nella","camera","c'è","un","letto"],x:["sono"],a:["Nella camera c'è un letto.","C'è un letto nella camera."]},
@@ -4437,7 +4456,7 @@ XX("l4",[
  {t:"gap",s:"Questo è ＿ zaino.",o:["uno","un","una"],it:"这是一个背包。",e:"z 或 s+辅音开头的阳性名词用 uno：uno zaino, uno studente。"},
  {t:"gap",s:"Ci sono due ＿.",o:["finestre","finestra","finestri"],it:"有两扇窗户。",e:"-a 结尾的阴性名词，复数变成 -e：finestra → finestre。"},
  {t:"err",s:"C'è due finestre.",bad:0,fix:"Ci sono due finestre.",it:"你想说「有两扇窗户」。",e:"一个东西用 c'è，几个东西用 ci sono。中文的「有」不分单复数。"},
- {t:"rep",ask:"E che cos'è questo?",o:[["È uno zaino.","这是一个背包。"],["Sì, c'è.","有。"],["Che bella!","真漂亮！"]],e:"Che cos'è? 问「这是什么」。"}
+ {t:"rep",ask:"E che cos'è questo?",tr:"那这是什么？",o:[["È uno zaino.","这是一个背包。"],["Sì, c'è.","有。"],["Che bella!","真漂亮！"]],e:"Che cos'è? 问「这是什么」。"}
 ]);
 XX("l5",[
  {t:"ord",q:"«我有一个妹妹。»",w:["ho","una","sorella"],x:["sono"],a:["Ho una sorella."]},
@@ -4445,7 +4464,7 @@ XX("l5",[
  {t:"gap",s:"Ho venti ＿.",o:["anni","anno","età"],it:"我二十岁。",e:"说年龄：avere + 数字 + anni。"},
  {t:"gap",s:"Questi sono ＿ genitori.",o:["i miei","mio","miei"],it:"这是我的父母。",e:"复数的家人前面要加冠词：i miei genitori；单数不加：mio padre。"},
  {t:"err",s:"Io sono venti anni.",bad:1,fix:"Io ho venti anni.",it:"你想说「我二十岁」。",e:"意大利语说年龄用 avere（有）：ho venti anni，「我有二十年」。中文直接说「我二十岁」，所以容易用 sono。"},
- {t:"rep",ask:"E tu, hai fratelli?",o:[["Sì, ho due sorelle e un fratello.","有，我有两个姐妹和一个兄弟。"],["Ha sedici anni.","她十六岁。"],["È molto alta!","她很高！"]],e:"hai fratelli? = 你有兄弟姐妹吗？"}
+ {t:"rep",ask:"E tu, hai fratelli?",tr:"那你呢，有兄弟姐妹吗？",o:[["Sì, ho due sorelle e un fratello.","有，我有两个姐妹和一个兄弟。"],["Ha sedici anni.","她十六岁。"],["È molto alta!","她很高！"]],e:"hai fratelli? = 你有兄弟姐妹吗？"}
 ]);
 XX("l6",[
  {t:"ord",q:"«我很好，可是我饿了。»",w:["sto","bene","ma","ho","fame"],x:["sono"],a:["Sto bene, ma ho fame."]},
@@ -4453,7 +4472,7 @@ XX("l6",[
  {t:"gap",s:"Come ＿?",o:["stai","sei","hai"],it:"你好吗？",e:"问身体和心情用 stare：come stai?"},
  {t:"gap",s:"Sono ＿ perché ho molto lavoro.",o:["stanca","stanco","stanche"],it:"我（女）很累，因为工作很多。",e:"说话的人是女生，形容词也用阴性：stanca。"},
  {t:"err",s:"Io sono bene, grazie.",bad:1,fix:"Io sto bene, grazie.",it:"你想说「我很好，谢谢」。",e:"「好不好」用 stare：sto bene。essere 后面接形容词（sono stanco），而 bene 是副词。"},
- {t:"rep",ask:"Ciao, come stai?",o:[["Così così. Sono stanca.","一般般。我很累。"],["Mi chiamo Li Wei.","我叫李薇。"],["Ho venti anni.","我二十岁。"]],e:"come stai? 问你好不好。"}
+ {t:"rep",ask:"Ciao, come stai?",tr:"你好，你好吗？",o:[["Così così. Sono stanca.","一般般。我很累。"],["Mi chiamo Li Wei.","我叫李薇。"],["Ho venti anni.","我二十岁。"]],e:"come stai? 问你好不好。"}
 ]);
 XX("l7",[
  {t:"ord",q:"«我在一家餐厅工作。»",w:["lavoro","in","un","ristorante"],x:["a"],a:["Lavoro in un ristorante."]},
@@ -4461,7 +4480,7 @@ XX("l7",[
  {t:"gap",s:"Tu ＿ molto bene!",o:["parli","parla","parlo"],it:"你说得很好！",e:"-are 动词：io parlo, tu parli, lui parla。"},
  {t:"gap",s:"Le persone ＿ veloce.",o:["parlano","parla","parliamo"],it:"人们说得很快。",e:"loro（他们）的形式：parlano。"},
  {t:"err",s:"Io lavora in un ristorante.",bad:1,fix:"Io lavoro in un ristorante.",it:"你想说「我在一家餐厅工作」。",e:"io 的动词以 -o 结尾：io lavoro。lavora 是 lui/lei 的形式。"},
- {t:"rep",ask:"Che lavoro fai?",o:[["Faccio il cuoco.","我是厨师。"],["Studio molto.","我学得很多。"],["È normale.","这很正常。"]],e:"Che lavoro fai? 问你做什么工作。"}
+ {t:"rep",ask:"Che lavoro fai?",tr:"你做什么工作？",o:[["Faccio il cuoco.","我是厨师。"],["Studio molto.","我学得很多。"],["È normale.","这很正常。"]],e:"Che lavoro fai? 问你做什么工作。"}
 ]);
 XX("l8",[
  {t:"ord",q:"«我想要一杯卡布奇诺。»",w:["vorrei","un","cappuccino"],x:["voglio"],a:["Vorrei un cappuccino."],e:"点东西用 vorrei，比 voglio 礼貌得多。"},
@@ -4469,7 +4488,7 @@ XX("l8",[
  {t:"gap",s:"Quanto ＿ un cornetto?",o:["costa","costano","è"],it:"一个羊角面包多少钱？",e:"一个东西用 costa，几个东西用 costano。"},
  {t:"gap",s:"Vorrei ＿ spremuta.",o:["una","un","uno"],it:"我想要一杯鲜榨果汁。",e:"spremuta 是阴性：una spremuta。"},
  {t:"err",s:"Vorrei uno cappuccino, per favore.",bad:1,fix:"Vorrei un cappuccino, per favore.",it:"你想说「我想要一杯卡布奇诺」。",e:"uno 只用在 z、s+辅音、gn、ps 开头的词前面：uno zaino。cappuccino 用 un。"},
- {t:"rep",ask:"Buongiorno, dica!",who:"咖啡馆的服务员",o:[["Vorrei un cappuccino, per favore.","我想要一杯卡布奇诺。"],["Grazie, altrettanto!","谢谢，您也是！"],["Tre euro e venti.","三欧二十。"]],e:"dica = 请说：服务员在问你要什么。"}
+ {t:"rep",ask:"Buongiorno, dica!",tr:"早上好，请说！",who:"咖啡馆的服务员",o:[["Vorrei un cappuccino, per favore.","我想要一杯卡布奇诺。"],["Grazie, altrettanto!","谢谢，您也是！"],["Tre euro e venti.","三欧二十。"]],e:"dica = 请说：服务员在问你要什么。"}
 ]);
 XX("l9",[
  {t:"ord",q:"«你现在住在哪儿？»",w:["dove","abiti","adesso"],x:["sei"],a:["Dove abiti adesso?","Adesso dove abiti?"]},
@@ -4477,7 +4496,7 @@ XX("l9",[
  {t:"gap",s:"Con ＿ abiti?",o:["chi","che","dove"],it:"你和谁住？",e:"chi = 谁。"},
  {t:"gap",s:"Abito ＿ Milano.",o:["a","in","di"],it:"我住在米兰。",e:"城市前面用 a：a Milano；国家前面用 in：in Italia。"},
  {t:"err",s:"Abito in Milano da un anno.",bad:1,fix:"Abito a Milano da un anno.",it:"你想说「我在米兰住了一年了」。",e:"城市用 a，国家用 in：a Milano, in Italia。中文都是「在」，所以容易混。"},
- {t:"rep",ask:"Perché sei in Italia?",o:[["Perché studio musica.","因为我学音乐。"],["Con due ragazze italiane.","和两个意大利女孩。"],["Sono di Shanghai.","我是上海人。"]],e:"perché? 问原因，回答也用 perché（因为）。"}
+ {t:"rep",ask:"Perché sei in Italia?",tr:"你为什么在意大利？",o:[["Perché studio musica.","因为我学音乐。"],["Con due ragazze italiane.","和两个意大利女孩。"],["Sono di Shanghai.","我是上海人。"]],e:"perché? 问原因，回答也用 perché（因为）。"}
 ]);
 XX("l10",[
  {t:"ord",q:"«我七点起床。»",w:["mi","alzo","alle","sette"],x:["a"],a:["Mi alzo alle sette."]},
@@ -4485,7 +4504,7 @@ XX("l10",[
  {t:"gap",s:"A che ora ti ＿ la mattina?",o:["alzi","alza","alzo"],it:"你早上几点起床？",e:"反身动词：io mi alzo, tu ti alzi。"},
  {t:"gap",s:"Non faccio ＿ colazione.",o:["mai","sempre","spesso"],it:"我从来不吃早饭。",e:"non … mai = 从来不。"},
  {t:"err",s:"Mi alzo a sette e mezza.",bad:2,fix:"Mi alzo alle sette e mezza.",it:"你想说「我七点半起床」。",e:"说钟点要用 alle（a + le）：alle sette。因为原来是 le ore sette，所以要加冠词。"},
- {t:"rep",ask:"A che ora ti alzi la mattina?",o:[["Mi alzo alle sette.","我七点起床。"],["Sì, sempre.","是的，总是。"],["Il sabato.","星期六。"]],e:"A che ora? 问几点。"}
+ {t:"rep",ask:"A che ora ti alzi la mattina?",tr:"你早上几点起床？",o:[["Mi alzo alle sette.","我七点起床。"],["Sì, sempre.","是的，总是。"],["Il sabato.","星期六。"]],e:"A che ora? 问几点。"}
 ]);
 XX("l11",[
  {t:"ord",q:"«我喜欢听音乐。»",w:["mi","piace","ascoltare","musica"],x:["piacciono"],a:["Mi piace ascoltare musica."]},
@@ -4493,7 +4512,7 @@ XX("l11",[
  {t:"gap",s:"Mi ＿ i film.",o:["piacciono","piace","piaccio"],it:"我喜欢看电影。",e:"喜欢的东西是复数，就用 piacciono：mi piacciono i film。"},
  {t:"gap",s:"Stasera andiamo ＿ cinema.",o:["al","a","in"],it:"今晚我们去看电影。",e:"al cinema = a + il cinema。"},
  {t:"err",s:"Io piace leggere.",bad:0,fix:"Mi piace leggere.",it:"你想说「我喜欢看书」。",e:"意大利语的「喜欢」是「让……喜欢」：mi piace = 让我喜欢。主语不是「我」，所以不说 io piace。"},
- {t:"rep",ask:"Che cosa fai nel tempo libero?",o:[["Mi piace leggere e ascoltare musica.","我喜欢看书和听音乐。"],["Vengo anch'io!","我也来！"],["Certo!","当然！"]],e:"tempo libero = 空闲时间。"}
+ {t:"rep",ask:"Che cosa fai nel tempo libero?",tr:"你空闲时间做什么？",o:[["Mi piace leggere e ascoltare musica.","我喜欢看书和听音乐。"],["Vengo anch'io!","我也来！"],["Certo!","当然！"]],e:"tempo libero = 空闲时间。"}
 ]);
 XX("l12",[
  {t:"ord",q:"«请一直往前走。»（对陌生人）",w:["vada","sempre","dritto"],x:["vai"],a:["Vada sempre dritto."],e:"对陌生人用 Lei 的命令式：vada；对朋友用 vai。"},
@@ -4501,7 +4520,7 @@ XX("l12",[
  {t:"gap",s:"In piazza giri a ＿.",o:["destra","dritto","davanti"],it:"到了广场右转。",e:"a destra = 向右，a sinistra = 向左。"},
  {t:"gap",s:"Scusi, ＿ la stazione?",o:["dov'è","dove sono","che cos'è"],it:"请问，火车站在哪儿？",e:"dov'è = dove è。"},
  {t:"err",s:"La fermata è davanti a la banca.",bad:4,fix:"La fermata è davanti alla banca.",it:"你想说「车站在银行前面」。",e:"a 和 la 要合成一个词：alla。a + il = al，a + la = alla，di + il = del……"},
- {t:"rep",ask:"Scusi, c'è un autobus per la stazione?",who:"一位游客",o:[["Sì, il sessantaquattro.","有，64 路。"],["Prego, buona giornata!","不客气，祝您愉快！"],["In piazza giri a destra.","到了广场右转。"]],e:"c'è un autobus? 问有没有公交车。"}
+ {t:"rep",ask:"Scusi, c'è un autobus per la stazione?",tr:"请问，有去火车站的公交车吗？",who:"一位游客",o:[["Sì, il sessantaquattro.","有，64 路。"],["Prego, buona giornata!","不客气，祝您愉快！"],["In piazza giri a destra.","到了广场右转。"]],e:"c'è un autobus? 问有没有公交车。"}
 ]);
 XX("l13",[
  {t:"ord",q:"«你想跟我去看电影吗？»",w:["vuoi","venire","al","cinema","con","me"],x:["io"],a:["Vuoi venire al cinema con me?"]},
@@ -4509,7 +4528,7 @@ XX("l13",[
  {t:"gap",s:"Puoi ＿ alle sette e mezza?",o:["venire","vieni","vengo"],it:"你七点半能来吗？",e:"potere、volere、dovere 后面的动词用原形：puoi venire。"},
  {t:"gap",s:"Mi ＿, stasera non posso.",o:["dispiace","piace","piacciono"],it:"对不起，今晚我不行。",e:"mi dispiace = 对不起、很遗憾。"},
  {t:"err",s:"Stasera voglio vado al cinema.",bad:2,fix:"Stasera voglio andare al cinema.",it:"你想说「今晚我想去看电影」。",e:"volere、potere、dovere 后面的动词不变位，要用原形：voglio andare。中文的「想去」两个动词都不变。"},
- {t:"rep",ask:"Vuoi venire al cinema con me?",o:[["Sì, volentieri! A che ora?","好啊，很乐意！几点？"],["Niente di speciale.","没什么特别的。"],["Alle otto.","八点。"]],e:"这是邀请：接受就说 volentieri，不能去就说 mi dispiace。"}
+ {t:"rep",ask:"Vuoi venire al cinema con me?",tr:"你想和我一起去看电影吗？",o:[["Sì, volentieri! A che ora?","好啊，很乐意！几点？"],["Niente di speciale.","没什么特别的。"],["Alle otto.","八点。"]],e:"这是邀请：接受就说 volentieri，不能去就说 mi dispiace。"}
 ]);
 XX("l14",[
  {t:"ord",q:"«我想要一些西红柿。»",w:["vorrei","dei","pomodori"],x:["un"],a:["Vorrei dei pomodori."]},
@@ -4517,7 +4536,7 @@ XX("l14",[
  {t:"gap",s:"Vorrei ＿ mele.",o:["delle","dei","degli"],it:"我想要一些苹果。",e:"部分冠词：阴性复数 delle，阳性复数 dei 或 degli。"},
  {t:"gap",s:"Quanti ＿ vuole?",o:["ne","li","lo"],it:"您要多少？",e:"ne 代替「（其中的）一些」：quanti ne vuole? = 您要几个？"},
  {t:"err",s:"Vorrei dei mele.",bad:1,fix:"Vorrei delle mele.",it:"你想说「我想要一些苹果」。",e:"mela 是阴性，所以是 delle mele。名词的性别决定冠词。"},
- {t:"rep",ask:"Buongiorno, signora! Cosa Le do?",who:"市场的摊主",o:[["Vorrei dei pomodori, per favore.","我想要一些西红柿。"],["Quattro euro e cinquanta.","四欧五十。"],["Queste sono buonissime.","这些特别好吃。"]],e:"Cosa Le do? = 给您拿点什么？"}
+ {t:"rep",ask:"Buongiorno, signora! Cosa Le do?",tr:"早上好，女士！您要点什么？",who:"市场的摊主",o:[["Vorrei dei pomodori, per favore.","我想要一些西红柿。"],["Quattro euro e cinquanta.","四欧五十。"],["Queste sono buonissime.","这些特别好吃。"]],e:"Cosa Le do? = 给您拿点什么？"}
 ]);
 XX("l15",[
  {t:"ord",q:"«星期六我工作了一整天。»",w:["sabato","ho","lavorato","tutto","il","giorno"],x:["sono"],a:["Sabato ho lavorato tutto il giorno."]},
@@ -4525,7 +4544,7 @@ XX("l15",[
  {t:"gap",s:"Che cosa hai ＿ nel fine settimana?",o:["fatto","fare","fai"],it:"你周末做了什么？",e:"近过去时：avere + 过去分词。fare → fatto。"},
  {t:"gap",s:"Hai ＿ mangiato i ravioli cinesi?",o:["mai","ancora","sempre"],it:"你吃过饺子吗？",e:"Hai mai …? = 你……过吗？"},
  {t:"err",s:"Ieri ho mangiare la pizza.",bad:2,fix:"Ieri ho mangiato la pizza.",it:"你想说「昨天我吃了比萨」。",e:"近过去时：ho + 过去分词（mangiato），不是原形。中文加个「了」就行，动词不变。"},
- {t:"rep",ask:"Che cosa hai fatto nel fine settimana?",o:[["Ho visto un film e ho letto un po'.","我看了一部电影，读了一会儿书。"],["La prossima volta voglio assaggiare!","下次我想尝尝！"],["No, mai!","没有，从来没有！"]],e:"问的是周末做了什么：用近过去时回答。"}
+ {t:"rep",ask:"Che cosa hai fatto nel fine settimana?",tr:"你周末做了什么？",o:[["Ho visto un film e ho letto un po'.","我看了一部电影，读了一会儿书。"],["La prossima volta voglio assaggiare!","下次我想尝尝！"],["No, mai!","没有，从来没有！"]],e:"问的是周末做了什么：用近过去时回答。"}
 ]);
 XX("l16",[
  {t:"ord",q:"«我星期五出发了。»",w:["sono","partito","venerdì"],x:["ho"],a:["Sono partito venerdì.","Venerdì sono partito."]},
@@ -4533,7 +4552,7 @@ XX("l16",[
  {t:"gap",s:"Il primo giorno è ＿.",o:["piovuto","piove","piovere"],it:"第一天下雨了。",e:"piovere 的过去分词是 piovuto。"},
  {t:"gap",s:"Giulia è ＿ ieri sera.",o:["tornata","tornato","tornati"],it:"茱莉亚昨天晚上回来了。",e:"用 essere 的时候，过去分词要跟主语一致：Giulia è tornata。"},
  {t:"err",s:"Ieri ho andato a Venezia.",bad:1,fix:"Ieri sono andato a Venezia.",it:"你想说「昨天我去了威尼斯」。",e:"表示移动的动词（andare, venire, partire, tornare）用 essere：sono andato。"},
- {t:"rep",ask:"Com'è andato il viaggio a Venezia?",o:[["Benissimo!","非常好！"],["Sono rimasto a casa.","我待在家里。"],["Il sessantaquattro.","64 路。"]],e:"Com'è andato? = 怎么样？"}
+ {t:"rep",ask:"Com'è andato il viaggio a Venezia?",tr:"威尼斯之行怎么样？",o:[["Benissimo!","非常好！"],["Sono rimasto a casa.","我待在家里。"],["Il sessantaquattro.","64 路。"]],e:"Com'è andato? = 怎么样？"}
 ]);
 XX("l17",[
  {t:"ord",q:"«我小时候很害羞。»",w:["da","bambina","ero","molto","timida"],x:["sono"],a:["Da bambina ero molto timida.","Ero molto timida da bambina."]},
@@ -4541,7 +4560,7 @@ XX("l17",[
  {t:"gap",s:"Il pomeriggio ＿ con il mio cane.",o:["giocavo","ho giocato","gioco"],it:"（小时候）下午我常和我的狗一起玩。",e:"过去经常做的事用未完成过去时：giocavo。"},
  {t:"gap",s:"Il mio cane ＿ piccolo e nero.",o:["era","è stato","sono"],it:"我的狗又小又黑。",e:"描述过去的样子用未完成过去时：era。"},
  {t:"err",s:"Da piccola sono molto timida.",bad:2,fix:"Da piccola ero molto timida.",it:"你想说「我小时候很害羞」。",e:"说小时候的样子要用未完成过去时：ero。中文有「小时候」就够了，动词不用变，所以容易用现在时。"},
- {t:"rep",ask:"Avevi un cane?",o:[["Sì, si chiamava Lucky.","是啊，它叫 Lucky。"],["Ero molto timida.","我很害羞。"],["Andavo a scuola a piedi.","我走路去上学。"]],e:"Avevi …? = 你以前有……吗？"}
+ {t:"rep",ask:"Avevi un cane?",tr:"你以前养过狗吗？",o:[["Sì, si chiamava Lucky.","是啊，它叫 Lucky。"],["Ero molto timida.","我很害羞。"],["Andavo a scuola a piedi.","我走路去上学。"]],e:"Avevi …? = 你以前有……吗？"}
 ]);
 XX("l18",[
  {t:"ord",q:"«我在公交车上看书。»",w:["ero","sull'autobus","e","leggevo","un","libro"],x:["sono"],a:["Ero sull'autobus e leggevo un libro."]},
@@ -4549,7 +4568,7 @@ XX("l18",[
  {t:"gap",s:"Quando sono scesa, ho visto che non ＿ più il portafoglio.",o:["avevo","ho avuto","ho"],it:"我下车的时候，发现钱包不见了。",e:"描述当时的状态用未完成过去时：non avevo più。"},
  {t:"gap",s:"Ieri mi è ＿ una cosa strana.",o:["successa","successo","succede"],it:"昨天我遇到一件怪事。",e:"succedere 用 essere，过去分词跟 una cosa（阴性）一致：successa。"},
  {t:"err",s:"Ieri c'è tantissima gente sull'autobus.",bad:1,fix:"Ieri c'era tantissima gente sull'autobus.",it:"你想说「昨天公交车上人特别多」。",e:"说过去的背景（人多不多、天气、时间）用未完成过去时：c'era。"},
- {t:"rep",ask:"Che cosa è successo?",o:[["Ero sull'autobus e non avevo più il portafoglio!","我在公交车上，钱包不见了！"],["Che fortuna!","运气真好！"],["Leggo un libro ogni sera.","我每天晚上看书。"]],e:"Che cosa è successo? = 发生了什么？"}
+ {t:"rep",ask:"Che cosa è successo?",tr:"发生了什么事？",o:[["Ero sull'autobus e non avevo più il portafoglio!","我在公交车上，钱包不见了！"],["Che fortuna!","运气真好！"],["Leggo un libro ogni sera.","我每天晚上看书。"]],e:"Che cosa è successo? = 发生了什么？"}
 ]);
 XX("l19",[
  {t:"ord",q:"«我觉得罗马更美。»",w:["secondo","me","Roma","è","più","bella"],x:["di"],a:["Secondo me Roma è più bella."]},
@@ -4557,7 +4576,7 @@ XX("l19",[
  {t:"gap",s:"Milano è più moderna ＿ Roma.",o:["di","che","come"],it:"米兰比罗马更现代。",e:"比较两个名字或名词：più … di。"},
  {t:"gap",s:"Alla mia ragazza non ＿ gli spaghetti.",o:["piacciono","piace","piaccio"],it:"我女朋友不喜欢意大利面。",e:"gli spaghetti 是复数：piacciono。"},
  {t:"err",s:"Roma è più bella che Milano.",bad:4,fix:"Roma è più bella di Milano.",it:"你想说「罗马比米兰美」。",e:"比较两个名字或名词用 di：più bella di Milano。che 用在比较两个形容词或动词的时候。中文只有一个「比」。"},
- {t:"rep",ask:"Ti piace Milano?",o:[["Sì, mi piace molto.","喜欢，很喜欢。"],["Li adoro!","我超爱！"],["Preferisce il pesce.","她更喜欢吃鱼。"]],e:"Ti piace …? = 你喜欢……吗？"}
+ {t:"rep",ask:"Ti piace Milano?",tr:"你喜欢米兰吗？",o:[["Sì, mi piace molto.","喜欢，很喜欢。"],["Li adoro!","我超爱！"],["Preferisce il pesce.","她更喜欢吃鱼。"]],e:"Ti piace …? = 你喜欢……吗？"}
 ]);
 XX("l20",[
  {t:"ord",q:"«谢谢，我只是看看。»",w:["grazie","sto","solo","guardando"],x:["guardo"],a:["Grazie, sto solo guardando."]},
@@ -4565,7 +4584,7 @@ XX("l20",[
  {t:"gap",s:"Questa giacca mi piace: ＿ prendo.",o:["la","lo","le"],it:"我喜欢这件夹克：我要了。",e:"giacca 是阴性单数，代词用 la。"},
  {t:"gap",s:"Sto ＿ un regalo per mia madre.",o:["cercando","cerco","cercato"],it:"我正在给我妈妈找礼物。",e:"stare + 动名词（-ando, -endo）= 正在。"},
  {t:"err",s:"Mi piace questa giacca. Prendo la.",bad:5,fix:"Mi piace questa giacca. La prendo.",it:"你想说「我喜欢这件夹克，我要了」。",e:"代词 la 要放在动词前面：la prendo。中文「我要它」的「它」在后面，所以容易放错。"},
- {t:"rep",ask:"Buongiorno, posso aiutarLa?",who:"服装店的店员",o:[["Grazie, sto solo guardando.","谢谢，我只是看看。"],["La quarantadue.","42 号。"],["Ottanta euro.","八十欧。"]],e:"posso aiutarLa? = 需要帮忙吗？"}
+ {t:"rep",ask:"Buongiorno, posso aiutarLa?",tr:"您好，需要帮忙吗？",who:"服装店的店员",o:[["Grazie, sto solo guardando.","谢谢，我只是看看。"],["La quarantadue.","42 号。"],["Ottanta euro.","八十欧。"]],e:"posso aiutarLa? = 需要帮忙吗？"}
 ]);
 XX("l21",[
  {t:"ord",q:"«如果找到工作，我就留在意大利。»",w:["se","trovo","lavoro","resterò","in","Italia"],x:["a"],a:["Se trovo lavoro, resterò in Italia."]},
@@ -4573,7 +4592,7 @@ XX("l21",[
  {t:"gap",s:"Che cosa ＿ dopo la laurea?",o:["farai","facevi","hai fatto"],it:"毕业以后你要做什么？",e:"说将来的事用将来时：farai。"},
  {t:"gap",s:"Quando ＿ gli esami, partirò.",o:["finiscono","finito","finire"],it:"考试结束的时候，我就出发。",e:"quando 后面也要变位：gli esami finiscono。"},
  {t:"err",s:"Dopo la laurea tornerò a Cina.",bad:4,fix:"Dopo la laurea tornerò in Cina.",it:"你想说「毕业以后我会回中国」。",e:"国家前面用 in：in Cina, in Italia；城市才用 a：a Pechino。"},
- {t:"rep",ask:"In bocca al lupo per gli esami!",o:[["Crepi!","谢谢！（固定回答）"],["Grazie, altrettanto!","谢谢，你也是！"],["Prego!","不客气！"]],e:"In bocca al lupo 的固定回答是 Crepi!，一般不说 grazie。"}
+ {t:"rep",ask:"In bocca al lupo per gli esami!",tr:"祝你考试顺利！",o:[["Crepi!","谢谢！（固定回答）"],["Grazie, altrettanto!","谢谢，你也是！"],["Prego!","不客气！"]],e:"In bocca al lupo 的固定回答是 Crepi!，一般不说 grazie。"}
 ]);
 XX("l22",[
  {t:"ord",q:"«我嗓子疼。»",w:["ho","mal","di","gola"],x:["sono"],a:["Ho mal di gola."]},
@@ -4581,7 +4600,7 @@ XX("l22",[
  {t:"gap",s:"＿ andare dal medico?",o:["Dovrei","Dovevo","Dovrò"],it:"我是不是应该去看医生？",e:"条件式 dovrei = 我应该（客气地问建议）。"},
  {t:"gap",s:"Ne prenda un cucchiaio tre volte ＿ giorno.",o:["al","il","per"],it:"一天三次，每次一勺。",e:"三次一天：tre volte al giorno。"},
  {t:"err",s:"Sono mal di testa da ieri.",bad:0,fix:"Ho mal di testa da ieri.",it:"你想说「我从昨天开始头疼」。",e:"疼、发烧都用 avere：ho mal di testa, ho la febbre。中文说「我头疼」，没有动词，所以容易用 sono。"},
- {t:"rep",ask:"Buongiorno, mi dica.",who:"药剂师",o:[["Ho mal di gola e un po' di febbre.","我嗓子疼，还有点发烧。"],["Va bene, grazie mille.","好的，非常感谢。"],["Tre volte al giorno.","一天三次。"]],e:"mi dica = 请说：问你需要什么。"}
+ {t:"rep",ask:"Buongiorno, mi dica.",tr:"您好，请说。",who:"药剂师",o:[["Ho mal di gola e un po' di febbre.","我嗓子疼，还有点发烧。"],["Va bene, grazie mille.","好的，非常感谢。"],["Tre volte al giorno.","一天三次。"]],e:"mi dica = 请说：问你需要什么。"}
 ]);
 XX("l23",[
  {t:"ord",q:"«我两年前来到意大利。»",w:["sono","arrivata","in","Italia","due","anni","fa"],x:["ho"],a:["Sono arrivata in Italia due anni fa.","Due anni fa sono arrivata in Italia."]},
@@ -4589,7 +4608,7 @@ XX("l23",[
  {t:"gap",s:"Adesso parlo italiano molto ＿.",o:["meglio","migliore","bello"],it:"现在我的意大利语说得好多了。",e:"bene 的比较级是 meglio，不说 più bene。"},
  {t:"gap",s:"Vivo in Italia ＿ due anni.",o:["da","per","fa"],it:"我在意大利住了两年了（现在还住）。",e:"从过去一直到现在：da + 时间，动词用现在时。"},
  {t:"err",s:"Vivo a Roma per due anni.",bad:3,fix:"Vivo a Roma da due anni.",it:"你想说「我在罗马住了两年了」（现在还住）。",e:"事情还在继续，就用 da：vivo a Roma da due anni。per 是已经结束的一段时间。"},
- {t:"rep",ask:"Perché sei venuta in Italia?",o:[["Per studiare musica.","为了学音乐。"],["Due anni fa.","两年前。"],["A Roma.","在罗马。"]],e:"perché? 问原因：per + 原形 = 为了……"}
+ {t:"rep",ask:"Perché sei venuta in Italia?",tr:"你为什么来意大利？",o:[["Per studiare musica.","为了学音乐。"],["Due anni fa.","两年前。"],["A Roma.","在罗马。"]],e:"perché? 问原因：per + 原形 = 为了……"}
 ]);
 
 /* ---------- Words in context: one example sentence for each word that no dialogue or rule uses ----------
@@ -5691,7 +5710,7 @@ function tick(){var t=dayKey(0);P.days[t]=(P.days[t]||0)+1;var ks=Object.keys(P.
 CULT=CULT||{};Object.keys(CULT).forEach(function(id){CULT[id].forEach(function(c){(c.w||[]).forEach(function(w){var k=w[0].toLowerCase();if(!DICT[k])DICT[k]=w[1]})})});
 
 /* ---------- contenuto delle tappe, preso dalle lezioni del libro ---------- */
-var STEPN={rec:["复习旧词","复习旧词","i-loop"],dlg:["听对话","Ascolta","i-ear"],voc:["学单词","Parole","i-cards"],rule:["学规则","Regola","i-bulb"],rev:["复习要点","Ripasso","i-loop"],snd:["练发音","Il suono","i-wave"],cult:["意大利文化","Cultura","i-moka"],test:["小测验","Verifica","i-check"],write:["手写单词","Scrivere a mano","i-pen"],scene:["动画对话","Scena animata","i-film"]};
+var STEPN={rec:["复习旧词和句子","复习旧词和句子","i-loop"],dlg:["听对话","Ascolta","i-ear"],voc:["学单词","Parole","i-cards"],rule:["学规则","Regola","i-bulb"],rev:["复习要点","Ripasso","i-loop"],snd:["练发音","Il suono","i-wave"],cult:["意大利文化","Cultura","i-moka"],test:["小测验","Verifica","i-check"],write:["手写单词","Scrivere a mano","i-pen"],scene:["动画对话","Scena animata","i-film"]};
 function sec(id){return document.getElementById(id)}
 function readingNodes(id){var s=sec(id),rd=$("#reading",s);if(!rd||$(".dialog",s))return [];
   return Array.prototype.filter.call(s.children,function(c){return c===rd||c.contains($("#rdplay",s))||(c.matches("ul.plain")&&c.nextElementSibling&&c.nextElementSibling.contains($("#rdplay",s)))})}
@@ -5809,7 +5828,7 @@ function openStep(id,key,opt){opt=opt||{};var U=UNITS[uIdx(id)],steps=stepsOf(id
       else $$(".dialog[data-dlg]",s).forEach(function(d){var n=document.createElement("div");n.className="dialog";n.setAttribute("data-dlg",d.getAttribute("data-dlg"));box.appendChild(n);renderDialog(n)});
       var h=document.createElement("p");h.className="st-hint";h.textContent="先听几遍，不看翻译也能听懂多少？然后做下面的小测验。";box.insertBefore(h,box.firstChild)},go:"去做小测验"});
     var dq=dlgQuiz(id,4);if(dq.length)pages.push(quizPage(dq,"听对话里的句子，选择意思。"))}
-  else if(st.k==="rec"){var rw=recWords(id),li=LESSONS.findIndex(function(L){return L.id===id});pages.push(quizPage(vocQuiz(rw,rw.length,W.filter(function(w){return w[3]<=li})),"前几课的单词：你还记得吗？快要忘记的词会回来。",null,SRSMK))}
+  else if(st.k==="rec"){var rw=recWords(id),li=LESSONS.findIndex(function(L){return L.id===id});pages.push(quizPage(vocQuiz(rw,rw.length,W.filter(function(w){return w[3]<=li})),"前几课的单词：你还记得吗？快要忘记的词会回来。",null,SRSMK));var rph=recPhrases(id);if(rph.length)pages.push(quizPage(rph,recT()[1]))}
   else if(st.k==="voc"){
     pages.push({draw:function(box){box.innerHTML='<p class="st-hint">点 ▶ 听每个词，大声跟读。名词连冠词一起记。</p>';var w=document.createElement("div");w.className="words";w.setAttribute("data-voc",id);box.appendChild(w);renderWords(w)},go:"去做小测验"});
     pages.push(quizPage(vocQuiz(lessonWords(id),6),"这些词你记住了吗？",null,SRSMK))}
@@ -5912,8 +5931,8 @@ var ZH=C.speak==="zh",UI=C.speak; /* UI: the learner's language (it, zh, es, hi,
 var LL={ja:"ja",zh:"zh-CN",it:"it"}[C.learn]||C.learn;
 var S={
 it:{locale:"it-IT",tabs:["Oggi","Corso","Esame","Cultura","Strumenti"],hi:["Buongiorno","Buon pomeriggio","Buonasera"],
-  steps:{rec:"Parole di prima",dlg:"Dialogo",voc:"Parole",rule:"Grammatica",rev:"Ripasso",snd:"Suoni e scrittura",cult:"Cultura",test:"Verifica",write:"Scrivere a mano",scene:"Scena animata"},
-  stepSub:{scene:"Facoltativa · il dialogo animato, poi lo reciti tu",write:"Facoltativa · scrivi a mano le parole nuove",rec:function(n){return n+" parole delle lezioni precedenti"},dlg:"Ascolta, leggi, recita",voc:function(n){return n+" parole nuove"},snd:"Ascolta e ripeti",cult:function(n){return n===1?"1 scheda":n+" schede"},test:function(n){return n+" domande · aggiorna la padronanza"}},
+  steps:{rec:"Parole e frasi di prima",dlg:"Dialogo",voc:"Parole",rule:"Grammatica",rev:"Ripasso",snd:"Suoni e scrittura",cult:"Cultura",test:"Verifica",write:"Scrivere a mano",scene:"Scena animata"},
+  stepSub:{scene:"Facoltativa · il dialogo animato, poi lo reciti tu",write:"Facoltativa · scrivi a mano le parole nuove",rec:function(n,m){return n+" parole"+(m?" e "+m+" frasi":"")+" delle lezioni precedenti"},dlg:"Ascolta, leggi, recita",voc:function(n){return n+" parole nuove"},snd:"Ascolta e ripeti",cult:function(n){return n===1?"1 scheda":n+" schede"},test:function(n){return n+" domande · aggiorna la padronanza"}},
   lesson:function(n){return "Lezione "+n},review:"Ripasso",min:"min",left:function(m){return "circa "+m+" min rimasti"},
   forToday:"Per oggi",forTodaySub:function(m){return "Il tuo tempo: "+m+" min"},resume:"Riprendi",go:"Vai",
   next:"Prossimo passo",reviewT:"Ripasso parole",reviewS:function(n,m){return n+(n===1?" parola":" parole")+" da ripassare oggi · circa "+m+" min"},reviewNone:"Niente da ripassare oggi: ogni parola torna quando stai per dimenticarla.",
@@ -5938,8 +5957,8 @@ it:{locale:"it-IT",tabs:["Oggi","Corso","Esame","Cultura","Strumenti"],hi:["Buon
   offT:"Senza connessione",offPages:"Le lezioni sono già salvate su questo dispositivo.",offBtn:function(mb){return "Scarica l'audio del corso ("+mb+" MB)"},offBusy:function(a,b){return "Scaricamento… "+a+" di "+b}
   ,offDone:"Fatto: lezioni e audio funzionano anche senza connessione.",offErr:"Download interrotto: riprova con una connessione stabile.",offVoice:"La voce è quella del tuo dispositivo: funziona anche senza connessione.",voiceT:"Voce cinese",voiceAuto:"Automatica",voiceTip:"Su iPhone la voce più naturale è una voce cinese «Premium» o «Ottimizzata»: si scarica gratis da Impostazioni › Accessibilità › Contenuto letto › Voci › Cinese (Cina continentale). Poi sceglila qui.",theme:"Tema",themes:["Auto","Chiaro","Scuro"],redoPlan:"Rifai il piano",changeCourse:"Cambia corso o lingua",reset:"Cancella tutto e ricomincia",resetQ:"Cancellare piano e progressi salvati in questo dispositivo?",close:"Chiudi",back:"Indietro"},
 es:{locale:"es-ES",tabs:["Hoy","Curso","Examen","Cultura","Herramientas"],hi:["Buenos días","Buenas tardes","Buenas noches"],
-  steps:{rec:"Palabras de antes",dlg:"Diálogo",voc:"Palabras",rule:"Gramática",rev:"Repaso",snd:"Pronunciación",cult:"Cultura",test:"Prueba",write:"Escribir a mano",scene:"Escena animada"},
-  stepSub:{scene:"Opcional · el diálogo animado, luego lo actúas tú",write:"Opcional · escribe a mano las palabras nuevas",rec:function(n){return n+" palabras de lecciones anteriores"},dlg:"Escucha, lee, actúa",voc:function(n){return n+" palabras nuevas"},snd:"Escucha y repite",cult:function(n){return n===1?"1 ficha":n+" fichas"},test:function(n){return n+" preguntas · actualiza tu dominio"}},
+  steps:{rec:"Palabras y frases de antes",dlg:"Diálogo",voc:"Palabras",rule:"Gramática",rev:"Repaso",snd:"Pronunciación",cult:"Cultura",test:"Prueba",write:"Escribir a mano",scene:"Escena animada"},
+  stepSub:{scene:"Opcional · el diálogo animado, luego lo actúas tú",write:"Opcional · escribe a mano las palabras nuevas",rec:function(n,m){return n+" palabras"+(m?" y "+m+" frases":"")+" de lecciones anteriores"},dlg:"Escucha, lee, actúa",voc:function(n){return n+" palabras nuevas"},snd:"Escucha y repite",cult:function(n){return n===1?"1 ficha":n+" fichas"},test:function(n){return n+" preguntas · actualiza tu dominio"}},
   lesson:function(n){return "Lección "+n},review:"Repaso",min:"min",left:function(m){return "quedan unos "+m+" min"},
   forToday:"Para hoy",forTodaySub:function(m){return "Tu tiempo: "+m+" min"},resume:"Continuar",go:"Ir",
   next:"Siguiente paso",reviewT:"Repaso de palabras",reviewS:function(n,m){return n+(n===1?" palabra":" palabras")+" para repasar hoy · unos "+m+" min"},reviewNone:"Nada que repasar hoy: cada palabra vuelve cuando estás a punto de olvidarla.",
@@ -5962,8 +5981,8 @@ es:{locale:"es-ES",tabs:["Hoy","Curso","Examen","Cultura","Herramientas"],hi:["B
   offT:"Sin conexión",offPages:"Las lecciones ya están guardadas en este dispositivo.",offBtn:function(mb){return "Descargar el audio del curso ("+mb+" MB)"},offBusy:function(a,b){return "Descargando… "+a+" de "+b}
   ,offDone:"Listo: lecciones y audio funcionan también sin conexión.",offErr:"Descarga interrumpida: vuelve a intentarlo con una conexión estable.",offVoice:"La voz es la de tu dispositivo: funciona también sin conexión.",voiceT:"Voz",voiceAuto:"Automática",voiceTip:"",theme:"Tema",themes:["Auto","Claro","Oscuro"],redoPlan:"Rehacer el plan",changeCourse:"Cambiar de curso o de idioma",reset:"Borrar todo y empezar de nuevo",resetQ:"¿Borrar el plan y el progreso guardados en este dispositivo?",close:"Cerrar",back:"Atrás"},
 hi:{locale:"hi-IN",tabs:["आज","कोर्स","परीक्षा","संस्कृति","साधन"],hi:["सुप्रभात","नमस्ते","शुभ संध्या"],
-  steps:{rec:"पिछले शब्द",dlg:"संवाद",voc:"शब्द",rule:"व्याकरण",rev:"दोहराव",snd:"उच्चारण",cult:"संस्कृति",test:"जाँच",write:"हाथ से लिखना",scene:"एनिमेटेड दृश्य"},
-  stepSub:{scene:"वैकल्पिक · एनिमेटेड संवाद, फिर आप अभिनय करें",write:"वैकल्पिक · नए शब्द हाथ से लिखें",rec:function(n){return "पिछले पाठों के "+n+" शब्द"},dlg:"सुनें, पढ़ें, बोलें",voc:function(n){return n+" नए शब्द"},snd:"सुनें और दोहराएँ",cult:function(n){return n===1?"1 कार्ड":n+" कार्ड"},test:function(n){return n+" सवाल · आपकी पकड़ अपडेट होती है"}},
+  steps:{rec:"पिछले शब्द और वाक्य",dlg:"संवाद",voc:"शब्द",rule:"व्याकरण",rev:"दोहराव",snd:"उच्चारण",cult:"संस्कृति",test:"जाँच",write:"हाथ से लिखना",scene:"एनिमेटेड दृश्य"},
+  stepSub:{scene:"वैकल्पिक · एनिमेटेड संवाद, फिर आप अभिनय करें",write:"वैकल्पिक · नए शब्द हाथ से लिखें",rec:function(n,m){return "पिछले पाठों के "+n+" शब्द"+(m?" और "+m+" वाक्य":"")},dlg:"सुनें, पढ़ें, बोलें",voc:function(n){return n+" नए शब्द"},snd:"सुनें और दोहराएँ",cult:function(n){return n===1?"1 कार्ड":n+" कार्ड"},test:function(n){return n+" सवाल · आपकी पकड़ अपडेट होती है"}},
   lesson:function(n){return "पाठ "+n},review:"दोहराव",min:"मिनट",left:function(m){return "लगभग "+m+" मिनट बाक़ी"},
   forToday:"आज के लिए",forTodaySub:function(m){return "आपका समय: "+m+" मिनट"},resume:"जारी रखें",go:"चलें",
   next:"अगला चरण",reviewT:"शब्दों का दोहराव",reviewS:function(n,m){return "आज दोहराने के लिए "+n+" शब्द · लगभग "+m+" मिनट"},reviewNone:"आज दोहराने को कुछ नहीं: हर शब्द तभी लौटता है जब आप उसे भूलने वाले होते हैं।",
@@ -5986,8 +6005,8 @@ hi:{locale:"hi-IN",tabs:["आज","कोर्स","परीक्षा","स
   offT:"बिना इंटरनेट",offPages:"पाठ पहले से इस डिवाइस पर सहेजे हुए हैं।",offBtn:function(mb){return "कोर्स का ऑडियो डाउनलोड करें ("+mb+" MB)"},offBusy:function(a,b){return "डाउनलोड हो रहा है… "+b+" में से "+a}
   ,offDone:"तैयार: पाठ और ऑडियो बिना इंटरनेट के भी चलते हैं, समुद्र में भी।",offErr:"डाउनलोड रुक गया: अच्छे कनेक्शन के साथ फिर से कोशिश करें।",offVoice:"आवाज़ आपके डिवाइस की है: यह बिना इंटरनेट के भी चलती है।",voiceT:"आवाज़",voiceAuto:"अपने-आप",voiceTip:"",theme:"थीम",themes:["अपने-आप","हल्की","गहरी"],redoPlan:"योजना फिर से बनाएँ",changeCourse:"कोर्स या भाषा बदलें",reset:"सब मिटाकर फिर से शुरू करें",resetQ:"इस डिवाइस पर सहेजी गई योजना और प्रगति मिटा दें?",close:"बंद करें",back:"पीछे"},
 tl:{locale:"fil-PH",tabs:["Ngayon","Kurso","Pagsusulit","Kultura","Kasangkapan"],hi:["Magandang umaga","Magandang hapon","Magandang gabi"],
-  steps:{rec:"Mga salita noon",dlg:"Usapan",voc:"Mga salita",rule:"Gramatika",rev:"Balik-aral",snd:"Bigkas",cult:"Kultura",test:"Pagsubok",write:"Isulat sa kamay",scene:"Animadong eksena"},
-  stepSub:{scene:"Opsiyonal · ang usapan bilang animasyon, saka ka gumanap",write:"Opsiyonal · isulat sa kamay ang mga bagong salita",rec:function(n){return n+" salita mula sa mga naunang aralin"},dlg:"Makinig, magbasa, gumanap",voc:function(n){return n+" bagong salita"},snd:"Makinig at ulitin",cult:function(n){return n===1?"1 kard":n+" kard"},test:function(n){return n+" tanong · ina-update ang husay mo"}},
+  steps:{rec:"Mga salita at pangungusap noon",dlg:"Usapan",voc:"Mga salita",rule:"Gramatika",rev:"Balik-aral",snd:"Bigkas",cult:"Kultura",test:"Pagsubok",write:"Isulat sa kamay",scene:"Animadong eksena"},
+  stepSub:{scene:"Opsiyonal · ang usapan bilang animasyon, saka ka gumanap",write:"Opsiyonal · isulat sa kamay ang mga bagong salita",rec:function(n,m){return n+" salita"+(m?" at "+m+" na pangungusap":"")+" mula sa mga naunang aralin"},dlg:"Makinig, magbasa, gumanap",voc:function(n){return n+" bagong salita"},snd:"Makinig at ulitin",cult:function(n){return n===1?"1 kard":n+" kard"},test:function(n){return n+" tanong · ina-update ang husay mo"}},
   lesson:function(n){return "Aralin "+n},review:"Balik-aral",min:"min",left:function(m){return "mga "+m+" min pa"},
   forToday:"Para ngayon",forTodaySub:function(m){return "Ang oras mo: "+m+" min"},resume:"Magpatuloy",go:"Tara",
   next:"Susunod na hakbang",reviewT:"Balik-aral ng mga salita",reviewS:function(n,m){return n+" salitang babalikan ngayon · mga "+m+" min"},reviewNone:"Walang babalikan ngayon: bumabalik ang bawat salita kapag malapit mo na itong makalimutan.",
@@ -6010,8 +6029,8 @@ tl:{locale:"fil-PH",tabs:["Ngayon","Kurso","Pagsusulit","Kultura","Kasangkapan"]
   offT:"Offline",offPages:"Naka-save na sa device na ito ang mga aralin.",offBtn:function(mb){return "I-download ang audio ng kurso ("+mb+" MB)"},offBusy:function(a,b){return "Nagda-download… "+a+" sa "+b}
   ,offDone:"Handa na: gumagana ang mga aralin at audio kahit offline, kahit nasa laot.",offErr:"Naputol ang download: subukan muli kapag maayos ang koneksyon.",offVoice:"Boses ng device mo ito: gumagana rin kahit offline.",voiceT:"Boses",voiceAuto:"Awtomatiko",voiceTip:"",theme:"Tema",themes:["Awtomatiko","Maliwanag","Madilim"],redoPlan:"Gawin muli ang plano",changeCourse:"Palitan ang kurso o wika",reset:"Burahin lahat at magsimula muli",resetQ:"Burahin ang plano at progresong naka-save sa device na ito?",close:"Isara",back:"Bumalik"},
 zh:{locale:"zh-CN",tabs:["今天","课程","考试","文化","工具"],hi:["早上好","下午好","晚上好"],
-  steps:{rec:"复习旧词",dlg:"对话",voc:"单词",rule:"语法",rev:"复习",snd:"发音",cult:"文化",test:"小测验",write:"手写单词",scene:"动画对话"},
-  stepSub:{scene:"可选 · 看对话动画，再自己演一个角色",write:"可选 · 用 Apple Pencil 手写本课的新单词",rec:function(n){return "前几课的 "+n+" 个单词"},dlg:"听、读、跟着说",voc:function(n){return n+" 个新单词"},snd:"听和跟读",cult:function(n){return n+" 张卡片"},test:function(n){return n+" 道题 · 更新掌握度"}},
+  steps:{rec:"复习旧词和句子",dlg:"对话",voc:"单词",rule:"语法",rev:"复习",snd:"发音",cult:"文化",test:"小测验",write:"手写单词",scene:"动画对话"},
+  stepSub:{scene:"可选 · 看对话动画，再自己演一个角色",write:"可选 · 用 Apple Pencil 手写本课的新单词",rec:function(n,m){return "前几课的 "+n+" 个单词"+(m?"和 "+m+" 个句子":"")},dlg:"听、读、跟着说",voc:function(n){return n+" 个新单词"},snd:"听和跟读",cult:function(n){return n+" 张卡片"},test:function(n){return n+" 道题 · 更新掌握度"}},
   lesson:function(n){return "第 "+n+" 课"},review:"复习",min:"分钟",left:function(m){return "还剩约 "+m+" 分钟"},
   forToday:"今天",forTodaySub:function(m){return "你的时间："+m+" 分钟"},resume:"继续",go:"开始",
   next:"下一步",reviewT:"复习单词",reviewS:function(n,m){return "今天要复习 "+n+" 个单词 · 约 "+m+" 分钟"},reviewNone:"今天没有要复习的单词：每个词都会在你快要忘记时回来。",
@@ -6062,7 +6081,7 @@ function kick(U){var lv=(WORLDS[U.w-1]||{}).level||"";return (U.kind==="lesson"?
 function stepMinutes(id,st){
   if(st.k==="dlg")return 6;
   if(st.k==="voc")return Math.max(4,Math.round(lessonWords(id).length*0.4));
-  if(st.k==="rec")return 3;
+  if(st.k==="rec")return 5;
   if(st.k==="rule"||st.k==="rev"){var t=0;st.n.forEach(function(n){t+=tlen(n)});return Math.max(4,Math.min(15,Math.round(t/260)+(st.k==="rule"&&st.i===st.of-1?3:0)))}
   if(st.k==="snd")return 5;
   if(st.k==="write")return 6;
@@ -6080,7 +6099,7 @@ function canDo(id){var s=sec(id),cd=s&&q("ul.cando",s);if(!cd)return [];
 function stepSub(id,st){var d=S.stepSub[st.k];
   if(st.k==="write"||st.k==="scene")return d||"";
   if(st.k==="voc")return d(lessonWords(id).length);
-  if(st.k==="rec")return d(recWords(id).length);
+  if(st.k==="rec")return d(recWords(id).length,typeof recPhrases==="function"?recPhrases(id).length:0);
   if(st.k==="cult")return d((CULT[id]||[]).length);
   if(st.k==="test")return d(exSplit(id).t.length);
   if(st.k==="rule"||st.k==="rev"){var hd=null;st.n.some(function(n){if(n.matches&&n.matches("h3")){hd=n;return true}var x=n.querySelector&&n.querySelector("h3");if(x){hd=x;return true}return false});
@@ -6884,7 +6903,7 @@ function exExtra(q,it,i,mark){
   /* ---- answer in the dialogue ---- */
   if(T==="rep"){
     exHead(q,i,'<span class="qtag ear-t">'+SPK+esc(S.rep)+'</span>',esc(S.repQ));
-    var bub=document.createElement("div");bub.className="xbub";bub.innerHTML=(it.who?'<small>'+esc(it.who)+'</small>':'')+exSay(it.ask);q.appendChild(bub);
+    var bub=document.createElement("div");bub.className="xbub";bub.innerHTML=(it.who?'<small>'+esc(it.who)+'</small>':'')+exSay(it.ask)+(it.tr?'<span class="xbub-tr">'+esc(it.tr)+'</span>':'');   /* the line in the learner's language, always shown */q.appendChild(bub);
     var pa2=document.createElement("div");pa2.className="acts xhide";var lb2=exBtn("btn lsp",SPK+" "+esc(S.again));lb2.onclick=function(){speak(it.ask)};pa2.appendChild(lb2);q.appendChild(pa2);
     var op=document.createElement("div");op.className="xopts";q.appendChild(op);var fb5=exFb(q);
     var ord3=shuffle(it.o.map(function(_,k){return k}));

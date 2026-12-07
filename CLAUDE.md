@@ -101,7 +101,7 @@ ciò che manca si mostra come "In arrivo".
   Prima di pubblicarli per un cliente, ogni racconto va riletto da un madrelingua.
 - Esercizi Milepost (`shell/exercises.js`, uguali in tutti i corsi): ricomponi la frase (`ord`, con tessere-trappola `x` e la variante
   «ascolta e ricomponi» `ear`), completa scegliendo (`gap`), trova l'errore tipico di chi parla la lingua di partenza (`err`),
-  costruisci il carattere (`chr`, cinese e giapponese), rispondi nel dialogo (`rep`), riconosci il tono (`tone`, cinese).
+  costruisci il carattere (`chr`, cinese e giapponese), rispondi nel dialogo (`rep`, la battuta porta sempre la traduzione `tr` nella lingua di chi studia), riconosci il tono (`tone`, cinese).
   Contenuti per lezione in `courses/<id>/src/drills.js`; `node tools/drills_check.js <id>` controlla forma, tessere e (cinese)
   i cambi di tono di 不 e 一. Nelle spiegazioni il giapponese va scritto a parole separate da spazi, come nel resto del corso.
 - Gradualità: `node tools/progress_check.js <id> [--words] [--rules]` misura lezione per lezione parole nuove, lunghezza delle
@@ -112,7 +112,7 @@ ciò che manca si mostra come "In arrivo".
   ritorno (1, 3, 7, 16, 37, 85, 180 giorni; se sbagliata torna domani). Lo usano flashcard, ripasso del giorno («Oggi» mostra
   quante parole sono in scadenza) e quiz delle parole; la scheda «La tua memoria» mostra parole in ripasso, consolidate e
   percentuale di ricordo misurata dopo 7+ giorni. Dati in `<storageKey>-srs`. Ogni lezione dalla seconda comincia con la
-  tappa «Parole di prima» (10 parole delle lezioni precedenti: prima quelle in scadenza, poi 1, 2, 4 e 8 lezioni indietro).
+  tappa «Parole e frasi di prima» (10 parole delle lezioni precedenti: prima quelle in scadenza, poi 1, 2, 4 e 8 lezioni indietro; poi 4 frasi delle stesse lezioni: battute dei dialoghi da capire ascoltando ed esercizi di frase, `recPhrases` in `shell/srs.js`).
 - Vocabolario d'esame: le liste parole coprono il JLPT N5 (ja-it, ~92% della lista N5 di open-anki-jlpt-decks), l'HSK 2.0
   livelli 1–2 (zh-it, 100%/99%), le parole più frequenti utili (fr-it, it-zh, it-es) e il lessico di base A1–A2 (en-it,
   es-it, de-it: per il tedesco ~93% di una lista di base di 750 parole sul modello delle liste Goethe A1–A2). Verifica: `cover.js`/`freq.js` nello
