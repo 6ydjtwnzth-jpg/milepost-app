@@ -131,9 +131,12 @@ ciò che manca si mostra come "In arrivo".
   (spiegato in l2) e fino a l17 le regole hanno una nota «Tra amici» con la forma informale.
 - Appunti su iPad (`shell/notes.js`, stili `.mpn-…` in `shell/course-app.css`, in tutti i corsi): pulsante giallo col quadernino,
   il quaderno si affianca a destra (stile Split View: corso e appunti usabili insieme, `html.mpn-on` sposta le parti fisse).
-  Una pagina per lezione più una generale, che segue la lezione aperta; penna (Apple Pencil; il dito disegna finché non si usa la
-  Pencil, poi scorre), evidenziatore, gomma a tratti, testo, 3 colori dai token, annulla; parole prese dal fumetto del corso.
-  Dati in `<storageKey>-notes` (tratti in uno spazio largo 400, così la pagina si adatta). `?ipad=1` lo attiva per prova.
+  Una pagina per lezione più una generale, che segue la lezione aperta. Strumenti: matita (grana), penna (sente la pressione
+  della Apple Pencil), evidenziatore (trasparenza uniforme, sotto l'inchiostro, si raddrizza da solo), gomma vera (cancella i
+  pixel), linea o freccia, testo; 8 colori (token, più `--mpn-orange`/`--mpn-purple`), spessore a cursore, annulla/ripeti.
+  Il dito disegna finché non si usa la Pencil, poi scorre. Due canvas (evidenziatore sotto, inchiostro sopra); la gomma è un
+  tratto che cancella entrambi, in ordine. Parole prese dal fumetto del corso. Dati in `<storageKey>-notes` (tratti in uno
+  spazio largo 400, così la pagina si adatta; riletti all'apertura se non c'è nulla da salvare). `?ipad=1` lo attiva per prova.
 - Account e salvataggio dei progressi: `shell/sync.js` (nessuna libreria: parla con Supabase via REST), configurazione in
   `shell/sync-config.js` (vuota = niente account in app), schema e regole in `supabase/schema.sql`, guida in `supabase/README.md`.
   Accesso con codice di 6 cifre via email. Si sincronizzano le chiavi `milepost-…` e quelle dei corsi (storageKey…), tranne
