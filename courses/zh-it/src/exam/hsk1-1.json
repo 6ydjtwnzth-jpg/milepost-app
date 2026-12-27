@@ -39,7 +39,7 @@
    "M": "男："
   },
   "passText": "Si supera con 120 punti su 200: ascolto e lettura valgono 100 punti ciascuno e si sommano.",
-  "notOfficial": "Simulazione nel formato attuale dell'HSK 1 (40 domande), non un test ufficiale: il punteggio è una stima. Dal 13 dicembre 2026 arriva il nuovo HSK 3.0; il formato ufficiale del livello 1 non è ancora stato pubblicato.",
+  "notOfficial": "Simulazione nel formato dell'HSK 1 usato fino al 2026 (40 domande), non un test ufficiale: il punteggio è una stima. Dal 13 dicembre 2026 è in vigore il nuovo HSK 3.0 (circa 300 parole per il livello 1): prima di iscriverti controlla il formato della tua sessione su chinesetest.cn.",
   "note": "Come sul foglio dell'HSK 1, sopra i caratteri c'è il pinyin. All'esame vero le immagini sono foto."
  },
  "sections": [

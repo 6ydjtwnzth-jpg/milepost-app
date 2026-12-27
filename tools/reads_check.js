@@ -20,11 +20,11 @@ function known(upto){const k=new Set(),n=order.indexOf(upto);
 let bad=0;
 READS.forEach(r=>{const k=known(r.after),gl=new Set((r.gloss||[]).map(g=>IT?g[0].toLowerCase():surf(g[0]))),seen=new Map();
   r.lines.forEach(l=>words(l[0]).forEach(w=>seen.set(w,(seen.get(w)||0)+1)));
-  const tot=[...seen.values()].reduce((a,b)=>a+b,0),unk=[...seen.keys()].filter(w=>!k.has(w)&&!gl.has(w)),
+  const tot=[...seen.values()].reduce((a,b)=>a+b,0),unk=[...seen.keys()].filter(w=>!k.has(w)&&!gl.has(w)&&!(IT&&w.length===1)),
     unkN=unk.reduce((a,w)=>a+seen.get(w),0),glN=[...seen.keys()].filter(w=>gl.has(w)&&!k.has(w)).reduce((a,w)=>a+seen.get(w),0);
   console.log(`\n# ${r.id} (dopo ${r.after}) · ${r.lines.length} frasi · ${tot} parole · note ${glN} · nuove senza nota ${unkN} (${(100*(tot-unkN-glN)/tot).toFixed(1)}% già viste)`);
   if(unk.length)console.log('  da controllare:',unk.join(' · '));
-  const gUnused=[...gl].filter(g=>!seen.has(g));if(gUnused.length)console.log('  note non usate:',gUnused.join(' · '));
+  const text=r.lines.map(l=>String(l[0]).toLowerCase()).join(' '),gUnused=[...gl].filter(g=>!seen.has(g)&&!(/[\s-]/.test(g)&&text.includes(g)));if(gUnused.length)console.log('  note non usate:',gUnused.join(' · '));
   (r.q||[]).forEach((q,i)=>{if(!(q.a>=0&&q.a<q.o.length)){console.log('  domanda',i,'senza risposta valida');bad++}});
 });
 process.exit(bad?1:0);
