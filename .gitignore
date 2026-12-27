@@ -5,3 +5,4 @@ android/.gradle/
 android/**/build/
 android/local.properties
 android/app/src/francese/assets/site/
+android/app/src/giapponese/assets/site/

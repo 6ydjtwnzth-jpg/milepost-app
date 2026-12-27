@@ -29,6 +29,14 @@ il sito, non scarica niente e funziona senza connessione fin dal primo avvio. Ni
   Download: https://github.com/6ydjtwnzth-jpg/milepost-app/releases/download/android-francese/milepost-francese-beta.apk
 - Gli aggiornamenti dei contenuti arrivano solo con un nuovo APK.
 
+## App con il solo corso di giapponese (beta)
+Variante `giapponese` (`app.milepost.giapponese`, nome «Milepost Giapponese»): come quella di francese, ma con dentro solo il
+corso di giapponese per italiani (lezioni, kana, audio, esame JLPT N5). Si installa accanto alle altre e funziona senza connessione.
+- Il sito lo prepara `python3 tools/standalone.py ja-it android/app/src/giapponese/assets/site`; i caratteri giapponesi usano
+  il font di sistema di Android (in `standalone/fonts` c'è solo la parte latina di Noto Sans JP).
+- La costruisce `.github/workflows/android-giapponese.yml` (a ogni modifica del corso di giapponese o dell'app).
+  Download: https://github.com/6ydjtwnzth-jpg/milepost-app/releases/download/android-giapponese/milepost-giapponese-beta.apk
+
 ## Limiti di questa versione di prova
 - È firmata con una chiave di prova (`app/milepost-test.jks`, password nel codice): va bene per installarla a mano,
   **non** per il Play Store. Per il Play Store serve una chiave di caricamento segreta (secret del repository) e un
