@@ -1,0 +1,795 @@
+{
+ "id": "b1-1",
+ "exam": "b1",
+ "title": "Prova 1",
+ "it": "CILS B1 के प्रारूप में अभ्यास, बंदरगाह और जहाज़ की कुछ स्थितियों के साथ: सुनना, पढ़ना और भाषा की संरचनाएँ।",
+ "scheme": {
+  "name": "CILS B1",
+  "total": 60,
+  "pass": 33,
+  "lang": "it",
+  "plays": 2,
+  "opts": "abc",
+  "part": "Prova n. ",
+  "groups": [
+   {
+    "id": "ascolto",
+    "label": "सुनकर समझना · Ascolto",
+    "max": 20,
+    "min": 11
+   },
+   {
+    "id": "lettura",
+    "label": "पढ़कर समझना · Lettura",
+    "max": 20,
+    "min": 11
+   },
+   {
+    "id": "strutture",
+    "label": "भाषा की संरचना · Strutture",
+    "max": 20,
+    "min": 11
+   }
+  ],
+  "skills": {
+   "listening": [
+    "सुनकर समझना",
+    "Ascolto"
+   ],
+   "reading": [
+    "पढ़कर समझना",
+    "Comprensione della lettura"
+   ],
+   "grammar": [
+    "संवाद की संरचनाएँ",
+    "Strutture di comunicazione"
+   ]
+  },
+  "who": {
+   "N": "",
+   "F": "महिला: ",
+   "M": "पुरुष: "
+  },
+  "passText": "हर हिस्सा 20 अंक का है और हर हिस्से में कम से कम 11 चाहिए (अनुमानित सीमा: परीक्षा केंद्र के प्रकाशित नियम लागू होते हैं)। लिखना और बोलना अलग से अभ्यास किए जाते हैं।",
+  "notOfficial": "यह CILS B1 के प्रारूप में एक अभ्यास है, आधिकारिक परीक्षा नहीं: अंक सिर्फ़ अनुमान हैं। असली परीक्षा में लिखना और बोलना भी है, जिन्हें परीक्षक जाँचते हैं।",
+  "note": "असली परीक्षा की तरह, सवाल और निर्देश इतालवी में हैं। ज़रूरत हो तो निर्देश हिंदी में देखने के लिए «अनुवाद» दबाएँ।"
+ },
+ "sections": [
+  {
+   "id": "ascolto",
+   "jp": "Ascolto",
+   "it": "सुनकर समझना",
+   "min": 30,
+   "score": "ascolto",
+   "listen": true,
+   "parts": [
+    {
+     "n": 1,
+     "label": "Prova n. 1",
+     "skill": "listening",
+     "kind": "dialoghi",
+     "inst": "Ascolta i dialoghi e scegli la risposta giusta.",
+     "itInst": "संवाद सुनिए और सही जवाब चुनिए।",
+     "items": [
+      {
+       "script": [
+        [
+         "F",
+         "Pronto, studio dentistico Bianchi? Vorrei spostare l'appuntamento di giovedì."
+        ],
+        [
+         "M",
+         "Certo, signora. Le andrebbe bene venerdì alle undici, oppure preferisce lunedì pomeriggio?"
+        ],
+        [
+         "F",
+         "Venerdì purtroppo lavoro. Lunedì alle quattro va benissimo."
+        ]
+       ],
+       "q": "Quando sarà il nuovo appuntamento?",
+       "o": [
+        "Giovedì alle quattro.",
+        "Venerdì alle undici.",
+        "Lunedì pomeriggio."
+       ],
+       "a": 2,
+       "e": "शुक्रवार को वह काम करती है, इसलिए सोमवार दोपहर चार बजे चुनती है। spostare l'appuntamento = मिलने का समय बदलना।"
+      },
+      {
+       "script": [
+        [
+         "M",
+         "Allora, com'è andato il colloquio?"
+        ],
+        [
+         "F",
+         "Mah, non lo so. Le domande erano facili, ma mi hanno chiesto se parlo tedesco, e io lo studio solo da tre mesi."
+        ],
+        [
+         "M",
+         "Dai, vedrai che ti richiamano."
+        ]
+       ],
+       "q": "Che cosa preoccupa la donna?",
+       "o": [
+        "Le domande erano difficili.",
+        "Non sa ancora bene il tedesco.",
+        "È arrivata tardi al colloquio."
+       ],
+       "a": 1,
+       "e": "सवाल आसान थे, पर वह जर्मन सिर्फ़ तीन महीने से सीख रही है। colloquio = नौकरी का इंटरव्यू।"
+      },
+      {
+       "script": [
+        [
+         "F",
+         "Hai visto che il Comune ha chiuso il centro alle macchine la domenica?"
+        ],
+        [
+         "M",
+         "Sì. All'inizio ero contrario, ma adesso mi piace: si respira meglio e i bambini giocano in piazza. Peccato per i negozi, che dicono di vendere meno."
+        ]
+       ],
+       "q": "Che cosa pensa adesso l'uomo della chiusura del centro?",
+       "o": [
+        "È d'accordo.",
+        "È contrario.",
+        "Pensa che sia un problema per i bambini."
+       ],
+       "a": 0,
+       "e": "«पहले मैं ख़िलाफ़ था, पर अब मुझे अच्छा लगता है»: ma (पर) के बाद वाली बात असली राय है।"
+      },
+      {
+       "script": [
+        [
+         "M",
+         "Scusi, per rinnovare il permesso di soggiorno devo venire qui?"
+        ],
+        [
+         "F",
+         "No, qui facciamo solo la carta d'identità. Per il permesso deve andare all'ufficio postale con il kit: poi la chiamano dalla Questura."
+        ]
+       ],
+       "q": "Dove deve andare prima l'uomo?",
+       "o": [
+        "In Questura.",
+        "All'ufficio postale.",
+        "In Comune."
+       ],
+       "a": 1,
+       "e": "पहले डाकघर (ufficio postale) जाना है, किट लेकर; बाद में Questura (पुलिस दफ़्तर) से बुलावा आता है।"
+      },
+      {
+       "script": [
+        [
+         "F",
+         "Ti trovi bene nella casa nuova?"
+        ],
+        [
+         "M",
+         "Benissimo. È più piccola di quella di prima, ma c'è tanta luce e sono a dieci minuti dal lavoro. L'unico problema è il rumore del traffico la mattina."
+        ]
+       ],
+       "q": "Qual è l'aspetto negativo della casa nuova?",
+       "o": [
+        "È piccola e buia.",
+        "È lontana dal lavoro.",
+        "C'è rumore la mattina."
+       ],
+       "a": 2,
+       "e": "L'unico problema = अकेली परेशानी: सुबह ट्रैफ़िक का शोर। घर में रोशनी है और काम पास है।"
+      },
+      {
+       "script": [
+        [
+         "M",
+         "Hai già deciso che cosa fai quest'estate?"
+        ],
+        [
+         "F",
+         "Volevo andare in Sicilia con mia sorella, ma lei ad agosto non riesce a prendere le ferie. Quindi forse vado a settembre, che costa anche meno."
+        ]
+       ],
+       "q": "Perché la donna forse partirà a settembre?",
+       "o": [
+        "Perché ad agosto la sorella lavora.",
+        "Perché ad agosto fa troppo caldo.",
+        "Perché a settembre ha più giorni di ferie."
+       ],
+       "a": 0,
+       "e": "बहन को अगस्त में छुट्टी नहीं मिल रही (non riesce a prendere le ferie), इसलिए वह शायद सितंबर में जाएगी।"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "label": "Prova n. 2",
+     "skill": "listening",
+     "kind": "annunci e messaggi",
+     "inst": "Ascolta gli annunci e i messaggi e scegli la risposta giusta.",
+     "itInst": "घोषणाएँ और संदेश सुनिए और सही जवाब चुनिए।",
+     "items": [
+      {
+       "script": [
+        [
+         "N",
+         "Gentili clienti, vi informiamo che da lunedì tre marzo il supermercato cambia orario: dal lunedì al sabato apriremo alle otto e chiuderemo alle ventuno. La domenica resteremo aperti solo la mattina, fino alle tredici."
+        ]
+       ],
+       "q": "Che cosa succede la domenica dal tre marzo?",
+       "o": [
+        "Il supermercato resta chiuso.",
+        "Il supermercato chiude all'una.",
+        "Il supermercato apre alle otto di sera."
+       ],
+       "a": 1,
+       "e": "रविवार को सिर्फ़ सुबह खुला रहेगा, तेरह बजे (दोपहर एक बजे) तक।"
+      },
+      {
+       "script": [
+        [
+         "F",
+         "Ciao Marco, sono Giulia. Senti, stasera non riesco a venire al cinema: mi hanno chiesto di fare un turno in più al ristorante. Ti va se ci andiamo sabato? Fammi sapere. Un bacio!"
+        ]
+       ],
+       "q": "Perché Giulia telefona?",
+       "o": [
+        "Per invitare Marco al ristorante.",
+        "Per rimandare l'appuntamento di stasera.",
+        "Per chiedere a Marco di lavorare sabato."
+       ],
+       "a": 1,
+       "e": "आज रात उसे एक और शिफ़्ट करनी है, इसलिए सिनेमा शनिवार को चलने को कहती है। Ti va se…? = …चलेगा?"
+      },
+      {
+       "script": [
+        [
+         "N",
+         "Domani sul nord Italia è previsto tempo instabile, con piogge anche forti in mattinata, soprattutto in Liguria e in Piemonte. Dal pomeriggio il cielo si rasserenerà. Al centro e al sud, sole e temperature in aumento."
+        ]
+       ],
+       "q": "Che tempo farà domani pomeriggio al nord?",
+       "o": [
+        "Pioverà forte.",
+        "Farà molto caldo.",
+        "Il tempo migliorerà."
+       ],
+       "a": 2,
+       "e": "si rasserenerà = आसमान साफ़ हो जाएगा: सुबह बारिश, दोपहर से मौसम बेहतर।"
+      },
+      {
+       "script": [
+        [
+         "M",
+         "Attenzione, a tutto l'equipaggio: domani alle dieci ci sarà un'esercitazione di abbandono nave. Al segnale, presentatevi al vostro punto di riunione con il giubbotto di salvataggio. Chi è di turno in sala macchine resta al suo posto."
+        ]
+       ],
+       "q": "Che cosa deve fare domani chi non è di turno in sala macchine?",
+       "o": [
+        "Andare al punto di riunione con il giubbotto.",
+        "Restare in cabina.",
+        "Andare in sala macchine."
+       ],
+       "a": 0,
+       "e": "esercitazione = ड्रिल (अभ्यास)। संकेत पर अपने punto di riunione (इकट्ठा होने की जगह) पर लाइफ़ जैकेट के साथ जाना है; इंजन रूम में ड्यूटी वाले अपनी जगह रहते हैं।"
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "label": "Prova n. 3",
+     "skill": "listening",
+     "kind": "intervista",
+     "inst": "Ascolta l'intervista a Lucia Ferri e scegli la risposta giusta.",
+     "itInst": "Lucia Ferri का इंटरव्यू सुनिए और सही जवाब चुनिए।",
+     "items": [
+      {
+       "script": [
+        [
+         "M",
+         "Oggi siamo con Lucia Ferri, che due anni fa ha lasciato il suo lavoro in banca per aprire un negozio di biciclette usate. Lucia, perché questa scelta?"
+        ],
+        [
+         "F",
+         "Lavoravo in banca da quindici anni e mi annoiavo. Ho sempre avuto la passione per la bicicletta: da ragazza riparavo quelle dei miei amici. Così ho deciso di provarci."
+        ]
+       ],
+       "q": "Che lavoro faceva prima Lucia?",
+       "o": [
+        "Lavorava in un negozio di biciclette.",
+        "Lavorava in banca.",
+        "Insegnava in una scuola."
+       ],
+       "a": 1,
+       "e": "वह पंद्रह साल से बैंक में काम करती थी।"
+      },
+      {
+       "script": [
+        [
+         "M",
+         "Non ha avuto paura?"
+        ],
+        [
+         "F",
+         "Moltissima! I primi sei mesi sono stati difficili: guadagnavo poco e lavoravo anche la domenica. Mio marito mi ha aiutata molto."
+        ]
+       ],
+       "q": "Com'è stato l'inizio?",
+       "o": [
+        "Difficile, perché guadagnava poco.",
+        "Facile, perché aveva molti clienti.",
+        "Tranquillo, perché la domenica era chiuso."
+       ],
+       "a": 0,
+       "e": "पहले छह महीने मुश्किल थे: कमाई कम थी और रविवार को भी काम करती थी।"
+      },
+      {
+       "script": [
+        [
+         "M",
+         "E adesso come va?"
+        ],
+        [
+         "F",
+         "Bene. I clienti sono soprattutto studenti e pensionati. Molti mi portano biciclette vecchie, che io sistemo e rivendo."
+        ]
+       ],
+       "q": "Chi sono i clienti principali?",
+       "o": [
+        "Turisti e sportivi.",
+        "Famiglie con bambini.",
+        "Studenti e pensionati."
+       ],
+       "a": 2,
+       "e": "ज़्यादातर छात्र और पेंशन पाने वाले बुज़ुर्ग (pensionati)।"
+      },
+      {
+       "script": [
+        [
+         "M",
+         "So che organizza anche dei corsi."
+        ],
+        [
+         "F",
+         "Sì, il sabato mattina tengo un piccolo corso per insegnare le riparazioni più semplici."
+        ]
+       ],
+       "q": "Che cosa fa Lucia il sabato mattina?",
+       "o": [
+        "Chiude il negozio.",
+        "Insegna a riparare le biciclette.",
+        "Va a comprare biciclette vecchie."
+       ],
+       "a": 1,
+       "e": "शनिवार सुबह वह आसान मरम्मत सिखाने का छोटा कोर्स करती है।"
+      },
+      {
+       "script": [
+        [
+         "M",
+         "Che consiglio darebbe a chi vuole cambiare lavoro?"
+        ],
+        [
+         "F",
+         "Di non avere fretta. Prima di lasciare il posto fisso, io ho risparmiato per tre anni e ho seguito un corso di gestione d'impresa."
+        ]
+       ],
+       "q": "Che consiglio dà Lucia?",
+       "o": [
+        "Di prepararsi bene prima di cambiare lavoro.",
+        "Di lasciare subito il posto fisso.",
+        "Di chiedere un prestito alla banca."
+       ],
+       "a": 0,
+       "e": "Di non avere fretta = जल्दबाज़ी मत करो: उसने तीन साल बचत की और कोर्स किया।"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lettura",
+   "jp": "Comprensione della lettura",
+   "it": "पढ़कर समझना",
+   "min": 50,
+   "score": "lettura",
+   "parts": [
+    {
+     "n": 1,
+     "label": "Prova n. 1",
+     "skill": "reading",
+     "kind": "articolo",
+     "inst": "Leggi l'articolo e scegli la risposta giusta.",
+     "itInst": "लेख पढ़िए और सही जवाब चुनिए।",
+     "text": "Lavorare da casa: una rivoluzione a metà\n\nFino a pochi anni fa, in Italia lavorare da casa era un privilegio per pochi. Oggi, secondo una ricerca recente, circa tre milioni e mezzo di persone lavorano da casa almeno un giorno alla settimana. Ma come si trovano?\nPer molti il vantaggio principale è il tempo: chi abita lontano dall'ufficio risparmia anche due ore al giorno di viaggio e può dedicarle alla famiglia o allo sport. Elena, 38 anni, impiegata in un'agenzia di assicurazioni a Milano, racconta: «Prima uscivo di casa alle sette e tornavo alle otto di sera. Adesso il martedì e il giovedì lavoro dalla cucina e la mattina accompagno mia figlia a scuola».\nNon mancano però i problemi. Molti lavoratori dicono di sentirsi soli e di fare fatica a staccare: il computer è sempre lì e si finisce per rispondere alle email anche la sera. «All'inizio lavoravo più di prima», ammette Paolo, programmatore di Bologna. «Poi ho deciso di avere orari fissi e di chiudere la porta dello studio alle sei».\nAnche le aziende stanno cambiando idea. Alcune hanno visto che i dipendenti sono più soddisfatti e si ammalano meno; altre preferiscono che tutti tornino in ufficio, perché pensano che lavorare insieme aiuti a far nascere nuove idee. La soluzione più diffusa sembra quella di mezzo: qualche giorno a casa e qualche giorno in ufficio.",
+     "items": [
+      {
+       "q": "Quante persone lavorano da casa almeno un giorno alla settimana?",
+       "o": [
+        "Pochi privilegiati.",
+        "Circa tre milioni e mezzo.",
+        "La maggior parte degli italiani."
+       ],
+       "a": 1,
+       "e": "पहला पैराग्राफ़: लगभग 35 लाख लोग (tre milioni e mezzo = साढ़े तीन मिलियन)। «कुछ लोगों का विशेषाधिकार» पहले की बात थी।"
+      },
+      {
+       "q": "Che cosa è cambiato nella vita di Elena?",
+       "o": [
+        "Ha più tempo per la figlia.",
+        "Lavora in un'altra città.",
+        "Esce di casa alle sette."
+       ],
+       "a": 0,
+       "e": "अब वह सुबह बेटी को स्कूल छोड़ती है; सात बजे निकलना पहले की आदत थी (uscivo = निकलती थी)।"
+      },
+      {
+       "q": "Qual è uno dei problemi del lavoro da casa?",
+       "o": [
+        "Il computer non funziona bene.",
+        "Si guadagna di meno.",
+        "È difficile smettere di lavorare."
+       ],
+       "a": 2,
+       "e": "fare fatica a staccare = काम बंद करना मुश्किल होना: रात को भी ईमेल का जवाब देते हैं।"
+      },
+      {
+       "q": "Che cosa ha fatto Paolo per risolvere il problema?",
+       "o": [
+        "Ha cambiato lavoro.",
+        "Si è dato orari fissi.",
+        "È tornato in ufficio."
+       ],
+       "a": 1,
+       "e": "उसने तय समय रखने और छह बजे कमरे का दरवाज़ा बंद करने का फ़ैसला किया।"
+      },
+      {
+       "q": "Perché alcune aziende vogliono che i dipendenti tornino in ufficio?",
+       "o": [
+        "Perché a casa si ammalano di più.",
+        "Perché a casa lavorano troppo.",
+        "Perché lavorare insieme fa nascere idee."
+       ],
+       "a": 2,
+       "e": "उनका मानना है कि साथ काम करने से नए विचार आते हैं। ध्यान दें: pensano che के बाद congiuntivo (aiuti) आता है।"
+      },
+      {
+       "q": "Qual è, secondo il testo, la soluzione più diffusa?",
+       "o": [
+        "Alternare casa e ufficio.",
+        "Lavorare solo in ufficio.",
+        "Lavorare solo da casa."
+       ],
+       "a": 0,
+       "e": "बीच का रास्ता: कुछ दिन घर से, कुछ दिन दफ़्तर से।"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "label": "Prova n. 2",
+     "skill": "reading",
+     "kind": "avvisi e annunci",
+     "inst": "Leggi gli avvisi e scegli la risposta giusta.",
+     "itInst": "सूचनाएँ पढ़िए और सही जवाब चुनिए।",
+     "items": [
+      {
+       "text": "AVVISO AL PERSONALE DI BORDO — Nel porto di Genova la nave resterà ferma da martedì alle 14 a mercoledì alle 18. Il personale libero dal servizio può scendere a terra con il badge, ma deve rientrare entro le 23. Chi non rientra in tempo dovrà spiegarlo al comandante.",
+       "q": "Che cosa deve fare chi scende a terra a Genova?",
+       "o": [
+        "Tornare a bordo entro le 23.",
+        "Chiedere il permesso al comandante.",
+        "Restare a terra fino a mercoledì."
+       ],
+       "a": 0,
+       "e": "जो ड्यूटी पर नहीं है वह badge के साथ उतर सकता है, पर रात 11 बजे (le 23) तक लौटना है। rientrare = वापस आना।"
+      },
+      {
+       "text": "CONDOMINIO DI VIA VERDI 12 — Giovedì 10, dalle 8 alle 12, mancherà l'acqua per lavori alle tubature. Si consiglia di tenere chiusi i rubinetti fino alla fine dei lavori. L'amministratore",
+       "q": "Che cosa succede giovedì mattina?",
+       "o": [
+        "Non ci sarà l'acqua per alcune ore.",
+        "L'amministratore farà una riunione.",
+        "Bisogna lasciare aperti i rubinetti."
+       ],
+       "a": 0,
+       "e": "mancherà l'acqua = 8 से 12 बजे तक पानी नहीं आएगा; नल बंद रखने हैं।"
+      },
+      {
+       "text": "BIBLIOTECA COMUNALE — Da febbraio arriva il prestito digitale: con la tessera della biblioteca puoi scaricare gratis e-book e giornali sul telefono. Per attivare il servizio serve un indirizzo email. Informazioni al banco prestiti.",
+       "q": "Che cosa serve per usare il prestito digitale?",
+       "o": [
+        "Pagare un abbonamento.",
+        "Comprare un telefono nuovo.",
+        "La tessera della biblioteca e un'email."
+       ],
+       "a": 2,
+       "e": "लाइब्रेरी कार्ड (tessera) से मुफ़्त है; चालू करने के लिए ईमेल पता चाहिए।"
+      },
+      {
+       "text": "FARMACIA DI TURNO — Questa notte è aperta la Farmacia San Marco, corso Italia 45. Per le ricette urgenti suonare il campanello. Supplemento notturno: 7,50 euro.",
+       "q": "Di notte, per avere un farmaco urgente con la ricetta…",
+       "o": [
+        "si suona il campanello e si paga un supplemento.",
+        "si telefona alla farmacia.",
+        "si torna il giorno dopo."
+       ],
+       "a": 0,
+       "e": "घंटी (campanello) बजानी है और रात का अतिरिक्त शुल्क 7,50 यूरो देना है।"
+      },
+      {
+       "text": "CORSO DI ITALIANO PER STRANIERI — Livello B1, martedì e giovedì 18:30–20:30, da ottobre a maggio. Il corso è gratuito per chi ha il permesso di soggiorno. Alla fine si può fare l'esame CILS. Iscrizioni entro il 30 settembre nella segreteria del CPIA.",
+       "q": "Chi non paga il corso?",
+       "o": [
+        "Chi si iscrive prima del 30 settembre.",
+        "Chi ha il permesso di soggiorno.",
+        "Chi fa l'esame CILS."
+       ],
+       "a": 1,
+       "e": "जिनके पास permesso di soggiorno (रहने का परमिट) है, उनके लिए मुफ़्त।"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "strutture",
+   "jp": "Analisi delle strutture di comunicazione",
+   "it": "भाषा की संरचनाएँ",
+   "min": 60,
+   "score": "strutture",
+   "parts": [
+    {
+     "n": 1,
+     "label": "Prova n. 1",
+     "skill": "grammar",
+     "kind": "testo da completare",
+     "inst": "Leggi la lettera e scegli la parola giusta per ogni spazio.",
+     "itInst": "पत्र पढ़िए और हर ख़ाली जगह के लिए सही शब्द चुनिए।",
+     "text": "Cara Sofia,\nscusa se non ti scrivo (1) ＿＿ tanto tempo, ma in questi mesi sono stata molto impegnata. A settembre ho cominciato un nuovo lavoro in un hotel del centro: (2) ＿＿ occupo della reception e parlo inglese tutto il giorno. All'inizio ero un po' nervosa, perché non (3) ＿＿ mai lavorato con il pubblico, ma i colleghi sono stati gentilissimi.\nLa settimana scorsa è venuto a trovarmi mio fratello: (4) ＿＿ ho portato a vedere il lago e abbiamo mangiato in un ristorante (5) ＿＿ mi aveva consigliato una collega. Spero che anche tu (6) ＿＿ venire presto! Se vieni a dicembre, ti (7) ＿＿ ai mercatini di Natale.\nScrivimi presto e (8) ＿＿ i miei saluti ai tuoi genitori.\nUn abbraccio,\nMei",
+     "items": [
+      {
+       "q": "(1)",
+       "o": [
+        "da",
+        "fra",
+        "su"
+       ],
+       "a": 0,
+       "e": "जो बात अब तक चल रही है उसके लिए da (= …से): da tanto tempo = बहुत समय से। fra आगे के समय के लिए है।"
+      },
+      {
+       "q": "(2)",
+       "o": [
+        "mi",
+        "ci",
+        "si"
+       ],
+       "a": 0,
+       "e": "occuparsi di = …की ज़िम्मेदारी लेना: io के साथ mi occupo।"
+      },
+      {
+       "q": "(3)",
+       "o": [
+        "ho",
+        "avevo",
+        "avrei"
+       ],
+       "a": 1,
+       "e": "किसी बीती बात से भी पहले की बात के लिए trapassato: non avevo mai lavorato (= मैंने कभी काम नहीं किया था)।"
+      },
+      {
+       "q": "(4)",
+       "o": [
+        "gli",
+        "l'",
+        "ne"
+       ],
+       "a": 1,
+       "e": "portare का सीधा कर्म (भाई): lo ho portato → l'ho portato। gli = «उसको», अप्रत्यक्ष कर्म।"
+      },
+      {
+       "q": "(5)",
+       "o": [
+        "dove",
+        "cui",
+        "che"
+       ],
+       "a": 2,
+       "e": "रेस्टोरेंट consigliare का सीधा कर्म है, इसलिए che। cui के साथ preposizione चाहिए (di cui, in cui)।"
+      },
+      {
+       "q": "(6)",
+       "o": [
+        "puoi",
+        "possa",
+        "potrai"
+       ],
+       "a": 1,
+       "e": "spero che के बाद congiuntivo: tu possa (= आशा है कि तुम आ सको)।"
+      },
+      {
+       "q": "(7)",
+       "o": [
+        "portavo",
+        "ho portato",
+        "porto"
+       ],
+       "a": 2,
+       "e": "Se vieni…, ti porto… = अगर तुम आओ तो मैं तुम्हें ले चलूँगी: यहाँ वर्तमान काल भविष्य के लिए है।"
+      },
+      {
+       "q": "(8)",
+       "o": [
+        "porta",
+        "porti",
+        "portare"
+       ],
+       "a": 0,
+       "e": "tu के लिए आज्ञार्थ: porta। porti आदरसूचक Lei के लिए है।"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "label": "Prova n. 2",
+     "skill": "grammar",
+     "kind": "frasi",
+     "inst": "Scegli la forma giusta per completare la frase.",
+     "itInst": "वाक्य पूरा करने के लिए सही रूप चुनिए।",
+     "items": [
+      {
+       "q": "Se domani ＿＿ bel tempo, andiamo al mare.",
+       "o": [
+        "farebbe",
+        "fa",
+        "faceva"
+       ],
+       "a": 1,
+       "e": "असली संभावना की शर्त: se + वर्तमान काल। se के बाद condizionale (farebbe) नहीं आता।"
+      },
+      {
+       "q": "Non trovo le chiavi: le hai ＿＿ tu?",
+       "o": [
+        "visto",
+        "visti",
+        "viste"
+       ],
+       "a": 2,
+       "e": "पहले le (चाबियाँ, स्त्रीलिंग बहुवचन) आता है तो participio भी बदलता है: viste।"
+      },
+      {
+       "q": "Mi piacerebbe ＿＿ in campagna, lontano dal traffico.",
+       "o": [
+        "vivendo",
+        "vivere",
+        "vissuto"
+       ],
+       "a": 1,
+       "e": "mi piacerebbe के बाद क्रिया का मूल रूप (infinito): vivere।"
+      },
+      {
+       "q": "Penso che Marco ＿＿ ragione.",
+       "o": [
+        "abbia",
+        "avere",
+        "ha avuto"
+       ],
+       "a": 0,
+       "e": "penso che (मुझे लगता है कि) के बाद congiuntivo: abbia।"
+      },
+      {
+       "q": "Quando ero bambino, ＿＿ ogni estate dai nonni.",
+       "o": [
+        "sono andato",
+        "andrò",
+        "andavo"
+       ],
+       "a": 2,
+       "e": "बीते समय की आदत (हर गर्मी) के लिए imperfetto: andavo (= जाता था)।"
+      },
+      {
+       "q": "Il libro di ＿＿ ti ho parlato è finalmente uscito.",
+       "o": [
+        "che",
+        "cui",
+        "quale"
+       ],
+       "a": 1,
+       "e": "parlare di: preposizione के साथ cui आता है (di cui = जिसके बारे में)।"
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "label": "Prova n. 3",
+     "skill": "grammar",
+     "kind": "verbi",
+     "inst": "Completa il testo con la forma giusta del verbo tra parentesi.",
+     "itInst": "कोष्ठक में दी गई क्रिया का सही रूप लिखकर पाठ पूरा कीजिए।",
+     "text": "L'anno scorso (1) ＿＿ (trasferirsi, io) a Torino per lavoro. I primi giorni (2) ＿＿ (essere) difficili, perché non conoscevo nessuno. Poi una vicina mi (3) ＿＿ (invitare) a cena e mi ha presentato i suoi amici. Adesso mi trovo bene, ma a volte penso che (4) ＿＿ (essere) meglio tornare al mio paese. Se un giorno (5) ＿＿ (avere) abbastanza soldi, comprerò una casa con il giardino. Intanto, ogni domenica (6) ＿＿ (fare, io) una passeggiata lungo il Po.",
+     "opts": "",
+     "items": [
+      {
+       "q": "(1)",
+       "ans": [
+        "mi sono trasferito",
+        "mi sono trasferita"
+       ],
+       "e": "निजवाचक क्रिया essere के साथ: mi sono trasferito/a।"
+      },
+      {
+       "q": "(2)",
+       "ans": [
+        "sono stati",
+        "erano"
+       ],
+       "e": "sono stati या erano दोनों चलते हैं; i primi giorni पुल्लिंग बहुवचन है।"
+      },
+      {
+       "q": "(3)",
+       "ans": [
+        "ha invitato",
+        "ha invitata"
+       ],
+       "e": "एक बार की घटना: passato prossimo, mi ha invitato (या invitata)।"
+      },
+      {
+       "q": "(4)",
+       "ans": [
+        "sia",
+        "sarebbe"
+       ],
+       "e": "penso che के बाद congiuntivo sia (sarebbe भी सही है)।"
+      },
+      {
+       "q": "(5)",
+       "ans": [
+        "avrò",
+        "ho"
+       ],
+       "e": "मुख्य वाक्य भविष्य में है (comprerò), इसलिए se un giorno avrò (बोलचाल में ho भी)।"
+      },
+      {
+       "q": "(6)",
+       "ans": [
+        "faccio"
+       ],
+       "e": "हर रविवार की आदत: वर्तमान काल faccio (fare अनियमित है)।"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "practice": [
+  {
+   "kind": "Produzione scritta",
+   "time": "60 min",
+   "task": "Scrivi una lettera a un amico: racconta un cambiamento importante nella tua vita (lavoro, casa, città) e come ti senti adesso (80–100 parole).",
+   "tr": "लिखना: किसी दोस्त को पत्र लिखिए: अपनी ज़िंदगी का कोई बड़ा बदलाव (काम, घर, शहर) और अब आप कैसा महसूस करते हैं (80–100 शब्द)।",
+   "model": "Caro Luca, ti scrivo per darti una bella notizia: da due mesi abito a Bologna! Ho trovato lavoro in una ditta di trasporti e mi sono trasferito a febbraio. All'inizio è stato difficile, perché non conoscevo nessuno e la casa era vuota. Adesso però mi trovo molto bene: i colleghi sono simpatici e il sabato andiamo a mangiare insieme. Mi manca un po' la mia città, ma sono contento della scelta. Quando vieni a trovarmi? Ti porto a vedere il centro. Un abbraccio, Ravi"
+  },
+  {
+   "kind": "Produzione scritta",
+   "time": "60 min",
+   "task": "Sul giornale del tuo quartiere hai letto che il Comune vuole chiudere la biblioteca. Scrivi un'email al giornale e di' che cosa ne pensi (80–100 parole).",
+   "tr": "लिखना: मोहल्ले के अख़बार में आपने पढ़ा कि Comune लाइब्रेरी बंद करना चाहता है। अख़बार को ईमेल लिखकर अपनी राय बताइए (80–100 शब्द)।",
+   "model": "Gentile redazione, ho letto che il Comune vuole chiudere la biblioteca di via Dante e non sono d'accordo. Per molte persone la biblioteca è l'unico posto tranquillo dove studiare. Io ci vado tre volte alla settimana per prepararmi all'esame di italiano, e lì ho conosciuto altri stranieri e molti italiani. Penso che il Comune debba trovare un'altra soluzione, per esempio ridurre l'orario invece di chiudere. Spero che il vostro giornale possa aiutarci a far sentire la nostra voce. Cordiali saluti, Ravi Kumar"
+  },
+  {
+   "kind": "Produzione orale",
+   "time": "2–3 min",
+   "task": "Parla di un viaggio o di un'esperienza che ricordi con piacere: che cosa è successo e perché è importante per te.",
+   "tr": "बोलना: किसी यात्रा या अनुभव के बारे में बताइए जो आपको अच्छा लगता है: क्या हुआ और वह आपके लिए क्यों ज़रूरी है।",
+   "model": "Tre anni fa sono andato a Napoli con due amici. Era la prima volta che viaggiavo in Italia senza la mia famiglia. Abbiamo dormito in un piccolo albergo vicino al porto e ogni sera mangiavamo la pizza in un posto diverso. Un giorno ci siamo persi nei vicoli e un signore anziano ci ha accompagnati fino alla metro, parlando sempre in napoletano! È stato divertente. Questo viaggio è importante per me perché ho capito che potevo cavarmela da solo e che la gente è più gentile di quanto pensassi."
+  },
+  {
+   "kind": "Produzione orale",
+   "time": "2–3 min",
+   "task": "Dialogo: hai comprato un telefono che non funziona. Torna al negozio, spiega il problema e chiedi di cambiarlo o di avere indietro i soldi.",
+   "tr": "बोलना: आपने जो फ़ोन ख़रीदा वह काम नहीं करता। दुकान पर जाइए, समस्या बताइए और बदलने या पैसे वापस करने को कहिए।",
+   "model": "Buongiorno, ho comprato questo telefono qui sabato scorso, ma non funziona bene: la batteria si scarica in due ore e a volte lo schermo diventa nero. Ecco lo scontrino. Vorrei cambiarlo con uno nuovo, oppure avere indietro i soldi. … Capisco, però l'ho usato solo tre giorni. Potrebbe controllare se ne avete un altro uguale? … Va bene, allora lo cambio. Grazie."
+  }
+ ]
+}

@@ -23,7 +23,7 @@ ciò che manca si mostra come "In arrivo".
     `"hidden": true` nasconde dall'elenco un corso ancora in lavorazione (le sue pagine esistono, ma non si può scegliere).
   - `i18n.js`: testi dell'interfaccia (`it`, `es`, `zh`, `hi`, `tl`). L'interfaccia parla sempre la lingua di chi studia.
 - `courses/<id>/`: sorgenti di ogni corso (contenuti, motore, `build.py`).
-  - `courses/<id>/src/exam/*.json`: simulazioni d'esame nel formato reale (JLPT N5 per ja-it, HSK 1 per zh-it, CILS A2 per
+  - `courses/<id>/src/exam/*.json`: simulazioni d'esame nel formato reale (JLPT N5 e N4 per ja-it, HSK 1 e 2 per zh-it, CILS A2 e B1 per
     it-zh, it-es, it-hi e it-tl, Marlins (per gente di mare) più Cambridge A2 Key e B1 Preliminary per en-hi ed en-tl, DELF A2 e B1 per fr-it, Cambridge A2 Key e B1 Preliminary per en-it, DELE A2 e B1 per es-it,
     Goethe-Zertifikat A2 e B1 per de-it). Ogni file porta le sue regole in `scheme`: gruppi di punteggio con massimo e minimo, soglia, lingua del foglio,
     quante volte si ascolta ogni registrazione (anche per singola parte: `plays` nella parte, es. Goethe), etichette di parti e opzioni, immagini (`img`, `oi`, `pics`: icone dello
