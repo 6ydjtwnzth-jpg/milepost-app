@@ -622,11 +622,13 @@ var EXS=ZH?{start:"开始",full:"完整模拟考试",secN:function(n,m){return n
   gridT:"Rileggi con la griglia",gridN:"Criteri ripresi dalle griglie ufficiali di valutazione: spunta quelli che hai rispettato, così sai che cosa migliorare.",gridS:function(n,m){return n+" su "+m+" criteri"},gridW:IGRID(0),gridO:IGRID(1),gridB1:"Ho espresso la mia opinione e l'ho motivata con esempi.",
   practiceN:"Queste prove le valuta un esaminatore, qui non hanno punteggio. Prova a scrivere o a parlare, poi guarda l'esempio.",model:"Esempio di risposta",
   estShort:function(s,t,p){return "Stima: "+s+"/"+t+" · soglia "+p}};
-function SCH(e){if(e&&e.scheme)return e.scheme;
-  return {name:"JLPT "+String(e&&e.exam||"").toUpperCase(),total:180,pass:80,lang:"ja",plays:1,part:"もんだい",
+/* JLPT pass marks out of 180 (sectional minimums 38/120 and 19/60 for N4 and N5) */
+var JPASS={n5:80,n4:90};
+function SCH(e){if(e&&e.scheme)return e.scheme;var jp=JPASS[e&&e.exam]||80;
+  return {name:"JLPT "+String(e&&e.exam||"").toUpperCase(),total:180,pass:jp,lang:"ja",plays:1,part:"もんだい",
     groups:[{id:"lang",label:"Vocabolario, grammatica e lettura",max:120,min:38},{id:"listen",label:"Ascolto",max:60,min:19}],
     skills:{vocab:["Vocabolario e kanji","文字・語彙"],grammar:["Grammatica","文法"],reading:["Lettura","読解"],listening:["Ascolto","聴解"]},
-    passText:"Soglia per superare: 80/180, con almeno 38/120 in vocabolario, grammatica e lettura e 19/60 nell'ascolto.",
+    passText:"Soglia per superare: "+jp+"/180, con almeno 38/120 in vocabolario, grammatica e lettura e 19/60 nell'ascolto.",
     notOfficial:"Simulazione nel formato del JLPT, non un test ufficiale: il punteggio è una stima.",
     note:"Come all'esame: niente furigana, niente traduzioni sulle parole."}}
 var SKC=["green","blue","yellow","red","pink"];
@@ -652,7 +654,7 @@ function readiness(ex){var d=exStore(),sk={},sc=SCH(ex),gs={},g={},tot=0,all=tru
   ex.sections.forEach(function(s){s.parts.forEach(function(p){(gs[s.score]=gs[s.score]||{})[p.skill]=1})});
   sc.groups.forEach(function(G){var ks=Object.keys(gs[G.id]||{}),c=0,t=0,ok=ks.length>0;ks.forEach(function(k){if(!sk[k])ok=false;else{c+=sk[k][0];t+=sk[k][1]}});
     if(ok){g[G.id]=Math.round(c/t*G.max);tot+=g[G.id];if(G.min!=null&&g[G.id]<G.min)pass=false}else all=false});
-  var weak=null,wp=2;Object.keys(sk).forEach(function(k){var p=sk[k][0]/sk[k][1];if(p<wp){wp=p;weak=k}});
+  var weak=null,wp=1;Object.keys(sk).forEach(function(k){var p=sk[k][0]/sk[k][1];if(p<wp){wp=p;weak=k}});
   return {sk:sk,g:g,total:all?tot:null,pass:all&&pass&&tot>=sc.pass,weak:weak}}
 /* the exam that matches the learner's plan, or the first one */
 function curExam(planEx){var m=planEx?EXAMS.filter(function(e){return e.exam===planEx.id}):[];return m[0]||EXAMS[0]}
@@ -790,7 +792,7 @@ function vSimRes(k){var d=exStore(),a=d.att[+k];if(!a){location.replace("#/esame
     '<div class="mp-sub2">'+sc.groups.map(function(G,i){var v=r.g[G.id]||[0,0,0];
       return '<div><span>'+h(G.label)+'</span><b>'+v[2]+' / '+G.max+'</b>'+(G.min!=null?'<small>'+h(EXS.min(G.min))+'</small>':'')+pbar(v[2]/G.max,SKC[(i+1)%SKC.length],G.min!=null?G.min/G.max:null)+'</div>'}).join("")+'</div>'+
     '<p class="mp-p" style="margin-top:10px">'+h(sc.passText)+'</p></div>';
-  var weak=null,wp=2;Object.keys(r.sk).forEach(function(s){var p=r.sk[s][0]/r.sk[s][1];if(p<wp){wp=p;weak=s}});
+  var weak=null,wp=1;Object.keys(r.sk).forEach(function(s){var p=r.sk[s][0]/r.sk[s][1];if(p<wp){wp=p;weak=s}});
   html+='<h2 class="mp-h2">'+h(S.sections)+'</h2><div class="mp-card mp-skills">'+Object.keys(r.sk).map(function(s){var v=r.sk[s],L=skL(e,s);
     return '<div class="sk"><div class="t"><span>'+h(L[0])+'<i lang="'+TL+'">'+h(L[1])+'</i></span><span>'+v[0]+' / '+v[1]+'</span></div>'+pbar(v[0]/v[1],skColor(e,s))+'</div>'}).join("")+
     (weak?'<p class="mp-p" style="margin-top:12px"><b>'+h(EXS.weak(skL(e,weak)[0]))+'</b></p>':'')+'</div>';

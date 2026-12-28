@@ -159,9 +159,9 @@ def js_data():
     return ('var DLG={},EX={},VOC={},CULT={};\nvar LESSONS=' + json.dumps(lessons, ensure_ascii=False) + ';\nvar WORLDS=' + json.dumps(wl, ensure_ascii=False) + ';\n' + '\n'.join(parts) + '\n' + rd('culture.js') + '\n' + (rd('reads.js') if os.path.exists(os.path.join(SRC, 'reads.js')) else 'var READS=[];') + '\n' + (rd('drills.js') if os.path.exists(os.path.join(SRC, 'drills.js')) else '') + '\n' + (rd('wordex.js') if os.path.exists(os.path.join(SRC, 'wordex.js')) else 'var EXW={};'))
 
 def exams_js():
-    """Mock exams in the real JLPT format (src/exam/*.json), exposed to the course app as EXAMS."""
+    """Mock exams in the real JLPT format (src/exam/*.json), exposed to the course app as EXAMS, easiest level first (N5, N4)."""
     d = os.path.join(SRC, 'exam')
-    ex = [json.load(open(os.path.join(d, f), encoding='utf-8')) for f in sorted(os.listdir(d)) if f.endswith('.json')] if os.path.isdir(d) else []
+    ex = [json.load(open(os.path.join(d, f), encoding='utf-8')) for f in sorted(os.listdir(d), key=lambda f: (-int(f[1]) if f[:1] == 'n' and f[1:2].isdigit() else 0, f)) if f.endswith('.json')] if os.path.isdir(d) else []
     return 'var EXAMS=' + json.dumps(ex, ensure_ascii=False, separators=(',', ':')) + ';'
 
 
