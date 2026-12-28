@@ -1,0 +1,1208 @@
+{
+ "id": "hsk2-1",
+ "exam": "hsk2",
+ "title": "Prova 1",
+ "it": "Simulazione completa nel formato dell'HSK 2 usato fino al 2026: ascolto e lettura, 60 domande, punteggio stimato su 200.",
+ "scheme": {
+  "name": "HSK 2",
+  "total": 200,
+  "pass": 120,
+  "lang": "zh-CN",
+  "plays": 2,
+  "opts": "ABCDEF",
+  "part": "",
+  "groups": [
+   {
+    "id": "listen",
+    "label": "Ascolto · 听力",
+    "max": 100
+   },
+   {
+    "id": "read",
+    "label": "Lettura · 阅读",
+    "max": 100
+   }
+  ],
+  "skills": {
+   "listening": [
+    "Ascolto",
+    "听力"
+   ],
+   "reading": [
+    "Lettura",
+    "阅读"
+   ]
+  },
+  "who": {
+   "N": "",
+   "F": "女：",
+   "M": "男："
+  },
+  "passText": "Si supera con 120 punti su 200: ascolto e lettura valgono 100 punti ciascuno e si sommano.",
+  "notOfficial": "Simulazione nel formato dell'HSK 2 usato fino al 2026 (60 domande), non un test ufficiale: il punteggio è una stima. Dal 13 dicembre 2026 è in vigore il nuovo HSK 3.0 (circa 500 parole per il livello 2): prima di iscriverti controlla il formato della tua sessione su chinesetest.cn.",
+  "note": "Come sul foglio dell'HSK 2, sopra i caratteri c'è il pinyin. All'esame vero le immagini sono foto."
+ },
+ "sections": [
+  {
+   "id": "tingli",
+   "jp": "听力",
+   "it": "Ascolto",
+   "min": 25,
+   "score": "listen",
+   "listen": true,
+   "parts": [
+    {
+     "n": 1,
+     "label": "第一部分",
+     "skill": "listening",
+     "kind": "判断",
+     "inst": "听录音，判断图片对不对。",
+     "itInst": "Ascolta la frase e decidi se l'immagine corrisponde (✓) o no (✗).",
+     "opts": "",
+     "items": [
+      {
+       "img": "i-umbrella",
+       "script": [
+        [
+         "F",
+         "外面[Wài-mian] 下雨[xià-yǔ] 了[le] ， 我们[wǒ-men] 坐[zuò] 出租车[chū-zū-chē] 去[qù] 吧[ba] 。"
+        ]
+       ],
+       "o": [
+        "✓",
+        "✗"
+       ],
+       "a": 0,
+       "e": "下雨 = piove: l'ombrello va bene."
+      },
+      {
+       "img": "i-phone",
+       "script": [
+        [
+         "M",
+         "我[Wǒ] 每天[měi-tiān] 早上[zǎo-shang] 都[dōu] 去[qù] 跑步[pǎo-bù] 。"
+        ]
+       ],
+       "o": [
+        "✓",
+        "✗"
+       ],
+       "a": 1,
+       "e": "跑步 = correre; nell'immagine c'è un telefono."
+      },
+      {
+       "img": "i-cup",
+       "script": [
+        [
+         "F",
+         "服务员[Fú-wù-yuán] ， 请[qǐng] 给[gěi] 我[wǒ] 一[yì] 杯[bēi] 咖啡[kā-fēi] 。"
+        ]
+       ],
+       "o": [
+        "✓",
+        "✗"
+       ],
+       "a": 0,
+       "e": "一杯咖啡 = una tazza di caffè: va bene."
+      },
+      {
+       "img": "i-book",
+       "script": [
+        [
+         "M",
+         "弟弟[Dì-di] 在[zài] 房间[fáng-jiān] 里[li] 唱歌[chàng-gē] 呢[ne] 。"
+        ]
+       ],
+       "o": [
+        "✓",
+        "✗"
+       ],
+       "a": 1,
+       "e": "唱歌 = cantare; nell'immagine c'è un libro."
+      },
+      {
+       "img": "i-suitcase",
+       "script": [
+        [
+         "F",
+         "我[Wǒ] 正在[zhèng-zài] 洗[xǐ] 衣服[yī-fu] 呢[ne] 。"
+        ]
+       ],
+       "o": [
+        "✓",
+        "✗"
+       ],
+       "a": 1,
+       "e": "洗衣服 = lavare i vestiti; la valigia non c'entra."
+      },
+      {
+       "img": "i-ball",
+       "script": [
+        [
+         "M",
+         "他[Tā] 每天[měi-tiān] 下午[xià-wǔ] 都[dōu] 去[qù] 踢[tī] 足球[zú-qiú] 。"
+        ]
+       ],
+       "o": [
+        "✓",
+        "✗"
+       ],
+       "a": 0,
+       "e": "踢足球 = giocare a calcio (letteralmente «calciare il pallone»): va bene."
+      },
+      {
+       "img": "i-clock",
+       "script": [
+        [
+         "F",
+         "快[Kuài] 八[bā] 点[diǎn] 了[le] ， 我们[wǒ-men] 快[kuài] 走[zǒu] 吧[ba] ！"
+        ]
+       ],
+       "o": [
+        "✓",
+        "✗"
+       ],
+       "a": 0,
+       "e": "快八点了 = sono quasi le otto: l'orologio va bene."
+      },
+      {
+       "img": "i-lemon",
+       "script": [
+        [
+         "M",
+         "这[Zhè] 是[shì] 我[wǒ] 今天[jīn-tiān] 买[mǎi] 的[de] 羊肉[yáng-ròu] 。"
+        ]
+       ],
+       "o": [
+        "✓",
+        "✗"
+       ],
+       "a": 1,
+       "e": "羊肉 = carne di montone; nell'immagine c'è un frutto."
+      },
+      {
+       "img": "i-family",
+       "script": [
+        [
+         "F",
+         "我[Wǒ] 家[jiā] 有[yǒu] 四[sì] 口[kǒu] 人[rén] ， 我[wǒ] 是[shì] 最[zuì] 小[xiǎo] 的[de] 。"
+        ]
+       ],
+       "o": [
+        "✓",
+        "✗"
+       ],
+       "a": 0,
+       "e": "四口人 = quattro persone in famiglia: va bene. 口 è il classificatore per i membri della famiglia."
+      },
+      {
+       "img": "i-ticket",
+       "script": [
+        [
+         "M",
+         "今天[Jīn-tiān] 是[shì] 晴天[qíng-tiān] ， 不[bù] 冷[lěng] 也[yě] 不[bú] 热[rè] 。"
+        ]
+       ],
+       "o": [
+        "✓",
+        "✗"
+       ],
+       "a": 1,
+       "e": "晴天 = giornata di sole; nell'immagine c'è un biglietto."
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "label": "第二部分",
+     "skill": "listening",
+     "kind": "对话",
+     "inst": "听对话，选择与对话内容一致的图片。",
+     "itInst": "Ascolta il dialogo e scegli l'immagine giusta tra A e F.",
+     "items": [
+      {
+       "script": [
+        [
+         "F",
+         "我[Wǒ] 昨天[zuó-tiān] 晚上[wǎn-shang] 给[gěi] 你[nǐ] 打[dǎ] 了[le] 三[sān] 次[cì] 电话[diàn-huà] 。"
+        ],
+        [
+         "M",
+         "对不起[Duì-bu-qǐ] ， 我[wǒ] 那[nà] 时候[shí-hou] 在[zài] 睡觉[shuì-jiào] 。"
+        ]
+       ],
+       "oi": [
+        "i-fork",
+        "i-phone",
+        "i-ball",
+        "i-book",
+        "i-suitcase",
+        "i-cup"
+       ],
+       "a": 1,
+       "e": "Parlano di telefonate (打电话): B, il telefono."
+      },
+      {
+       "script": [
+        [
+         "M",
+         "你[Nǐ] 喜欢[xǐ-huan] 什么[shén-me] 运动[yùn-dòng] ？"
+        ],
+        [
+         "F",
+         "我[Wǒ] 喜欢[xǐ-huan] 踢[tī] 足球[zú-qiú] ， 每[měi] 个[ge] 星期六[xīng-qī-liù] 都[dōu] 踢[tī] 。"
+        ]
+       ],
+       "oi": [
+        "i-fork",
+        "i-phone",
+        "i-ball",
+        "i-book",
+        "i-suitcase",
+        "i-cup"
+       ],
+       "a": 2,
+       "e": "踢足球 = giocare a calcio: C, il pallone."
+      },
+      {
+       "script": [
+        [
+         "F",
+         "这[Zhè] 家[jiā] 饭店[fàn-diàn] 的[de] 菜[cài] 真[zhēn] 好吃[hǎo-chī] ！"
+        ],
+        [
+         "M",
+         "是[Shì] 啊[a] ， 我们[wǒ-men] 下次[xià-cì] 再[zài] 来[lái] 吧[ba] 。"
+        ]
+       ],
+       "oi": [
+        "i-fork",
+        "i-phone",
+        "i-ball",
+        "i-book",
+        "i-suitcase",
+        "i-cup"
+       ],
+       "a": 0,
+       "e": "Sono al ristorante (饭店) e il cibo è buono: A."
+      },
+      {
+       "script": [
+        [
+         "M",
+         "你[Nǐ] 什么[shén-me] 时候[shí-hou] 去[qù] 旅游[lǚ-yóu] ？"
+        ],
+        [
+         "F",
+         "下[Xià] 个[ge] 星期[xīng-qī] ， 我[wǒ] 已经[yǐ-jīng] 准备[zhǔn-bèi] 好[hǎo] 了[le] 。"
+        ]
+       ],
+       "oi": [
+        "i-fork",
+        "i-phone",
+        "i-ball",
+        "i-book",
+        "i-suitcase",
+        "i-cup"
+       ],
+       "a": 4,
+       "e": "旅游 = fare un viaggio: E, la valigia."
+      },
+      {
+       "script": [
+        [
+         "F",
+         "你[Nǐ] 在[zài] 看[kàn] 什么[shén-me] 书[shū] ？"
+        ],
+        [
+         "M",
+         "一[Yì] 本[běn] 汉语[hàn-yǔ] 书[shū] ， 是[shì] 老师[lǎo-shī] 送[sòng] 给[gěi] 我[wǒ] 的[de] 。"
+        ]
+       ],
+       "oi": [
+        "i-fork",
+        "i-phone",
+        "i-ball",
+        "i-book",
+        "i-suitcase",
+        "i-cup"
+       ],
+       "a": 3,
+       "e": "Un libro di cinese regalato dall'insegnante: D."
+      },
+      {
+       "script": [
+        [
+         "M",
+         "现在[Xiàn-zài] 几[jǐ] 点[diǎn] 了[le] ？"
+        ],
+        [
+         "F",
+         "已经[Yǐ-jīng] 十一[shí-yī] 点[diǎn] 了[le] ， 快[kuài] 去[qù] 睡觉[shuì-jiào] 吧[ba] 。"
+        ]
+       ],
+       "oi": [
+        "i-clock",
+        "i-umbrella",
+        "i-family",
+        "i-ticket",
+        "i-sun",
+        "i-lemon"
+       ],
+       "a": 0,
+       "e": "Chiede l'ora: A, l'orologio."
+      },
+      {
+       "script": [
+        [
+         "F",
+         "你[Nǐ] 家[jiā] 有[yǒu] 几[jǐ] 口[kǒu] 人[rén] ？"
+        ],
+        [
+         "M",
+         "五[Wǔ] 口[kǒu] ： 爸爸[bà-ba] 、 妈妈[mā-ma] 、 哥哥[gē-ge] 、 妹妹[mèi-mei] 和[hé] 我[wǒ] 。"
+        ]
+       ],
+       "oi": [
+        "i-clock",
+        "i-umbrella",
+        "i-family",
+        "i-ticket",
+        "i-sun",
+        "i-lemon"
+       ],
+       "a": 2,
+       "e": "Parla della sua famiglia: C."
+      },
+      {
+       "script": [
+        [
+         "M",
+         "今天[Jīn-tiān] 天气[tiān-qì] 怎么样[zěn-me-yàng] ？"
+        ],
+        [
+         "F",
+         "很[Hěn] 好[hǎo] ， 是[shì] 晴天[qíng-tiān] ， 我们[wǒ-men] 出去[chū-qu] 走走[zǒu-zou] 吧[ba] 。"
+        ]
+       ],
+       "oi": [
+        "i-clock",
+        "i-umbrella",
+        "i-family",
+        "i-ticket",
+        "i-sun",
+        "i-lemon"
+       ],
+       "a": 4,
+       "e": "晴天 = giornata di sole: E, il sole."
+      },
+      {
+       "script": [
+        [
+         "F",
+         "电影票[Diàn-yǐng-piào] 买[mǎi] 了[le] 吗[ma] ？"
+        ],
+        [
+         "M",
+         "买[Mǎi] 了[le] ， 是[shì] 晚上[wǎn-shang] 七[qī] 点[diǎn] 的[de] 。"
+        ]
+       ],
+       "oi": [
+        "i-clock",
+        "i-umbrella",
+        "i-family",
+        "i-ticket",
+        "i-sun",
+        "i-lemon"
+       ],
+       "a": 3,
+       "e": "电影票 = biglietto del cinema: D."
+      },
+      {
+       "script": [
+        [
+         "M",
+         "外面[Wài-mian] 还[hái] 在[zài] 下雨[xià-yǔ] 吗[ma] ？"
+        ],
+        [
+         "F",
+         "下[Xià] 得[de] 很[hěn] 大[dà] ， 你[nǐ] 别[bié] 出去[chū-qu] 了[le] 。"
+        ]
+       ],
+       "oi": [
+        "i-clock",
+        "i-umbrella",
+        "i-family",
+        "i-ticket",
+        "i-sun",
+        "i-lemon"
+       ],
+       "a": 1,
+       "e": "Piove forte (下得很大): B, l'ombrello."
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "label": "第三部分",
+     "skill": "listening",
+     "kind": "问答",
+     "inst": "听对话和问题，选择正确的答案。",
+     "itInst": "Ascolta il dialogo e la domanda, poi scegli la risposta giusta.",
+     "items": [
+      {
+       "script": [
+        [
+         "F",
+         "你[Nǐ] 怎么[zěn-me] 了[le] ？ 生病[Shēng-bìng] 了[le] 吗[ma] ？"
+        ],
+        [
+         "M",
+         "是[Shì] ， 我[wǒ] 今天[jīn-tiān] 不[bú] 去[qù] 上班[shàng-bān] 了[le] ， 要[yào] 去[qù] 医院[yī-yuàn] 。"
+        ],
+        [
+         "N",
+         "问[Wèn] ： 男[nán] 的[de] 今天[jīn-tiān] 要[yào] 去[qù] 哪儿[nǎr] ？"
+        ]
+       ],
+       "o": [
+        "医院[yī-yuàn]",
+        "公司[gōng-sī]",
+        "学校[xué-xiào]"
+       ],
+       "a": 0,
+       "e": "要去医院 = deve andare in ospedale; al lavoro (上班) oggi non va."
+      },
+      {
+       "script": [
+        [
+         "M",
+         "这[Zhè] 件[jiàn] 衣服[yī-fu] 多少[duō-shao] 钱[qián] ？"
+        ],
+        [
+         "F",
+         "三百[Sān-bǎi] 块[kuài] 。 那[Nà] 件[jiàn] 红色[hóng-sè] 的[de] 便宜[pián-yi] 一点儿[yì-diǎnr] ， 两百[liǎng-bǎi] 块[kuài] 。"
+        ],
+        [
+         "N",
+         "问[Wèn] ： 红色[hóng-sè] 的[de] 衣服[yī-fu] 多少[duō-shao] 钱[qián] ？"
+        ]
+       ],
+       "o": [
+        "三百[sān-bǎi] 块[kuài]",
+        "一百[yì-bǎi] 块[kuài]",
+        "两百[liǎng-bǎi] 块[kuài]"
+       ],
+       "a": 2,
+       "e": "Quella rossa costa 两百块, 200 yuan. Davanti a 百 e 千 si dice 两, non 二."
+      },
+      {
+       "script": [
+        [
+         "F",
+         "你[Nǐ] 哥哥[gē-ge] 是[shì] 做[zuò] 什么[shén-me] 的[de] ？"
+        ],
+        [
+         "M",
+         "他[Tā] 去年[qù-nián] 还[hái] 是[shì] 老师[lǎo-shī] ， 今年[jīn-nián] 去[qù] 了[le] 一[yì] 家[jiā] 电脑[diàn-nǎo] 公司[gōng-sī] 。"
+        ],
+        [
+         "N",
+         "问[Wèn] ： 男[nán] 的[de] 的[de] 哥哥[gē-ge] 现在[xiàn-zài] 在[zài] 哪儿[nǎr] 工作[gōng-zuò] ？"
+        ]
+       ],
+       "o": [
+        "学校[xué-xiào]",
+        "电脑[diàn-nǎo] 公司[gōng-sī]",
+        "医院[yī-yuàn]"
+       ],
+       "a": 1,
+       "e": "去年还是老师 = l'anno scorso faceva ancora l'insegnante; ora lavora in un'azienda di computer."
+      },
+      {
+       "script": [
+        [
+         "M",
+         "我们[Wǒ-men] 坐[zuò] 公共汽车[gōng-gòng-qì-chē] 去[qù] 机场[jī-chǎng] 吧[ba] 。"
+        ],
+        [
+         "F",
+         "时间[Shí-jiān] 不[bù] 多[duō] 了[le] ， 坐[zuò] 出租车[chū-zū-chē] 去[qù] 吧[ba] ， 快[kuài] 一点儿[yì-diǎnr] 。"
+        ],
+        [
+         "N",
+         "问[Wèn] ： 女[nǚ] 的[de] 想[xiǎng] 怎么[zěn-me] 去[qù] 机场[jī-chǎng] ？"
+        ]
+       ],
+       "o": [
+        "坐[zuò] 公共汽车[gōng-gòng-qì-chē]",
+        "坐[zuò] 出租车[chū-zū-chē]",
+        "坐[zuò] 火车[huǒ-chē]"
+       ],
+       "a": 1,
+       "e": "Lei propone il taxi (出租车) perché è più veloce."
+      },
+      {
+       "script": [
+        [
+         "F",
+         "你[Nǐ] 等[děng] 了[le] 多[duō] 长[cháng] 时间[shí-jiān] 了[le] ？"
+        ],
+        [
+         "M",
+         "没[Méi] 多[duō] 长[cháng] 时间[shí-jiān] ， 十[shí] 分钟[fēn-zhōng] 。"
+        ],
+        [
+         "N",
+         "问[Wèn] ： 男[nán] 的[de] 等[děng] 了[le] 多[duō] 长[cháng] 时间[shí-jiān] ？"
+        ]
+       ],
+       "o": [
+        "十[shí] 分钟[fēn-zhōng]",
+        "一[yí] 个[ge] 小时[xiǎo-shí]",
+        "二十[èr-shí] 分钟[fēn-zhōng]"
+       ],
+       "a": 0,
+       "e": "十分钟 = dieci minuti."
+      },
+      {
+       "script": [
+        [
+         "M",
+         "你[Nǐ] 喜欢[xǐ-huan] 吃[chī] 鱼[yú] 吗[ma] ？"
+        ],
+        [
+         "F",
+         "不[Bú] 太[tài] 喜欢[xǐ-huan] ， 我[wǒ] 喜欢[xǐ-huan] 吃[chī] 羊肉[yáng-ròu] 。"
+        ],
+        [
+         "N",
+         "问[Wèn] ： 女[nǚ] 的[de] 喜欢[xǐ-huan] 吃[chī] 什么[shén-me] ？"
+        ]
+       ],
+       "o": [
+        "鱼[yú]",
+        "鸡蛋[jī-dàn]",
+        "羊肉[yáng-ròu]"
+       ],
+       "a": 2,
+       "e": "不太喜欢 = non mi piace molto (il pesce); le piace il montone (羊肉)."
+      },
+      {
+       "script": [
+        [
+         "F",
+         "你[Nǐ] 为什么[wèi-shén-me] 学习[xué-xí] 汉语[hàn-yǔ] ？"
+        ],
+        [
+         "M",
+         "因为[Yīn-wèi] 我[wǒ] 想[xiǎng] 去[qù] 中国[Zhōng-guó] 工作[gōng-zuò] 。"
+        ],
+        [
+         "N",
+         "问[Wèn] ： 男[nán] 的[de] 为什么[wèi-shén-me] 学习[xué-xí] 汉语[hàn-yǔ] ？"
+        ]
+       ],
+       "o": [
+        "想[xiǎng] 去[qù] 中国[Zhōng-guó] 工作[gōng-zuò]",
+        "想[xiǎng] 认识[rèn-shi] 中国[Zhōng-guó] 朋友[péng-you]",
+        "他[tā] 妻子[qī-zi] 是[shì] 中国人[Zhōng-guó-rén]"
+       ],
+       "a": 0,
+       "e": "因为 = perché (nella risposta): vuole andare a lavorare in Cina."
+      },
+      {
+       "script": [
+        [
+         "M",
+         "王[Wáng] 小姐[xiǎo-jie] 在[zài] 吗[ma] ？"
+        ],
+        [
+         "F",
+         "她[Tā] 出去[chū-qu] 了[le] ， 你[nǐ] 下午[xià-wǔ] 再[zài] 来[lái] 吧[ba] 。"
+        ],
+        [
+         "N",
+         "问[Wèn] ： 女[nǚ] 的[de] 让[ràng] 男[nán] 的[de] 什么[shén-me] 时候[shí-hou] 再[zài] 来[lái] ？"
+        ]
+       ],
+       "o": [
+        "上午[shàng-wǔ]",
+        "下午[xià-wǔ]",
+        "晚上[wǎn-shang]"
+       ],
+       "a": 1,
+       "e": "你下午再来吧 = torna nel pomeriggio."
+      },
+      {
+       "script": [
+        [
+         "F",
+         "你[Nǐ] 的[de] 手表[shǒu-biǎo] 真[zhēn] 漂亮[piào-liang] ， 是[shì] 新[xīn] 买[mǎi] 的[de] 吗[ma] ？"
+        ],
+        [
+         "M",
+         "不[Bú] 是[shì] ， 是[shì] 我[wǒ] 妻子[qī-zi] 送[sòng] 我[wǒ] 的[de] 。"
+        ],
+        [
+         "N",
+         "问[Wèn] ： 手表[shǒu-biǎo] 是[shì] 谁[shéi] 送[sòng] 的[de] ？"
+        ]
+       ],
+       "o": [
+        "他[tā] 的[de] 朋友[péng-you]",
+        "他[tā] 的[de] 儿子[ér-zi]",
+        "他[tā] 的[de] 妻子[qī-zi]"
+       ],
+       "a": 2,
+       "e": "是我妻子送我的 = me l'ha regalato mia moglie. La struttura 是…的 mette in evidenza chi l'ha fatto."
+      },
+      {
+       "script": [
+        [
+         "M",
+         "从[Cóng] 这儿[zhèr] 到[dào] 你[nǐ] 家[jiā] 远[yuǎn] 吗[ma] ？"
+        ],
+        [
+         "F",
+         "不[Bù] 远[yuǎn] ， 走[zǒu] 路[lù] 十五[shí-wǔ] 分钟[fēn-zhōng] 就[jiù] 到[dào] 了[le] 。"
+        ],
+        [
+         "N",
+         "问[Wèn] ： 女[nǚ] 的[de] 家[jiā] 离[lí] 这儿[zhèr] 远[yuǎn] 吗[ma] ？"
+        ]
+       ],
+       "o": [
+        "很[hěn] 远[yuǎn]",
+        "不[bù] 远[yuǎn]",
+        "要[yào] 坐[zuò] 出租车[chū-zū-chē]"
+       ],
+       "a": 1,
+       "e": "不远 = non è lontano: a piedi (走路) bastano 15 minuti."
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "label": "第四部分",
+     "skill": "listening",
+     "kind": "问答",
+     "inst": "听对话和问题，选择正确的答案。",
+     "itInst": "Un dialogo un po' più lungo e una domanda: scegli la risposta giusta.",
+     "items": [
+      {
+       "script": [
+        [
+         "F",
+         "明天[Míng-tiān] 是[shì] 我[wǒ] 的[de] 生日[shēng-rì] ， 你[nǐ] 能[néng] 来[lái] 吗[ma] ？"
+        ],
+        [
+         "M",
+         "能[Néng] ， 几[jǐ] 点[diǎn] 开始[kāi-shǐ] ？"
+        ],
+        [
+         "F",
+         "晚上[Wǎn-shang] 六[liù] 点[diǎn] ， 在[zài] 我[wǒ] 家[jiā] 。"
+        ],
+        [
+         "M",
+         "好[Hǎo] ， 我[wǒ] 和[hé] 我[wǒ] 妹妹[mèi-mei] 一起[yì-qǐ] 去[qù] 。"
+        ],
+        [
+         "N",
+         "问[Wèn] ： 男[nán] 的[de] 明天[míng-tiān] 晚上[wǎn-shang] 要[yào] 做[zuò] 什么[shén-me] ？"
+        ]
+       ],
+       "o": [
+        "去[qù] 上班[shàng-bān]",
+        "在[zài] 家[jiā] 休息[xiū-xi]",
+        "去[qù] 女[nǚ] 的[de] 家[jiā]"
+       ],
+       "a": 2,
+       "e": "Va con la sorella alla festa di compleanno, a casa di lei."
+      },
+      {
+       "script": [
+        [
+         "M",
+         "你[Nǐ] 看[kàn] ， 这[zhè] 是[shì] 我[wǒ] 的[de] 新[xīn] 手机[shǒu-jī] 。"
+        ],
+        [
+         "F",
+         "真[Zhēn] 漂亮[piào-liang] ！ 贵[Guì] 吗[ma] ？"
+        ],
+        [
+         "M",
+         "不[Bú] 贵[guì] ， 两千[liǎng-qiān] 多[duō] 块[kuài] 。"
+        ],
+        [
+         "F",
+         "比[Bǐ] 我[wǒ] 的[de] 便宜[pián-yi] 多[duō] 了[le] 。"
+        ],
+        [
+         "N",
+         "问[Wèn] ： 女[nǚ] 的[de] 觉得[jué-de] 男[nán] 的[de] 的[de] 手机[shǒu-jī] 怎么样[zěn-me-yàng] ？"
+        ]
+       ],
+       "o": [
+        "很[hěn] 便宜[pián-yi]",
+        "太[tài] 贵[guì] 了[le]",
+        "颜色[yán-sè] 不[bù] 好[hǎo]"
+       ],
+       "a": 0,
+       "e": "比我的便宜多了 = costa molto meno del mio. Con 比 l'aggettivo non prende 很: 比…便宜多了."
+      },
+      {
+       "script": [
+        [
+         "F",
+         "喂[Wéi] ， 你[nǐ] 到[dào] 哪儿[nǎr] 了[le] ？"
+        ],
+        [
+         "M",
+         "我[Wǒ] 在[zài] 路[lù] 上[shang] ， 车[chē] 太[tài] 多[duō] 了[le] 。"
+        ],
+        [
+         "F",
+         "电影[Diàn-yǐng] 七[qī] 点[diǎn] 半[bàn] 开始[kāi-shǐ] ， 还[hái] 有[yǒu] 二十[èr-shí] 分钟[fēn-zhōng] 。"
+        ],
+        [
+         "M",
+         "你[Nǐ] 进去[jìn-qu] 吧[ba] ， 别[bié] 等[děng] 我[wǒ] 了[le] 。"
+        ],
+        [
+         "N",
+         "问[Wèn] ： 现在[xiàn-zài] 几[jǐ] 点[diǎn] ？"
+        ]
+       ],
+       "o": [
+        "七[qī] 点[diǎn] 半[bàn]",
+        "七[qī] 点[diǎn] 十[shí] 分[fēn]",
+        "八[bā] 点[diǎn]"
+       ],
+       "a": 1,
+       "e": "Il film comincia alle 7 e mezza e mancano 20 minuti: sono le 7 e 10."
+      },
+      {
+       "script": [
+        [
+         "M",
+         "你[Nǐ] 每天[měi-tiān] 几[jǐ] 点[diǎn] 起床[qǐ-chuáng] ？"
+        ],
+        [
+         "F",
+         "六[Liù] 点[diǎn] ， 我[wǒ] 要[yào] 七[qī] 点[diǎn] 半[bàn] 到[dào] 公司[gōng-sī] 。"
+        ],
+        [
+         "M",
+         "你[Nǐ] 公司[gōng-sī] 离[lí] 家[jiā] 很[hěn] 远[yuǎn] 吗[ma] ？"
+        ],
+        [
+         "F",
+         "坐[Zuò] 公共汽车[gōng-gòng-qì-chē] 要[yào] 一[yí] 个[ge] 小时[xiǎo-shí] 。"
+        ],
+        [
+         "N",
+         "问[Wèn] ： 女[nǚ] 的[de] 每天[měi-tiān] 坐[zuò] 车[chē] 要[yào] 多[duō] 长[cháng] 时间[shí-jiān] ？"
+        ]
+       ],
+       "o": [
+        "半[bàn] 个[ge] 小时[xiǎo-shí]",
+        "两[liǎng] 个[ge] 小时[xiǎo-shí]",
+        "一[yí] 个[ge] 小时[xiǎo-shí]"
+       ],
+       "a": 2,
+       "e": "坐公共汽车要一个小时 = in autobus ci vuole un'ora."
+      },
+      {
+       "script": [
+        [
+         "F",
+         "这[Zhè] 是[shì] 你[nǐ] 的[de] 猫[māo] 吗[ma] ？ 真[Zhēn] 漂亮[piào-liang] 。"
+        ],
+        [
+         "M",
+         "不[Bú] 是[shì] ， 是[shì] 我[wǒ] 姐姐[jiě-jie] 的[de] 。 她[Tā] 去[qù] 北京[Běi-jīng] 旅游[lǚ-yóu] 了[le] 。"
+        ],
+        [
+         "F",
+         "那[Nà] 谁[shéi] 给[gěi] 它[tā] 吃[chī] 东西[dōng-xi] ？"
+        ],
+        [
+         "M",
+         "我[Wǒ] 每天[měi-tiān] 晚上[wǎn-shang] 回来[huí-lai] 给[gěi] 它[tā] 吃[chī] 鱼[yú] 。"
+        ],
+        [
+         "N",
+         "问[Wèn] ： 猫[māo] 是[shì] 谁[shéi] 的[de] ？"
+        ]
+       ],
+       "o": [
+        "男[nán] 的[de] 姐姐[jiě-jie] 的[de]",
+        "男[nán] 的[de] 的[de]",
+        "女[nǚ] 的[de] 的[de]"
+       ],
+       "a": 0,
+       "e": "是我姐姐的 = è di mia sorella; lui le dà da mangiare finché lei è in viaggio."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "yuedu",
+   "jp": "阅读",
+   "it": "Lettura",
+   "min": 22,
+   "score": "read",
+   "parts": [
+    {
+     "n": 1,
+     "label": "第一部分",
+     "skill": "reading",
+     "kind": "选图",
+     "inst": "看句子，选择与句子内容一致的图片。",
+     "itInst": "Leggi la frase e scegli l'immagine giusta tra A e F.",
+     "items": [
+      {
+       "text": "他[Tā] 每天[měi-tiān] 早上[zǎo-shang] 喝[hē] 一[yì] 杯[bēi] 牛奶[niú-nǎi] 。",
+       "oi": [
+        "i-cup",
+        "i-book",
+        "i-ball",
+        "i-family",
+        "i-umbrella",
+        "i-phone"
+       ],
+       "a": 0,
+       "e": "喝一杯牛奶 = bere un bicchiere di latte: A."
+      },
+      {
+       "text": "孩子们[Hái-zi-men] 在[zài] 外面[wài-mian] 踢[tī] 足球[zú-qiú] ， 玩[wán] 得[de] 很[hěn] 高兴[gāo-xìng] 。",
+       "oi": [
+        "i-cup",
+        "i-book",
+        "i-ball",
+        "i-family",
+        "i-umbrella",
+        "i-phone"
+       ],
+       "a": 2,
+       "e": "踢足球 = giocare a calcio: C."
+      },
+      {
+       "text": "雨[Yǔ] 下[xià] 得[de] 很[hěn] 大[dà] ， 我们[wǒ-men] 别[bié] 出去[chū-qu] 了[le] 。",
+       "oi": [
+        "i-cup",
+        "i-book",
+        "i-ball",
+        "i-family",
+        "i-umbrella",
+        "i-phone"
+       ],
+       "a": 4,
+       "e": "Piove forte: E, l'ombrello."
+      },
+      {
+       "text": "这[Zhè] 是[shì] 我[wǒ] 爸爸[bà-ba] 、 妈妈[mā-ma] 和[hé] 姐姐[jiě-jie] 。",
+       "oi": [
+        "i-cup",
+        "i-book",
+        "i-ball",
+        "i-family",
+        "i-umbrella",
+        "i-phone"
+       ],
+       "a": 3,
+       "e": "Papà, mamma e sorella: D, la famiglia."
+      },
+      {
+       "text": "这[Zhè] 本[běn] 书[shū] 我[wǒ] 已经[yǐ-jīng] 读[dú] 完[wán] 了[le] ， 很[hěn] 有[yǒu] 意思[yì-si] 。",
+       "oi": [
+        "i-cup",
+        "i-book",
+        "i-ball",
+        "i-family",
+        "i-umbrella",
+        "i-phone"
+       ],
+       "a": 1,
+       "e": "这本书 = questo libro: B."
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "label": "第二部分",
+     "skill": "reading",
+     "kind": "填空",
+     "inst": "选词填空。",
+     "itInst": "Completa la frase con la parola giusta tra A e F.",
+     "items": [
+      {
+       "q": "我[Wǒ] （ ＿＿ ） 在[zài] 这儿[zhèr] 住[zhù] 了[le] 三[sān] 年[nián] 了[le] 。",
+       "o": [
+        "因为[yīn-wèi]",
+        "已经[yǐ-jīng]",
+        "送[sòng]",
+        "离[lí]",
+        "颜色[yán-sè]",
+        "准备[zhǔn-bèi]"
+       ],
+       "a": 1,
+       "e": "已经…了 = già: «abito qui già da tre anni». Il secondo 了 dice che dura ancora."
+      },
+      {
+       "q": "我[Wǒ] 家[jiā] （ ＿＿ ） 学校[xué-xiào] 很[hěn] 近[jìn] ， 走[zǒu] 路[lù] 五[wǔ] 分钟[fēn-zhōng] 就[jiù] 到[dào] 了[le] 。",
+       "o": [
+        "因为[yīn-wèi]",
+        "已经[yǐ-jīng]",
+        "送[sòng]",
+        "离[lí]",
+        "颜色[yán-sè]",
+        "准备[zhǔn-bèi]"
+       ],
+       "a": 3,
+       "e": "A 离 B 很近 = A è vicino a B. In italiano si dice «vicino a», ma in cinese la distanza si misura con 离, non con 从."
+      },
+      {
+       "q": "你[Nǐ] 喜欢[xǐ-huan] 什么[shén-me] （ ＿＿ ） ？ 红[Hóng] 的[de] 还是[hái-shi] 白[bái] 的[de] ？",
+       "o": [
+        "因为[yīn-wèi]",
+        "已经[yǐ-jīng]",
+        "送[sòng]",
+        "离[lí]",
+        "颜色[yán-sè]",
+        "准备[zhǔn-bèi]"
+       ],
+       "a": 4,
+       "e": "颜色 = colore: rosso o bianco?"
+      },
+      {
+       "q": "这[Zhè] 是[shì] 朋友[péng-you] （ ＿＿ ） 我[wǒ] 的[de] 手表[shǒu-biǎo] 。",
+       "o": [
+        "因为[yīn-wèi]",
+        "已经[yǐ-jīng]",
+        "送[sòng]",
+        "离[lí]",
+        "颜色[yán-sè]",
+        "准备[zhǔn-bèi]"
+       ],
+       "a": 2,
+       "e": "送 = regalare: «l'orologio che mi ha regalato un amico»."
+      },
+      {
+       "q": "（ ＿＿ ） 下雨[xià-yǔ] ， 所以[suǒ-yǐ] 我们[wǒ-men] 没[méi] 去[qù] 踢[tī] 足球[zú-qiú] 。",
+       "o": [
+        "因为[yīn-wèi]",
+        "已经[yǐ-jīng]",
+        "送[sòng]",
+        "离[lí]",
+        "颜色[yán-sè]",
+        "准备[zhǔn-bèi]"
+       ],
+       "a": 0,
+       "e": "因为…所以… = siccome… quindi…: in cinese si usano tutte e due le parole, in italiano ne basta una."
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "label": "第三部分",
+     "skill": "reading",
+     "kind": "判断",
+     "inst": "根据短文内容，判断★句子的对错。",
+     "itInst": "Leggi il testo: la frase con ★ è giusta (✓) o sbagliata (✗)?",
+     "opts": "",
+     "items": [
+      {
+       "text": "我[Wǒ] 叫[jiào] 李明[Lǐ-míng] ， 我[wǒ] 在[zài] 一[yì] 家[jiā] 医院[yī-yuàn] 工作[gōng-zuò] ， 我[wǒ] 是[shì] 医生[yī-shēng] 。 我[Wǒ] 妻子[qī-zi] 是[shì] 老师[lǎo-shī] 。",
+       "q": "★ 李明[Lǐ-míng] 是[shì] 老师[lǎo-shī] 。",
+       "o": [
+        "✓",
+        "✗"
+       ],
+       "a": 1,
+       "e": "Li Ming è medico (医生); l'insegnante è la moglie."
+      },
+      {
+       "text": "今天[Jīn-tiān] 是[shì] 星期五[xīng-qī-wǔ] ， 明天[míng-tiān] 不[bú] 上班[shàng-bān] ， 我[wǒ] 准备[zhǔn-bèi] 去[qù] 朋友[péng-you] 家[jiā] 玩[wán] 。",
+       "q": "★ 明天[Míng-tiān] 是[shì] 星期六[xīng-qī-liù] 。",
+       "o": [
+        "✓",
+        "✗"
+       ],
+       "a": 0,
+       "e": "Se oggi è venerdì (星期五), domani è sabato (星期六)."
+      },
+      {
+       "text": "这[Zhè] 家[jiā] 商店[shāng-diàn] 的[de] 东西[dōng-xi] 都[dōu] 很[hěn] 便宜[pián-yi] ， 所以[suǒ-yǐ] 来[lái] 买[mǎi] 东西[dōng-xi] 的[de] 人[rén] 非常[fēi-cháng] 多[duō] 。",
+       "q": "★ 这[Zhè] 家[jiā] 商店[shāng-diàn] 的[de] 东西[dōng-xi] 很[hěn] 贵[guì] 。",
+       "o": [
+        "✓",
+        "✗"
+       ],
+       "a": 1,
+       "e": "Le cose costano poco (便宜), non molto (贵)."
+      },
+      {
+       "text": "我[Wǒ] 每天[měi-tiān] 晚上[wǎn-shang] 都[dōu] 去[qù] 跑步[pǎo-bù] ， 虽然[suī-rán] 很[hěn] 累[lèi] ， 但是[dàn-shì] 我[wǒ] 觉得[jué-de] 身体[shēn-tǐ] 好[hǎo] 多[duō] 了[le] 。",
+       "q": "★ 他[Tā] 晚上[wǎn-shang] 运动[yùn-dòng] 。",
+       "o": [
+        "✓",
+        "✗"
+       ],
+       "a": 0,
+       "e": "Corre ogni sera: fa sport (运动) la sera."
+      },
+      {
+       "text": "我[Wǒ] 哥哥[gē-ge] 比[bǐ] 我[wǒ] 大[dà] 三[sān] 岁[suì] ， 他[tā] 今年[jīn-nián] 二十五[èr-shí-wǔ] 岁[suì] 。",
+       "q": "★ 我[Wǒ] 今年[jīn-nián] 二十八[èr-shí-bā] 岁[suì] 。",
+       "o": [
+        "✓",
+        "✗"
+       ],
+       "a": 1,
+       "e": "Il fratello è più grande di tre anni (比我大三岁): chi scrive ha 22 anni, non 28."
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "label": "第四部分",
+     "skill": "reading",
+     "kind": "问答",
+     "inst": "为每个句子选择一个合适的回答。",
+     "itInst": "Per ogni frase scegli la risposta che va bene.",
+     "items": [
+      {
+       "q": "对不起[Duì-bu-qǐ] ， 我[wǒ] 来[lái] 晚[wǎn] 了[le] 。",
+       "o": [
+        "不[Bú] 客气[kè-qi] ， 欢迎[huān-yíng] 你[nǐ] 再[zài] 来[lái] 。",
+        "他[Tā] 去[qù] 北京[Běi-jīng] 了[le] ， 下[xià] 个[ge] 星期[xīng-qī] 回来[huí-lai] 。",
+        "是[Shì] 的[de] ， 我[wǒ] 上[shàng] 个[ge] 月[yuè] 开始[kāi-shǐ] 学[xué] 的[de] 。",
+        "没[Méi] 关系[guān-xi] ， 电影[diàn-yǐng] 还[hái] 没[méi] 开始[kāi-shǐ] 。",
+        "太[Tài] 好[hǎo] 了[le] ， 我们[wǒ-men] 一起[yì-qǐ] 去[qù] 吧[ba] ！",
+        "右边[Yòu-bian] 那[nà] 个[ge] 穿[chuān] 白色[bái-sè] 衣服[yī-fu] 的[de] 就[jiù] 是[shì] 。"
+       ],
+       "a": 3,
+       "e": "A chi si scusa del ritardo: 没关系, non importa, il film non è ancora cominciato."
+      },
+      {
+       "q": "你[Nǐ] 在[zài] 学[xué] 跳舞[tiào-wǔ] 吗[ma] ？",
+       "o": [
+        "不[Bú] 客气[kè-qi] ， 欢迎[huān-yíng] 你[nǐ] 再[zài] 来[lái] 。",
+        "他[Tā] 去[qù] 北京[Běi-jīng] 了[le] ， 下[xià] 个[ge] 星期[xīng-qī] 回来[huí-lai] 。",
+        "是[Shì] 的[de] ， 我[wǒ] 上[shàng] 个[ge] 月[yuè] 开始[kāi-shǐ] 学[xué] 的[de] 。",
+        "没[Méi] 关系[guān-xi] ， 电影[diàn-yǐng] 还[hái] 没[méi] 开始[kāi-shǐ] 。",
+        "太[Tài] 好[hǎo] 了[le] ， 我们[wǒ-men] 一起[yì-qǐ] 去[qù] 吧[ba] ！",
+        "右边[Yòu-bian] 那[nà] 个[ge] 穿[chuān] 白色[bái-sè] 衣服[yī-fu] 的[de] 就[jiù] 是[shì] 。"
+       ],
+       "a": 2,
+       "e": "是的，我上个月开始学的 = sì, ho cominciato il mese scorso."
+      },
+      {
+       "q": "张[Zhāng] 老师[lǎo-shī] 这[zhè] 几[jǐ] 天[tiān] 怎么[zěn-me] 没[méi] 来[lái] 学校[xué-xiào] ？",
+       "o": [
+        "不[Bú] 客气[kè-qi] ， 欢迎[huān-yíng] 你[nǐ] 再[zài] 来[lái] 。",
+        "他[Tā] 去[qù] 北京[Běi-jīng] 了[le] ， 下[xià] 个[ge] 星期[xīng-qī] 回来[huí-lai] 。",
+        "是[Shì] 的[de] ， 我[wǒ] 上[shàng] 个[ge] 月[yuè] 开始[kāi-shǐ] 学[xué] 的[de] 。",
+        "没[Méi] 关系[guān-xi] ， 电影[diàn-yǐng] 还[hái] 没[méi] 开始[kāi-shǐ] 。",
+        "太[Tài] 好[hǎo] 了[le] ， 我们[wǒ-men] 一起[yì-qǐ] 去[qù] 吧[ba] ！",
+        "右边[Yòu-bian] 那[nà] 个[ge] 穿[chuān] 白色[bái-sè] 衣服[yī-fu] 的[de] 就[jiù] 是[shì] 。"
+       ],
+       "a": 1,
+       "e": "怎么没来 = come mai non è venuto: è andato a Pechino."
+      },
+      {
+       "q": "哪[Nǎ] 个[ge] 是[shì] 你[nǐ] 的[de] 妹妹[mèi-mei] ？",
+       "o": [
+        "不[Bú] 客气[kè-qi] ， 欢迎[huān-yíng] 你[nǐ] 再[zài] 来[lái] 。",
+        "他[Tā] 去[qù] 北京[Běi-jīng] 了[le] ， 下[xià] 个[ge] 星期[xīng-qī] 回来[huí-lai] 。",
+        "是[Shì] 的[de] ， 我[wǒ] 上[shàng] 个[ge] 月[yuè] 开始[kāi-shǐ] 学[xué] 的[de] 。",
+        "没[Méi] 关系[guān-xi] ， 电影[diàn-yǐng] 还[hái] 没[méi] 开始[kāi-shǐ] 。",
+        "太[Tài] 好[hǎo] 了[le] ， 我们[wǒ-men] 一起[yì-qǐ] 去[qù] 吧[ba] ！",
+        "右边[Yòu-bian] 那[nà] 个[ge] 穿[chuān] 白色[bái-sè] 衣服[yī-fu] 的[de] 就[jiù] 是[shì] 。"
+       ],
+       "a": 5,
+       "e": "哪个 = quale: quella a destra vestita di bianco."
+      },
+      {
+       "q": "我[Wǒ] 知道[zhī-dào] 一[yì] 家[jiā] 饭店[fàn-diàn] ， 那儿[nàr] 的[de] 面条[miàn-tiáo] 非常[fēi-cháng] 好吃[hǎo-chī] 。",
+       "o": [
+        "不[Bú] 客气[kè-qi] ， 欢迎[huān-yíng] 你[nǐ] 再[zài] 来[lái] 。",
+        "他[Tā] 去[qù] 北京[Běi-jīng] 了[le] ， 下[xià] 个[ge] 星期[xīng-qī] 回来[huí-lai] 。",
+        "是[Shì] 的[de] ， 我[wǒ] 上[shàng] 个[ge] 月[yuè] 开始[kāi-shǐ] 学[xué] 的[de] 。",
+        "没[Méi] 关系[guān-xi] ， 电影[diàn-yǐng] 还[hái] 没[méi] 开始[kāi-shǐ] 。",
+        "太[Tài] 好[hǎo] 了[le] ， 我们[wǒ-men] 一起[yì-qǐ] 去[qù] 吧[ba] ！",
+        "右边[Yòu-bian] 那[nà] 个[ge] 穿[chuān] 白色[bái-sè] 衣服[yī-fu] 的[de] 就[jiù] 是[shì] 。"
+       ],
+       "a": 4,
+       "e": "Una proposta implicita: andiamoci insieme (一起去吧)."
+      },
+      {
+       "q": "你[Nǐ] 是[shì] 美国人[Měi-guó-rén] 吗[ma] ？",
+       "o": [
+        "好[Hǎo] 的[de] ， 我[wǒ] 现在[xiàn-zài] 就[jiù] 去[qù] 。",
+        "八[Bā] 块[kuài] 钱[qián] 一[yí] 个[ge] 。",
+        "因为[Yīn-wèi] 我[wǒ] 昨天[zuó-tiān] 晚上[wǎn-shang] 睡[shuì] 得[de] 太[tài] 晚[wǎn] 了[le] 。",
+        "不[Bú] 是[shì] ， 我[wǒ] 是[shì] 意大利人[Yì-dà-lì-rén] 。",
+        "可以[Kě-yǐ] ， 但是[dàn-shì] 要[yào] 快[kuài] 一点儿[yì-diǎnr] 回来[huí-lai] 。"
+       ],
+       "a": 3,
+       "e": "不是，我是意大利人 = no, sono italiano."
+      },
+      {
+       "q": "你[Nǐ] 早上[zǎo-shang] 为什么[wèi-shén-me] 没[méi] 来[lái] 上课[shàng-kè] ？",
+       "o": [
+        "好[Hǎo] 的[de] ， 我[wǒ] 现在[xiàn-zài] 就[jiù] 去[qù] 。",
+        "八[Bā] 块[kuài] 钱[qián] 一[yí] 个[ge] 。",
+        "因为[Yīn-wèi] 我[wǒ] 昨天[zuó-tiān] 晚上[wǎn-shang] 睡[shuì] 得[de] 太[tài] 晚[wǎn] 了[le] 。",
+        "不[Bú] 是[shì] ， 我[wǒ] 是[shì] 意大利人[Yì-dà-lì-rén] 。",
+        "可以[Kě-yǐ] ， 但是[dàn-shì] 要[yào] 快[kuài] 一点儿[yì-diǎnr] 回来[huí-lai] 。"
+       ],
+       "a": 2,
+       "e": "A 为什么 (perché) si risponde con 因为."
+      },
+      {
+       "q": "妈妈[Mā-ma] ， 我[wǒ] 能[néng] 出去[chū-qu] 和[hé] 同学[tóng-xué] 玩[wán] 吗[ma] ？",
+       "o": [
+        "好[Hǎo] 的[de] ， 我[wǒ] 现在[xiàn-zài] 就[jiù] 去[qù] 。",
+        "八[Bā] 块[kuài] 钱[qián] 一[yí] 个[ge] 。",
+        "因为[Yīn-wèi] 我[wǒ] 昨天[zuó-tiān] 晚上[wǎn-shang] 睡[shuì] 得[de] 太[tài] 晚[wǎn] 了[le] 。",
+        "不[Bú] 是[shì] ， 我[wǒ] 是[shì] 意大利人[Yì-dà-lì-rén] 。",
+        "可以[Kě-yǐ] ， 但是[dàn-shì] 要[yào] 快[kuài] 一点儿[yì-diǎnr] 回来[huí-lai] 。"
+       ],
+       "a": 4,
+       "e": "能…吗 chiede un permesso: 可以, sì, ma torna presto."
+      },
+      {
+       "q": "西瓜[Xī-guā] 多少[duō-shao] 钱[qián] ？",
+       "o": [
+        "好[Hǎo] 的[de] ， 我[wǒ] 现在[xiàn-zài] 就[jiù] 去[qù] 。",
+        "八[Bā] 块[kuài] 钱[qián] 一[yí] 个[ge] 。",
+        "因为[Yīn-wèi] 我[wǒ] 昨天[zuó-tiān] 晚上[wǎn-shang] 睡[shuì] 得[de] 太[tài] 晚[wǎn] 了[le] 。",
+        "不[Bú] 是[shì] ， 我[wǒ] 是[shì] 意大利人[Yì-dà-lì-rén] 。",
+        "可以[Kě-yǐ] ， 但是[dàn-shì] 要[yào] 快[kuài] 一点儿[yì-diǎnr] 回来[huí-lai] 。"
+       ],
+       "a": 1,
+       "e": "多少钱 = quanto costa: otto yuan l'uno."
+      },
+      {
+       "q": "小王[Xiǎo-wáng] ， 老师[lǎo-shī] 让[ràng] 你[nǐ] 去[qù] 他[tā] 那儿[nàr] 一下[yí-xià] 。",
+       "o": [
+        "好[Hǎo] 的[de] ， 我[wǒ] 现在[xiàn-zài] 就[jiù] 去[qù] 。",
+        "八[Bā] 块[kuài] 钱[qián] 一[yí] 个[ge] 。",
+        "因为[Yīn-wèi] 我[wǒ] 昨天[zuó-tiān] 晚上[wǎn-shang] 睡[shuì] 得[de] 太[tài] 晚[wǎn] 了[le] 。",
+        "不[Bú] 是[shì] ， 我[wǒ] 是[shì] 意大利人[Yì-dà-lì-rén] 。",
+        "可以[Kě-yǐ] ， 但是[dàn-shì] 要[yào] 快[kuài] 一点儿[yì-diǎnr] 回来[huí-lai] 。"
+       ],
+       "a": 0,
+       "e": "让 = far fare: l'insegnante ti chiede di andare da lui. 我现在就去 = vado subito."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
